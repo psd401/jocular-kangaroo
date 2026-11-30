@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3fd634c40c3cf2010b337a8375f06688b80a223417566b7af168fd46c24f5d68",
+  "claims": [
+    {
+      "id": "claim_c62a588944164159b03075830dc6acc5",
+      "statement": "Navigation entries are rows in the navigation_items table with an integer SERIAL id, a navigation_type enum (link, section, page), a self-referencing parent_id with ON DELETE CASCADE, and a tool_id foreign key to tools with ON DELETE SET NULL.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/002-tables.sql#L60-L75",
+          "version": "repo-lines-v1:sha256:7bc16286df8bdcb5af1e442dac8ca930fd327cfc349918f56b31295de86b31e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTBmYjEyZTRmNzRhMDRmZGQyMzUxM2ZhOTY2ZGNmM2U5MDczMzI0MmQ1YjU0MWMwZTIzMGY4MzRkMDlmNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ZTc1ODA3ZmVmYjFhNmQyYTc0MDZjMjI2NDg4MzVkZmViYjRhYThjMzU1YTM1NzdlZTFiM2RkMWU4MmQ0YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMGI2NzkxNTdiNDliYzM4YTM4YzcwN2M0MTk4ZmMwMDBlNTNmZjU3YTE2YzAzNTgwMmM1OTBjZGYyMjlkNTEifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/003-constraints.sql#L22-L29",
+          "version": "repo-lines-v1:sha256:f50fdf3010009f0b3a292dd449bc3f395f58c5eb75b3c61f38269bc6c8e407b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ3MGVjYWQ2MDViNTMwOGViMDY1MGQ1ZjA4OThlNzI2ZGIxMzRmMTMyZWI5MjJhYTJhZWRmYmFkZTE4NTMwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY0Mjg3NTAxOTcwZDcxNWFmNjZmMGZhNDZiMDU3MWU4NThmMDQxYjM2ZDVkZDNjOTc1OWEzOWRmMjgyNDVmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjYTNjZTcxNDNmZDE5YzNkNGRhMWZiYTdhY2MzODJmOGRhZjdmNGY2OWM4YTg2NjA3ZGU5NWJkMDgxMmI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZjMDk5OTI3MjY1NDFiNTk0MjMwMDQ5ODRjNGE0NGQ5Y2E1OGQ3NmJkZDMzNGM0ZjliNGVmMTI5ODE2NDgxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fae43645cc8d4250b5c0972d024892db",
+      "statement": "The data-api-adapter owns navigation SQL via the RDS Data API: getNavigationItems defaults activeOnly to false, create inserts with a navigation_type cast, update builds a dynamic SET list and throws when there are no fields or no matching row, and delete removes by id.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L263-L390",
+          "version": "repo-lines-v1:sha256:f7ebf69f71af5a5a311f10cbca0254912bc72944d44a5a2898ecdbfdac76d2fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjODIzMTE3NDkwMDAxMDM3YjEzNWNkMmU2ZmFkNGExMDQ3ODRiNzg5MzRjNDZlNDQ1Y2VmMzM4ODNlNzYyZGExIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4YjM1ZGI5ZWZkNTAzNDg1ZDhiNzFiOTA2Y2NkODk2MTg1Y2IxZjc0Zjg2MzVmMDNhMzYyNmZhYmExYmRiM2EwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6a6b27af99241149c8ab7ffe5372552",
+      "statement": "The navigation server actions wrap the adapter functions and return ActionState; the update action drops null values so it cannot clear fields back to null.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/navigation-actions.ts",
+          "version": "repo-file-v1:sha256:38cdc9d7bbca7a8c59a6bcf52783787e08ca243d9ab5bc1d80fb13a1aaab29f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_385ce75db7c74217b69511db25a7680b",
+      "statement": "GET /api/navigation requires a session (401 otherwise), checks RDS_RESOURCE_ARN, RDS_SECRET_ARN and an AWS region variable (500 if missing), loads the user's tools, and returns only items with no toolId or whose tool identifier (mapped from the tools table) is in the user's granted tools, reshaped into snake_case fields with parent_label and color always null.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/navigation/route.ts#L35-L160",
+          "version": "repo-lines-v1:sha256:e8009df3003487779b71ed1b6e70d78342f39ec9900900e4ccbea0f459f5d021:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTBjMjUxYmQwOTU2NDdlNzk5NTNkOWYzODU3M2Y5YmFkY2JiNTc3NWI5MTU3NjNkMDMyNGRkMjZjNDEwODA0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4YmFlM2QzM2YwOWIxNzIxYjEzYzAyODUzMDliZjM4MjNmZGYxN2ExOTg2Mzc4ZWE4ZDQ5ZWU0NmI2MzEwNjM2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjllMTcxYjMwYzg2MTg4OTIyODQxZDBkODMzNjhkN2MwY2UyNjA3NGI5OGVlYzdkYWRiMzZhYjliNjQ0YjBhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyOGIzM2EyYTMwNDgxMTMyNTg4NTY1ZGVmOGU0ZmMxOWNiZThhZGIwNmE2YjUyMDQxYzliNDZiMzcxZWMwMTc4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc055be0ab7c42fd9ef0162dedbbd259",
+      "statement": "The sidebar API does not enforce requires_role and does not filter on is_active: it filters only by tool access and calls getNavigationItems() with the default activeOnly=false, despite a header comment claiming admin items are hidden for non-admins.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/navigation/route.ts#L8-L30",
+          "version": "repo-lines-v1:sha256:68ea64216c200981810d54e69b970093189e8098f6423317cb10225eb2daa8d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MjJhZTYwM2U5YTI5ZTM5NjM3OGE2YWVlMmI5Y2UyNWE2MGY0ZDMzMmU0NDJjZDc3N2NhOGI2ZDFjMjExYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NGZmN2Q3MzdjOTFiMjc4M2IxYjJkMjExMjIwYTI5NWUwOTI5MTNlYTU3YTZiNGJiNjY1NjA2ZmJkMmFkY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNGJlZjRhNDBhM2JjNjk4ZDU2MDU2MTRjMjU2YmE3ZTI1MzNiZDBhMzI1ZjgxMWE4NjJlOWY5NjRmMmI4OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyY2I1NDZiNTg5YjNjY2RhYjVkNjg2NmI0YmIyMzBlNzE1MTQ5YWViYjBmNTg0NzZlYzFlMTlmNWI5NDFhN2QifQ"
+        },
+        {
+          "resource": "repo://app/api/navigation/route.ts#L88-L120",
+          "version": "repo-lines-v1:sha256:afd4df09a249c13dd9880528284f2ec34c3b7cf27520d92de47c7ae6ace51e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZGEzODQ3Y2UxMDZjM2M2MDg3ZTQ5NTQ1MWI1OWM0MDYzMTdlZjc3YmVkODZmZjAyMTQ5NjE0YjRmZWY4MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MzQ2MDBhM2M3ZjdjMDBmMGZmN2U1YjViMWJmMmE5ODQyMjMwZDdiODBhYjdhMDgwYjBlZTRhNDM2OTIzN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MzIyNGRkYzU2OTdlMDI3ZTUzYWViYjc1Yjc1MjU5N2MwNzI4ZTY3ZDU5OTMzYzVkZjg5ZjFlMTY5ZjZlYWIifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L266-L280",
+          "version": "repo-lines-v1:sha256:8dc0694d91dd890b599745d3bd362415ab52d93d99c7c281e51c59d6a263c618:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMzdkNWI4NWRhMDAyMWIyYmU5YzBlZmU5ZDlhMGRjOWNiZmJiNjgyYmE5NzAzZWVhYmQ4YTU1NjZkNzRhZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMTVjMjc2MTlmY2JmYzlkZDEyNzMxNWIwNjdiNWQ0ODZhNWNhMDkxMDkwOGQyZjZjYzg1MzRiYzY4NjRhNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYTc3Y2I5MjFkOGEzMmZjN2U5YWZlMzViN2U5YjkyNzQ4ZmY1NjY5YjhhNThlYTE2ZTQzMjE4ODNjMDJjZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YWNkMTA0Y2MzZTJjMWFhZTkwZTNiZTI1ZjgwMzgwNjJmNjkzNGE3NWM5ZWIzM2E2YmI3OGIyNmFhYTA3ZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ef068c03ab44a8db91b45bd040337b5",
+      "statement": "NavbarNested is a client-side sidebar hidden below the lg breakpoint that fetches /api/navigation on mount (treating failures as an empty menu), builds a two-level structure from parent_id (top-level items and their direct children), sorts top-level items by position, and falls back to /page/<id> for page items without a link; it is mounted separately by several protected layouts.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/layout.tsx",
+          "version": "repo-file-v1:sha256:f1849dc01dacf1a68c0142186ec8fceea220dd367a45add3da1883893d65ddc6"
+        },
+        {
+          "resource": "repo://app/(protected)/page/%5BpageId%5D/layout.tsx",
+          "version": "repo-file-v1:sha256:60fa3fdf8210ea54782bb7ffef21985b5efee74d43677caee7dbb824e8c649b2"
+        },
+        {
+          "resource": "repo://components/navigation/navbar-nested.tsx#L55-L170",
+          "version": "repo-lines-v1:sha256:490310a0431916458cc2de7fe4dd2a5da9add24170e7005842ca14dba98c9545:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmZiNzBlYWJlMTc4YjI2MmZlNjY4MDhhZjBhYzFkYTEyMTM3ZjM1ZTFiZGQ3MmQ5ZTlkN2Q4MThlNWU2NTRhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZTIyZDk4NWVmNzRmZTllNWQxNWM2ZGIwOGMwOTk1N2NhNGY1YTJiZDZlMWNjOGFmM2RlOWY4NDMxNmYxNTRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMTQ3OWY2MDAwMTgyZTM2ZDE1YmM5NjJjMTc2ZWU4M2E0M2EzY2FiMGQ4MTlmMDE5M2U0ZjUyNTg3NzYzYzNlIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bcea8c210864a318f235a86b6011028",
+      "statement": "LinksGroup renders an item with a link and no children as a direct link, and an item with children as a collapsible that is inline when the sidebar is expanded and a flyout when collapsed, with page-type children shown as description cards; icons come from the iconMap allow-list and unknown names fall back to IconHome.",
+      "evidence": [
+        {
+          "resource": "repo://components/navigation/icon-map.ts",
+          "version": "repo-file-v1:sha256:71b9f0f993b349bec8b4cfe9080dce7d1f003b295851de0e65fceb40a6bf5a8f"
+        },
+        {
+          "resource": "repo://components/navigation/navbar-links-group.tsx#L28-L199",
+          "version": "repo-lines-v1:sha256:ad7006d6750100a7354b5655cc0e03bc6324c684ddec3053ace554375cb23475:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1OGEzNzRmMDA0YTNlYzc0Y2Q1YmJiYjQwYzFiOGE1YmNlYTFhMWJlNGNmNTFiZWZmNTRlMDA2OGQyNTg3OWQ0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3M2RiMGM2ZDExYWYwN2UxZWYwMTgzMzcxYTY3YmY5OTBhNDM5OGY0OWYxNGQ3N2FmYTU3MjM5YzU0ZTM5MjBiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNzBlMzFlZjM2MzhkMzMzM2MwNDA0YjMwZDQ3NDdiMmQ4YmYyMDAyMzJkYmFjYzYxZWU4OTg4NjU2MDIzODY5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_087f9c9020e64858b0010197af7d0f72",
+      "statement": "The /page/[pageId] server component looks up a navigation_items row by link /page/<pageId> with type page (calling notFound on a miss or error), then lists its active type-link children ordered by position as cards, without applying the per-user tool filter used by the sidebar API.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/page/%5BpageId%5D/page.tsx#L13-L88",
+          "version": "repo-lines-v1:sha256:44b7a172ecc4408da10263c2eec228dc1fafaa968cbfd4a3b6da11b3d3e75be0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3Zjc4N2M5ZWVlMGFjMTIxNTdjNDk1MWQ0Mzg3MDIzZTdkNzg4Mzg2YjE4ZGRjNjE0NDBlODRkMzMyY2ExNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMjBiNWExN2IwZjIwMzIyOGI5ZDc1ODRmNTM4YWQ4MWIxNTdhODgwYjJmZGJmYmYzZTIzYzNkNWYzM2Q3MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61dfefa1074d4e99b651acb68c58148a",
+      "statement": "The admin form derives the link of a page-type item as /page/ plus a slug generated from the label, ignoring any typed link, and limits parent choices (links under sections or pages, pages under sections, sections without parents) and requires a link only for type link; these rules are enforced only in the form, not in the API or database.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/navigation/_components/navigation-item-form.tsx#L29-L150",
+          "version": "repo-lines-v1:sha256:d4d499135446ecb75c0a9f8aa2a7a5cfdafdbd09e73113f1dc624b9063f15013:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYzA3Y2UwOTk1YmM5ZGJkMDdkNDdlOTc0NmMxODA5MTYyNDcyMDk2MjJiZWU5OWUyZDI2MDJmYjk0N2JiN2I0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkODUwZDRhMmQ2M2E3MDlmYmZhMTk2ODdlOThmZmQ2YjI1NGVlZjU0YTdkMzU4MWI1ODE5NWUwZGJjNDRmOTNlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1NzE2YmJkNGJiMmE0NTMxYTViZWQ3YTI3MzUzZWM4YTY5NjU2NWQ4Y2JjNTMyZjFkMDllNjA0OTg3NmNlNjQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5MWVjOTdhMGE5MDA0YmU4Yjk3YmU5NDZkNGQyYmMyMjkzYTBkMWFiZWQ0MWMzNGYxYmQ5MDJmMjA2ODkwMTA3In0"
+        },
+        {
+          "resource": "repo://app/api/admin/navigation/route.ts#L44-L100",
+          "version": "repo-lines-v1:sha256:aeeea343fe3439d46a41673e1ca75389bc854a64eb7e72dcb383ed1350227b66:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMzI3MTM1MDI5NzgwNjMxYzhhMWEzMDYyNjM0M2Y5YzA1NmE1YTMyNDA5ZWEyNGJmYzM3YWRjZGExNGQ5OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWQ4ZTg1MzQ5ZmUxMTgxOTg4NTk3NmVmOTZjYmUzZjZmNjVjMjg4YjI5MDcxM2FjYWRiZGY5YTkyODAzODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNWZlN2NlNjZkMzNiZGQyMzYxM2Q5NWU4YjZiOWQ2ZDE2Mjk5MDYwMWJlYjA2OTcyNzQ2MzNmZDE5YmU0ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70d8ebac23754660974907b13b65d238",
+      "statement": "All /api/admin/navigation handlers call requireAdmin first; GET returns all items including inactive, POST requires label, icon and type and updates when body.id matches an existing row otherwise creates a new row, PATCH sets a single item's position, and DELETE /[id] removes an item.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/navigation/%5Bid%5D/route.ts",
+          "version": "repo-file-v1:sha256:d654e2b6f4d5043d10abb5a48fefdde74f730c6000c61b0828664249014a9917"
+        },
+        {
+          "resource": "repo://app/api/admin/navigation/route.ts",
+          "version": "repo-file-v1:sha256:337e80c3c059a694c5080555bad3e19797462f87241bd0c08b25998301b9f21f"
+        }
+      ]
+    },
+    {
+      "id": "claim_5daf0776c90b427b83124a77860041a7",
+      "statement": "NavigationManager organizes items into a tree and allows drag-and-drop reordering only among siblings with the same parentId, persisting each sibling's position as index*10 through PATCH calls, then refetching, and reverting on failure.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/navigation/_components/navigation-manager.tsx#L30-L170",
+          "version": "repo-lines-v1:sha256:e53ae63d2d0d3311ca8e2fd06403926692c21467cdc22277200718889ef39652:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNjcyMWNlZTk2Yzk5ZGM2MzI4MjFlMmUxYmM5YzkwNmExMWM5NDQ4NWE2ZGVjNTZlYTg3Y2JlN2ExNmU4MzhhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4N2FjMWQxYzZjYTE1ZjcxMTljY2FjNWZhOWFkNmQxM2IxMGNhYThmOWE1NDcwZGI0NTg2OTUwNDNmZWQzZGU0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNTU0Zjc3ZDBiYWRmNTM1OGQ1OGVjMTA4ODAyNzc3NTg2ZTNkYzk2OWRiNzM4NWE3NTg1OTg0M2U5ZGU0ZTU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwNGI5YTBiMTZiOTkxMGJhYTVkMGE0ZGNhZmY4YTYwYzQyOTYzM2JmMmFlM2NiYWNjODIwMjkwNzU4MGQxMGNhIn0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e6ccf98ca94f5ff8b7cffc19607dab0b2844dbad9ef74ad68ca80c843b14f39e",
+  "claims": [
+    {
+      "id": "claim_ac15d2847ead477e88d7022b20004e04",
+      "statement": "The S3 client resolves bucket and region from the S3_BUCKET and AWS_REGION settings (database setting with 5-minute cache, falling back to env vars), defaults to bucket jocular-kangaroo-documents and us-east-1, caches config and S3Client at module level, and clearS3Cache is invoked by revalidateSettingsCache when settings change.",
+      "evidence": [
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L14-L53",
+          "version": "repo-lines-v1:sha256:627e1182261ef545366dbf2f46c12c8fc4fe2f9b152a55395375fc7b7d9b964b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3Mjc5YTExMzkwN2EzZTc3MDZhNjg1Y2IxOGVmNGVlYTdiNGY2ODRhM2JiMGFkYjg5MDgzODhmZTc3YmE0M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMzI1NDJkNWNhNjQzNTA3ZTRjMjg3MzNmNGE3OGNlY2MwNWRmOWIzNzEyY2Q4NTNjOWQyNDExYjlmZjliNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNjE5YjNjODI4MTk1YWExMTIyN2RlNGUxNzU0Y2RmY2ExYWM5NTFkZmVlNDVjMTJmZmZhMDVjOGU0ZWZjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZjI3ZDg0ODNlOThjZTZmMThiZThkZDE4ZTg2YmU2MmQzYWJjMzRiNDcxYjA2YjFiZDI1NDgzNDlkMGU4MGYifQ"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:08046da94037ffb93072b9e7582e51b5850885267667fc9a294eeac991ceb16d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MzYzYmU2ZGFkZGY4NTE1MzUyMTE5OTgyZGYyN2JiMzJjZTg2YmVjOTMxMzBlODdiZmIwYTlmZThjZGI3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTMwNGZjZDdhOGRkNDUxMWU1YjNlZjYzZTVmMzc4NTZkOTVjMGQzOWM2MWZlZWUxMTg1NjRiOTQyOWI3YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxY2U0N2Y2ZGRmZTkxZDViZGFkYzk4ZjE4NGFkYzgzNTRkNmU4N2E2OTg3NzlkYTI3NjA2OTlmZTRlNTJmMTgifQ"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L122-L129",
+          "version": "repo-lines-v1:sha256:4734f857289e4989d62388c25494d82a0b5b3478ed9776c75ce871212499da15:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlkY2EwMzljNGMxOTA0NmY1NDE5ZDA3Njk3NzI3OGRjMTRlODFkOGIyMWIyYzIwMWE3NmRjMDIzYzc4MWNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzU1ZDgxZTEzZWVkZDc2MDY3MmEyNzE4ZmJlNmE4YzNlYTc0MjI1ZTdmY2VjYjE1OTFmYWJlMzIxODAwZDk2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZiMWQwMGNiN2I1Y2FlZGRkMmU1MmVhYzQ1NDM3MGVkMTBiZWUxODEwZjUwZDkyYjk2NWEyYzRjY2E5MWRiYiJ9"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L56-L70",
+          "version": "repo-lines-v1:sha256:6e1a67a4b0034a370bb76b8a8eec24a3a9db6aadf9e26f8de00a8922ee59f46d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNmYmVkYzhhZGFkMDc4ZjQwYTViMDEwODYxMDQzMzc0MTgwYWQ0Mjg4N2U3YmM5ZDBlZGJhNWE4MDFkOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMTE0MWY0MWI4ODU0YzI1NmVlN2Y0ODFhZmEzYzViZTdjMDMzY2NjYTA4NDRjZWQ4MWQ1YWMyZmEwMjkxOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNDAwYTk4MjNlOTk3MjY1ZGE0OTAwYTc3Njc4NzljYjFkODE0MTcyY2Y1NmE5NzI5YjRlYWZmMWVjNDcwOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_110aeec580ef4d9aafd96676da719d7f",
+      "statement": "uploadDocument ensures the bucket exists (creating it with a CORS rule if missing), stores the object under key `${userId}/${Date.now()}-${fileName}` with userId/uploadedAt metadata, and returns the key plus a 1-hour pre-signed GET URL; failures are wrapped in coded errors such as S3_UPLOAD_ERROR.",
+      "evidence": [
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L66-L182",
+          "version": "repo-lines-v1:sha256:ebe1d3e4057f8c39ff8598d161b72c8efc468a91a4858c024b604e5b07b098a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMmY1ODY5YjhlMzhkOTgwODgxOTY1YzFiY2Y3Y2QxZTdkYWZiM2IyYmM3Y2FlYmU2MzgyMGYwYjI4NzU4M2QxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwMTViZTRjMDFiMjQxMWQ3YTcwYzA1MDBiNzk0NmU5YTlmN2Q3MWFiZjQzZmNiOTgyYWE1NjcyMjhiYTJiMzVlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNTcxOTZhNDg1ZjFjODgyMGM0ZmVhYmE1NDhlMWNkYjllMTFiZjEyN2FiNTlkNzMyYWEzZjc3Mzk5NmI1MTg0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_05262f6050d644bdb178a681b7c66608",
+      "statement": "The intervention documents route is the only caller of uploadDocument/deleteDocument; POST requires authenticated users with 'interventions' tool access, rejects files over 10 MB, buffers the file in memory, uploads to S3 under the prefix intervention-<id>, then inserts an intervention_attachments row, without transactional compensation if the insert fails.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L8-L140",
+          "version": "repo-lines-v1:sha256:a7793ec518b1dfb9903d47c7baa1071beaa49f4215578432f332697dbaf4cd1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlYTMxOGNhYWJlNTA3MmQwMDkzODk1NTRkNzQ3YTliZjNjZjFjYjNkMzdjMDMzNWMxYWJhNWIzMmFmZGMyNmYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiN2YwOGU0ODAzZjZlYWNlZGU4NzE2MWZkYjJjNWYxZWZmOGFjMTZmNmVmMjQ0ZmUxOTVlZjU3OWY0MWY0NmZkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiOTk5MTRlYTZiNTQyY2Q5NDkwNzEzZmNhNGUwZGFiODE4OWM1YTdjNzNkZjZiZDRhN2Q3NmZkNmIwMTQ3OTA5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d569c733ce6445b6b9eba423eea668e7",
+      "statement": "DELETE on the documents route only permits the uploader or an Administrator to delete an attachment, deleting the S3 object first and then the database row.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L213-L330",
+          "version": "repo-lines-v1:sha256:76fd9e8399502afb2bf5031f98f425fc555aea525fe047e9220bf214dee26885:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlN2UyNmE5MjdhYjU1ZDQ3OGJkMTRjOTU5NzA2OWQ3MDlhOTFhYjcyZjI0ZDgwNzVmNWI1NGZmNjZhZDM0ZTBmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNjY3YzBlYzliOGVlMmJjNWUwNmRmYTRmNGVlNTljMjkxNjdhYzQ2ZjIxNWY2MjAzODRiNjgzZTczNGIzYTQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlYmZhNDUxNTE3ZmIzNWJkZjRlOTQ0Y2ExNDZlODViYmU0NTA2N2RmNDY2ZjIxNTZlOTJmNzdkOTdjOGY3MzYyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6c2720b681743b7bbd0fb5bf92c9154",
+      "statement": "StorageStack defines a DocumentsBucket with all public access blocked, S3-managed encryption, versioning, RETAIN in prod vs DESTROY with autoDeleteObjects otherwise, an unfiltered 30-day expiration/noncurrent-version lifecycle rule, and exports the bucket name as JocularKangaroo-<env>-DocumentsBucketName; it is instantiated for dev and prod in infra/bin/infra.ts and configures no CORS.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/infra.ts#L133-L138",
+          "version": "repo-lines-v1:sha256:6395d980e54d762c7c6e11c7764120379cd1926d40ff40f380ad76e9444d2344:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3NDg3YzhjNDZlMjBlNWNlNGQ0OGM4Y2NmNTQ0ODgxMGYyYzcyNjg0NTUzZDNjMDY2NDFmOWRjMTJjYmU4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU4Zjg4Mzg4NWY2OTkxZDlmMWY0OTBhZjk4NzA0NGYwMjc2NmFlMTM1ZDYwMjdlZjYwNTRiMjEwOWY1OGU4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjM0NzYyY2JkNDNiNjA1MTY4OGViMjBlN2JmYmZjMDI0ZmM5NzNjMjY0MmVmMTgzZmMwOTE3MGEzNTAzNDRkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMwNGJjZGE1YTliMTE0NDFmZmY1Y2E1OWVhNTYyYTllYjAyNWQ3NDMyODYxYjVmNDdjZWM2NjAyZThkMmZhYyJ9"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts#L82-L87",
+          "version": "repo-lines-v1:sha256:e587b04d9b961bdd6203137b7e77a67743bd7f0a0595954c84eb3ea11ae2e709:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5NmFmZTEyNzZmNjBhMjIzYmI3NmNkYTE1MDUyNmY2YzQ3MzNhNTQ1NzBlOTNiNmI1NDY1NjQ0YjAxNjZlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczOWI4NzdiNDg2NGQyZjkyYTdhNGUzMTYzMTM5NTc4YjdiMDFlNTRiMDgzYzcxOWFkMzlmYzY4MDA0MTVjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA3NDhjYmUzZGE4NjVlMDkyN2ZmY2I5Zjg5YTQ3ZDVmZDljOWZjY2EyMTVlOTQ2YjUxOTJmM2ExMzJjY2RjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE1MzFlMWQ5ZGZhMzQwOWNmOTg2NTI4ZmExODVjYTU1OWM4Y2VjMzg0ZmEwMzFhNGJkMmYzYWJkOTkxNzFhZSJ9"
+        },
+        {
+          "resource": "repo://infra/lib/storage-stack.ts#L1-L37",
+          "version": "repo-lines-v1:sha256:3d72b2d5a3c225e9ca0ea7848f0e41d6bc01084ffad3c6cbbea392e66de25c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzk1MDNiNjZjMzQxNjYwZDAzODFjZjk0YjIxMzNiYzc5YmFhMTQ0YzMyZWFmY2Y5OTk4ODdjYjlhMWE5ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8478fa1079654c6fbdc76bbd269c2abb",
+      "statement": "extractTextFromDocument dispatches by file type: pdf via lazily imported pdf-parse core (bypassing index.js debug routine), docx via lazily imported mammoth extractRawText, txt via UTF-8 decode; ppt/pptx throw not-implemented and other types throw unsupported; extractors log and rethrow generic errors.",
+      "evidence": [
+        {
+          "resource": "repo://lib/document-processing.ts#L17-L100",
+          "version": "repo-lines-v1:sha256:e5b11b2f6fb64cc3721e13992b2387dd5d6579dc287d380defa5b741ac298096:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDc5NjllNmM0MDY3ODgyN2RjZjFlODc0MGIwNmM5NDk2YTRlMjM0ZWQ5MmVlNDNjNTlhNWFiMjU0NTVmZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZTJmNzU3MDlmZGU0MmQ4M2RmYTA5N2JmZWQxMzcyNzEwYTc3YWQ4YmY3MjhhZGVjMjZjMzQzNDg3Y2U0ZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28ba588270e04a4e970a3ac67d5d5679",
+      "statement": "getFileTypeFromFileName maps doc to docx and pptx to ppt, passing unknown extensions through, and the document-processing helpers have no callers elsewhere in the repository (not wired into the upload route).",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:ee568a38ada760496c8a8454c47cb2af2feb7da032e34193023a99839c087531:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNmUzYWVmOTAwN2NjZmY3YTdiMzgxNjM4NTc0MTNhYmFjZWRmNDBlM2MxNzM0NjcwMzQwMmExYzZkYmFmYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OTM0ZWUxZWI3MWJjNzdkMjJlZjA5Y2JlOWY0NWIxNDUyNWQwNTIwMDMzYmNmZjFhZmRlMjJjNDI3NGVjOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZWM2N2FmNTU2YzgwMWY4YjI1NWVhODRkYzViZjkzZGQyM2U3M2MyNzA1NDNkMjc4MWExZTFlNjkyM2Q1OGYifQ"
+        },
+        {
+          "resource": "repo://lib/document-processing.ts#L103-L122",
+          "version": "repo-lines-v1:sha256:1f76e8a0d75b61653d4a91985a157dc36a2304b2492f66938aeaba33156cfd4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YTEzMmNkMjljMWFlMTM4OGMxMmVhNWE5NTc4MWZhZjliZDE4ZDcxZDdmMmM5ZmI5Y2FmYmMxYWRmM2I0OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNThiMDZkNmUzYzU5MmY0YTU2OWQ1NDMzYzc1ZmIzOTM3MjQ0MjhiZGI3MDY1ZDZiYzdkNTRjNDJhN2Y1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_579bd1e9dfd64dfb9f92e8b5b0c80353",
+      "statement": "The S3 large-upload plan (pre-signed PUT URLs via an /api/s3/upload-url route, direct browser upload, post-upload processing) is only a plan with all next steps unchecked; the current implementation proxies uploads through the server with a 10 MB limit.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L62-L72",
+          "version": "repo-lines-v1:sha256:5d9cc4bf97f750d27b54f38a02b908528fa81c2ab4d35ffdf6f1642029743ac8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYjBlZTRjMzRhOTk4NzI1OTJhNmE5MDYwMzVlZjAwZjEwNmRlOGMyN2IzODJkYjUxNTg3ODVhYWE4M2UzMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MzIwMjUwN2VkNzhjNmQ5YTQ1NTQxMzQ3MDQ5OWI2YjJiZGJkOTZhNzFjZDhjN2FiYzJlZTQ3ZmM0ZmNmZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MDYzOGFkN2IwMTcxNjk2Yzg4MDA2MmEyZjgxMGE5MDg0MDQzMzdkYTdlODU2OGZiYjM2OTczZTI2OTJhNGIifQ"
+        },
+        {
+          "resource": "repo://docs/project-plan-s3-large-uploads.md#L1-L73",
+          "version": "repo-lines-v1:sha256:8fe0ad9ddc7a7f390bc64544511f4224994b024bc68a1ae23e402c12dc24973b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OWIwOGZmY2EwMTliNDZlZjdlN2MzYTFjZDQ5OTgxMjI2M2UyYzUwM2UzN2M2YmQwNGUxZjE0NDljYTgwMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMTMzMjQ3NzEzNzJlMmFhYjIwZDYwMGE0M2U0MTVmOTI0MmIwYmZjNTYzNWJhNDdkOTljOWRjNjVkZWQ0YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0a321be9fdadd6d71fde6ad3410deda6ec7f0cd8fb02ae38509fa60ecc48a016",
+  "claims": [
+    {
+      "id": "claim_da33d9e888f94311b9f8488bac013aaa",
+      "statement": "The app is a single Next.js App Router application whose root layout wraps every page in AuthSessionProvider, GlobalHeader and a sonner Toaster. Route groups (public) and (protected) attach layouts without affecting URLs. The (protected) layout only wraps children in UserProvider and enforces no authentication itself.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/layout.tsx",
+          "version": "repo-file-v1:sha256:e237ab235dbf3a7a6abea64fe77fd817fee1713d6b3ff75974f7e6c7912cad43"
+        },
+        {
+          "resource": "repo://app/layout.tsx",
+          "version": "repo-file-v1:sha256:387b4eace0cc69aa8533a2ca1afd25ed73e374323f91ae32e693f748971ba654"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d5d98347b384e00abbbe35ce9e2aa2d",
+      "statement": "Authentication is enforced globally by middleware.ts, which wraps NextAuth auth(), allows an explicit PUBLIC_PATHS list and static assets, and redirects any other request without a session user id to /api/auth/signin with a callbackUrl. Server actions and route handlers still perform their own session and tool-access checks.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts",
+          "version": "repo-file-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts",
+          "version": "repo-file-v1:sha256:25f864d31818e951103ce13ca46cd7535f4814c0f22312e3acd6a8daa644d952"
+        },
+        {
+          "resource": "repo://middleware.ts",
+          "version": "repo-file-v1:sha256:dda98913783e7c8c946876355a07da214ea4c0bd21a02570d8c08a883c912a40"
+        }
+      ]
+    },
+    {
+      "id": "claim_989eb6470ac14871a0ed02a96de3923c",
+      "statement": "Application logic is in server actions under actions/db and route handlers under app/api. Actions return ActionState<T> using handleError and createSuccess from lib/error-utils. getCurrentUserAction resolves the caller from the NextAuth session, matches or relinks by cognito_sub or email, creates unknown users with the default student role, and updates last_sign_in_at. Tool authorization uses hasToolAccess, which joins user_roles, role_tools and tools.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts",
+          "version": "repo-file-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts",
+          "version": "repo-file-v1:sha256:1f96fa489db51ea16020539b561fa86603dc450c82c42d61145461c7ffa2aaa2"
+        },
+        {
+          "resource": "repo://lib/error-utils.ts",
+          "version": "repo-file-v1:sha256:eb970ace5ebf6dfb74db82ba15c0019d24b611101af8f4d87a4a194cd5584e52"
+        }
+      ]
+    },
+    {
+      "id": "claim_3368e3915f9e4d168baaad0168a70c95",
+      "statement": "getServerSession in lib/auth/server-session.ts wraps NextAuth auth() and returns a { sub, email } session object or null, never throwing. The older lib/aws/auth.ts Cognito verifier returns a placeholder user and is not the session source.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/server-session.ts",
+          "version": "repo-file-v1:sha256:d62f3695f320e87fe8ab49f7eff991252534f36e66fff037690fd6f8a37051b3"
+        },
+        {
+          "resource": "repo://lib/aws/auth.ts",
+          "version": "repo-file-v1:sha256:7a5cef63ae72fa451b906745c5ca0416dfc1a16fc37858262cc7704e7c8f2bbc"
+        }
+      ]
+    },
+    {
+      "id": "claim_9632aac335994c459a6d18bd9a1462a7",
+      "statement": "Auth uses a single Cognito OIDC provider via NextAuth v5 with PKCE and nonce, a public client, prompt login, and stateless JWT sessions with a 24-hour maxAge in an httpOnly cookie. Expired tokens resolve to null. The CDK AuthStack makes Google the only supported identity provider for the Cognito client and disables self sign-up.",
+      "evidence": [
+        {
+          "resource": "repo://auth.ts",
+          "version": "repo-file-v1:sha256:297e561d0679328c13c04f0f09d543db8ef22e120578deb8e241715cf40f9c00"
+        },
+        {
+          "resource": "repo://infra/lib/auth-stack.ts",
+          "version": "repo-file-v1:sha256:6c5f2696c1c315299027359f37aa849476b7c878be10b0c553418480825a2b6c"
+        }
+      ]
+    },
+    {
+      "id": "claim_54ffaa54acc04a2890b204569e9dbebc",
+      "statement": "All database access goes through the RDS Data API (signed HTTPS calls from Amplify SSR compute, using the compute role's credentials) against an Aurora PostgreSQL Serverless v2 cluster with enableDataApi. The application keeps no TCP connection pool. The Drizzle client is wired in but application queries still use the raw executeSQL adapter.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/database-stack.ts",
+          "version": "repo-file-v1:sha256:d09582f294399232ba5f73286a01157c8c4f12347bffcfd5d3b0bb2bb5b645dd"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts",
+          "version": "repo-file-v1:sha256:52366d27c8c704aefe2502ffd3d5a5959e332ae170e7c0373d656c8dc69df4f1"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts",
+          "version": "repo-file-v1:sha256:e6e5c768ac8d8db2900bd49e7bf4736c1d44d3554fef19eb67b9952d311e4256"
+        },
+        {
+          "resource": "repo://lib/db/drizzle-client.ts",
+          "version": "repo-file-v1:sha256:3dfa4f5f98310d4cded6d7729625b009ef987e1fdff64c50878c46482c039da6"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b6fb32bd3f14ef1b04813f42f94b31b",
+      "statement": "lib/settings-manager.ts reads settings from the database settings table through getSettingValueAction with a 5-minute in-memory cache and falls back to process.env. The S3 client takes bucket (S3_BUCKET) and region from these settings, and revalidateSettingsCache also clears the S3 client cache.",
+      "evidence": [
+        {
+          "resource": "repo://lib/aws/s3-client.ts",
+          "version": "repo-file-v1:sha256:edad4b9e6899b4487fe1a13949ee9c9ac9028c9bf4ba8abae00b63624caccf37"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts",
+          "version": "repo-file-v1:sha256:f6ec0735c26eafa821725118f371cc87bf333ab08005b92d9214caa07da07b7d"
+        }
+      ]
+    },
+    {
+      "id": "claim_c992bca5d60347d1aca7af9bbaba259e",
+      "statement": "Intervention document upload (POST /api/interventions/[id]/documents) checks the session, resolves the current user, requires hasToolAccess for the interventions tool (403 otherwise), rejects files over 10 MB, uploads to S3 under a key of the form userId/timestamp-fileName via uploadDocument, then inserts an intervention_attachments row through executeSQL.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L1-L125",
+          "version": "repo-lines-v1:sha256:2f2424fc45171312a9ace553d0a1fe9ef95b21f30e27129b5cfeb2623ea9761a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYTZlM2FlZjkwMDdjY2ZmN2E3YjM4MTYzODU3NDEzYWJhY2VkZjQwZTNjMTczNDY3MDM0MDJhMWM2ZGJhZmFiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMzNhNmJhNWE4OTYxOTI2NGNmNzhhYjgyYTRlNzQzNGQyYjEwYjJhZmY0ODMyMGE3NTVhNjU2ZWFiOWQ5NDY0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3YWUwYjBjM2ZhOTc2Njk5ODkxMWJkYjE0MTAxYWQ2YWFhOWQxZTRmZjc1ZWYxZGM3Y2I2ODUzMGIxNzFlZGNlIn0"
+        },
+        {
+          "resource": "repo://lib/aws/s3-client.ts",
+          "version": "repo-file-v1:sha256:edad4b9e6899b4487fe1a13949ee9c9ac9028c9bf4ba8abae00b63624caccf37"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2fca7a8fbd04d6791b8ca01794bce4b",
+      "statement": "infra/bin/infra.ts instantiates DatabaseStack, AuthStack and StorageStack for both dev and prod, plus an empty placeholder InfraStack. FrontendStack (Amplify) is created only when the baseDomain CDK context is supplied. Stacks share no cross-stack references. Stack outputs are copied manually into Amplify environment variables (AUTH_*, NEXT_PUBLIC_COGNITO_*, RDS_*). Amplify builds write AUTH_, NEXT_PUBLIC_, RDS_ and SQL_ variables into .env before bun run build. amplify.yml also writes S3_ and NODE_ENV.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml",
+          "version": "repo-file-v1:sha256:d9aa3aa56666d28718522399665392a8f5c410dd7db81c365781ca009a7a4010"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts",
+          "version": "repo-file-v1:sha256:565449b7f4b4c9a215f0c8c87551955b2fadec44d0237693c961c809ff403dce"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts",
+          "version": "repo-file-v1:sha256:52366d27c8c704aefe2502ffd3d5a5959e332ae170e7c0373d656c8dc69df4f1"
+        },
+        {
+          "resource": "repo://infra/lib/infra-stack.ts",
+          "version": "repo-file-v1:sha256:0a29125f80923f040e9ddb192d2646968513621519f058403d3979539c85cb74"
+        }
+      ]
+    },
+    {
+      "id": "claim_65a0e14d8ec34237841d3696633344ea",
+      "statement": "DatabaseStack provisions a VPC, Secrets Manager credentials, an Aurora PostgreSQL 15.3 Serverless v2 cluster with Data API enabled, an RDS Proxy and a db-init Lambda custom resource. Prod uses 2 to 8 ACU with a reader, 7-day backups, deletion protection and RETAIN. Dev uses 0.5 to 2 ACU and DESTROY, and its security group opens port 5432 to any IPv4 address (marked DEV ONLY), while prod allows only the VPC CIDR.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/database-stack.ts",
+          "version": "repo-file-v1:sha256:d09582f294399232ba5f73286a01157c8c4f12347bffcfd5d3b0bb2bb5b645dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_07feaa218cf24b04b80f8d7dce0bbe9c",
+      "statement": "The db-init Lambda runs through the Data API only. On an empty database it runs initial files 001-005, then always runs the files listed in MIGRATION_FILES (006-010) exactly once each, tracked in a migration table. New migrations must be numbered 006 or higher and added to MIGRATION_FILES.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:b4247f41caac6b481fcc5660270f8114b36e4105b8a9a4a295209a4366827c29:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YzIwN2U1ZDI1NzQ2ZWE0MDcxOGM5ZGY4NTUwOWQ5YzI3MzJiZjBmZDdhMGYxODQ4ODhhYWVkZDIzNmVkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjQ0Zjg3ODFiZjgxYzA4NWY0YTA5ZmI4NDYxODEwMGFkNjJlMWQ1ZTBhNDMyOTUwYzJmNDMwZDAxZmJjNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZDNiNTc3NzVhNGFhNWM4ZmNmN2ZmNzg2ZTMwZDMyMzI1NzI4MjQ0ZTMxYTg1YTMzYmE4YzU4YzAzMWI3Y2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d82687f13b641f18b497c45b799a0a1",
+      "statement": "FrontendStack creates an Amplify WEB_COMPUTE app with an SSR compute role and a service role, both granted rds-data and Secrets Manager permissions, and applied via an AwsCustomResource updateApp call. It also creates a CloudFront-scoped WAF web ACL with a 2000-requests-per-5-minutes per-IP rate limit. The ACL is exported as an output but not associated with the Amplify distribution automatically.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts",
+          "version": "repo-file-v1:sha256:52366d27c8c704aefe2502ffd3d5a5959e332ae170e7c0373d656c8dc69df4f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_b832340539414028a2e86ebfb5ab9b58",
+      "statement": "StorageStack creates a private (block all public access), S3-managed-encrypted, versioned documents bucket with a 30-day expiration lifecycle. It is retained in prod and auto-deleted in dev. CDK does not inject the bucket name into the app, so the app resolves it from settings and environment, and lib/env-validation.ts lists S3_BUCKET_NAME as required.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/storage-stack.ts",
+          "version": "repo-file-v1:sha256:3d72b2d5a3c225e9ca0ea7848f0e41d6bc01084ffad3c6cbbea392e66de25c59"
+        },
+        {
+          "resource": "repo://lib/aws/s3-client.ts",
+          "version": "repo-file-v1:sha256:edad4b9e6899b4487fe1a13949ee9c9ac9028c9bf4ba8abae00b63624caccf37"
+        },
+        {
+          "resource": "repo://lib/env-validation.ts",
+          "version": "repo-file-v1:sha256:02f84c2b8b7e8c502e5ef6c838d8a6ad29b843ca26406a0c82f308a019d2d810"
+        }
+      ]
+    },
+    {
+      "id": "claim_65db0dcb3d64487980306cef323f4e56",
+      "statement": "docs/SPECIFICATION.md is partly stale relative to the code. It describes Next.js 14+, Admin/Staff roles with a users.role column, and AI/chat folders, whereas the code uses Next.js 15 and student/staff/administrator roles assigned through user_roles.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts",
+          "version": "repo-file-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc"
+        },
+        {
+          "resource": "repo://docs/SPECIFICATION.md",
+          "version": "repo-file-v1:sha256:47a3ddde1f897644f83d4e0f1d75350349e133d09a960f1d42cd520e0175e24b"
+        }
+      ]
+    },
+    {
+      "id": "claim_c19014e5e56243f98b038ef05351482c",
+      "statement": "Operational probes are /api/ping and /api/health, which are listed as public paths in middleware. Health reports environment, auth configuration and Data API connectivity. /api/db/test-connection requires a session. Unit test coverage under __tests__ covers middleware auth, auth config, server session and field mapper only.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts",
+          "version": "repo-file-v1:sha256:c9d72ac1ef69cc6467e4573dbfea5d207e068ed06bd2dea2d8f0b17ed7815b22"
+        },
+        {
+          "resource": "repo://__tests__/field-mapper.test.ts",
+          "version": "repo-file-v1:sha256:1039c84c4b00a88de23ab4d01b7b86b5553a07b3dd1400126f36fdf3d9af6000"
+        },
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts",
+          "version": "repo-file-v1:sha256:f929d78986b26441710380ca9b7c579046296c9d50e5823b68121045fdb022dd"
+        },
+        {
+          "resource": "repo://__tests__/server-session.test.ts",
+          "version": "repo-file-v1:sha256:60a4000587055444154829f5ddbc8c3a06c62097c92c8da1d005ab95b734c1cb"
+        },
+        {
+          "resource": "repo://app/api/health/route.ts",
+          "version": "repo-file-v1:sha256:35d9aafa2ba8689f295744508d226a0d3b5e666bccab8b8f60a9534ee9d545a6"
+        },
+        {
+          "resource": "repo://middleware.ts",
+          "version": "repo-file-v1:sha256:dda98913783e7c8c946876355a07da214ea4c0bd21a02570d8c08a883c912a40"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:bb802ebae0a869c2b14fd6414f61ae879aa596ed574b09f59f40fd6043ae9ad1",
+  "claims": [
+    {
+      "id": "claim_5f9c668de4d5438d9bb587e96fdbcf23",
+      "statement": "A new schema migration must be appended to the MIGRATION_FILES array in infra/database/lambda/index.ts to run. Files 001-005 are initial-setup files that run only on an empty database. Each listed migration runs only if migration_log has no success=true row for it, and a failure is recorded and makes the custom resource report FAILED.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L19-L25",
+          "version": "repo-lines-v1:sha256:d98634117591ba60195751894bd5ac27b005260ea55670719bbfeb03599aa663:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MzUxZDY2OGY1YWU5YmI4NWRjMTE4YWZiYmNmNWMyM2MwNTRmMDhiOWU0YjNiZDFkMDg4MDRmMzQzZmFhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFjNDY4ODQxYzg5MGFjZGVkZDA0MzJlODgwZDkxYjZhMGU2NDE1NDI4N2NhZmU1YjMyYTE5ZDAzZmVmMjdiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI1N2ZjNTZmYzM0NThkYzRkMzkwOWEzMmEwMDJlOTMzYjNjNGUwMDhhMTQ1NmE4MmUxOTVjMTMwYWM2MDlkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU1YmRlZDA1MDk0MzE5NGJlZTI4MzRmNDZkZTg0OGQ5ODA5YTE4NjA5ZGVmOGYyNWVjMGJkMjM4MzY4ZmM2NyJ9"
+        },
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L22-L110",
+          "version": "repo-lines-v1:sha256:7da4df7a49b11797d4bb6e7b8206799a84cbe31223318c9af1c84854221a9607:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNTI1NTc4NTBiYmE3OWJjZjEyMjkxNWQ4OGY4ZDVlYTg0ZjgwZDNjZjZhNDkyZmNmNDZiMTlhMTg5YmNlYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YWE0MjI3ZTE1NmViOTI3NWFhNzg5ZmViMmMxNzQ3YTA1NDVmYzJiN2M2ZTI5NjA1ZjQ3MjExMTc4NTUxZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNGM4ZjRhOTE0NzNlZWI5ZGFlZDdiNTJjZWYzZWVkNjIxZDc0YTZhYjdhZmRjMzk0OWI3ZTVhOGU5NDM4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3MjRjZGViMTIxYzQ5OGE0Y2YwMzM0M2Q3OWY1MThjZTJlN2Q2NmVmOWVmMDg3MTlhZjgwZTc5ZWM1MjY1MmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_051a9d04f92643cfa5ab2a26e826b9e7",
+      "statement": "The migration runner splits SQL files by stripping comments and splitting naively on every semicolon, and it skips per-statement errors containing 'already exists' or 'duplicate key'. Migrations therefore need idempotent statements and must avoid semicolons or '--' inside literals or function bodies.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L184-L275",
+          "version": "repo-lines-v1:sha256:b35ce4923bda27b66eb52b20bdee1fd5e6d36150285293512013cc19d535b9a7:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NTVjNjExOTY2MGM2MTRkMjg1NTU0ZTUxNzY5MDY2ZTk0ZmNiNzVmZjIxNWNjYzJmYTZiNDgzOGIxODc1NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3N2E2NGE2MzNjNTgyNzk2NzU4Zjc1MThjYzEyY2ZiM2FhZTM3ODIwOTIwNjhjYTQ4MmQyMzhlMjhmMmJhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab8e30b1db37404f980a896fa9148125",
+      "statement": "The database stack bundles the entire infra/database/schema directory into the migration Lambda, so registering a filename in MIGRATION_FILES is the only list that needs updating.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L31-L38",
+          "version": "repo-lines-v1:sha256:73f99c1b15aa9d34c4d53ce64c006039f04e5cca77cf2f55acdb6ff925a84828:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVhZDYxNjEwYjAxODdlNDlkM2IwM2Y3Yzg4MDViN2RhYTIyNzllZWUxOGRhMGI3MTRiNDIyZTAwZjFjZjIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQxZDQ1N2QwMjlhMDk2MGZjNWMwOGVlYWFhNDc2YmVlMjhmZmNlYTExZmJhODc2NjM3MDUyOTM1M2VjMzI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRiOWY0NGM3MTg3NjJkMWZjMGVkN2EzODQwYmU5ZDFlNWQwY2U0MmI1ZWNkMmZkZDljNzZmMmYyMjkyYjU3MyJ9"
+        },
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L120-L150",
+          "version": "repo-lines-v1:sha256:c0730c0226e82dd65328ccc7a054a35d2c5a5b43ec1a4fcd0ebbf4afb6cd2bf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YjAxZmMyY2I1ZjVkMzQyZjQ5ODI3ZmM4ZmEzYzE5NzhjYTExZGE1YzhiMThiOTAwOWVkYmRmOWM4NTQ0MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjNkMTMyZTA3ZjViZTk3NDIzYTZjZjBkMTc1YzcwODcxM2ZhN2NjZWRiZTQ1M2U3OWNhNTJkYzIyMWRiZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZGEzYWJjZWE3N2I4NzQxMDRjNWRiZThkYTAxNjE3NzRmYWUwMDk2YjBiOTRmY2M4MDZmZGY1YzMzNjlmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOWM1OWE2NjJjMDRmNTgyZGU0OWJiMTdiZWJlODdkNTQ0ZDgxOTdlNzU4NDFlNDljNzdiYTY3OTJlMDUxZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_968d5034369249299e49057bfbbfad22",
+      "statement": "Feature access is modelled as a tools row with a unique identifier, granted to roles through role_tools. Migration 009 seeds tools idempotently with ON CONFLICT and grants them to roles selected by case-sensitive name, giving Administrator all tools.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/009-intervention-tools.sql#L1-L58",
+          "version": "repo-lines-v1:sha256:831732961487ffa33c7e53fd40c31a914cde75146dbc82ce0aee3310f13b0d93:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MDU3ZDI1MGU4MDUyN2E5MzhmZDdlOTMyMDkwYjgxYzdjYzdmMzZkZDBjZmNiZDhjNjQ4YWE3MTMwZjk1YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMzZjNWQwOWFjMmIxNGQ4ZTBlMWM2NDhiOTA0OGFkNTc3NjM4OGUwYWFmZTYzYjNmZjIwM2U0ZWEyOWE4MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fccf0328fed548bd866e340a29bacf80",
+      "statement": "The students server actions follow the reference sequence: getCurrentUserAction for authentication, hasToolAccess(user id, 'students') for mutations only, Zod safeParse validation returning the first issue message, parameterized executeSQL, revalidatePath after writes, and a failure ActionState instead of throwing. Reads need only a signed-in user. Delete is a soft delete blocked by active interventions.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/students-actions.ts#L1-L485",
+          "version": "repo-lines-v1:sha256:f1c41ddea984aa32a622ccdf93a5361340c42f867862133cf0f002de3e6bd532:eyJzZWxlY3RlZExpbmVDb3VudCI6NDg1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYjUyN2IyODI2ZjZiMGQyZTA2Yjg2MTA3OTdiYmJlZmU0MGRhNWU0NTRjMDZiNGNiMmFlYThjYTQwZTBlZjc1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d478a9af605448887fdf121e696c828",
+      "statement": "The students actions return snake_case-typed objects built by hand-mapping camelCase rows from executeSQL, and they do not use the documented logger, request-id, timer, createSuccess or handleError template, only comments saying an error was logged.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L62-L100",
+          "version": "repo-lines-v1:sha256:2ce35e16883964d5a11af91a7bfd087fe68c6773a85c3e0d57bfefa573ee7eda:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjhlNDY1ZTlkZjUyNTQ0YjMyMzNjN2UyZmI3ZDU2YTU2MjYzMTllYWUwZGZlMTFjYTFjNDFmNGEzZjgzNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NGNlMzI1MDA1N2ZiNWYwNmU5OWFhMjM4MDZiNDJlMTJkOGM0YjJiZDYxNmQ2YmE1MzI0MjBiZWI5YzQ5NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTM2Y2M2Mjg2NGQ5ODZiMGYyM2Y3MmVhZGI3YjJlYWIwM2I1ZDliMzQyODM2Nzc0NTE0OWI0YWFkMjI0Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2ZWRjMTQ0ZDBjYzFmNTFjNGIyNzllZmUyY2NhZWY1ZDMwNmQxZGI5ZWQ5MjI4MTVjM2Y5MDMyMjcwNWM0ZjQifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L60-L100",
+          "version": "repo-lines-v1:sha256:322d338516e6a3d6d69cd1201c087ee7cf2b53d69cf36b94617cfda1151568f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYzE5ODA3Y2ZmZWYyM2NiZmIwYjIyZDQ0OGMwMDVmNWRjNjhlMmRmNjY4NDk5ODkyODNhNWI0MzhmOWUzNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmYmY1NjI5OTMyNDllMzIzMzE3NDRlNmY0YzkzMGY1NzdkN2ViM2MwZGU3MjU3MDEzZGNjNzk3MjczNGI2ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NjYwOThiZWQ3MDQyMTIwOGU3MDIzM2RkZTlkNTI2Mzg1Y2NjYzlhMDRkZWRhMTdmZDU0Yjk1MWIyOTQxMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MDM3ZmU2YTdmMzc5MzVkOGJmZjBhNDUzMTdmYjM2ZTMwYzFlODg0YmI3ZTA2MzcxMDIyMWQxNjk4YjhiNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c7e09014b594a1c80f7c2e1b1a7bb8b",
+      "statement": "Each protected feature supplies its own layout.tsx that mounts NavbarNested; there is no shared (protected) layout. The students list page is an async force-dynamic server component that loads data through actions in Promise.all and falls back to empty arrays on failure. It does no page-level tool check, whereas the schools page checks hasToolAccess for 'schools' and renders an inline Access Denied card.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/schools/page.tsx#L1-L50",
+          "version": "repo-lines-v1:sha256:0c598f94d5c9f5b6f2fbb46e568e93a29d22729325c4ba84da83d5a3a5bb9bdf:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYzYxZTBjNDU0ZGQ0MGM0ZWEzZWY1YWVjNmU1NTBkNWRjNDBjOTdjZWE2Y2E3NjU4MWIwOGMxOTE0M2E4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2N2Y4MTdlMzk5ZGFlMGIxYWRmMjQ0N2VkNzZiZjIwZDdkMzUwOTg2NzQ0Yjk2YjZlYTIzZDBlZGZhMDkxZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZTI5NDRlOGVhYTFiNzRjZDBhZGRiN2I3ODIzZGQyMDlmZGIzY2VmNDFmYjUwY2FkNTVkZmUwMWNmYTU4ZGUifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/students/layout.tsx",
+          "version": "repo-file-v1:sha256:a1eb255f05c129e8c6ef12430223fd7ab20e0c1c6c652b64a431a43a4623adc2"
+        },
+        {
+          "resource": "repo://app/(protected)/students/page.tsx",
+          "version": "repo-file-v1:sha256:6c3f1ee0279848c25a8bd2486644b139f2d5c3dcdffd8f09c31ad5164dd92647"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a911c898b654d8b9e163f495a3eb56d",
+      "statement": "The middleware only checks that a session user exists and redirects unauthenticated requests for non-public paths to sign-in. It performs no role or tool check, so tool authorization must be done in actions and pages.",
+      "evidence": [
+        {
+          "resource": "repo://middleware.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:dda98913783e7c8c946876355a07da214ea4c0bd21a02570d8c08a883c912a40:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_659e6da094b64d959ab985e540779e33",
+      "statement": "Migration 010 sets a tool_identifier column on navigation items, but the sidebar API filters by tool_id, so SQL-seeded items need tool_id set to be tool-gated.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/navigation/route.ts",
+          "version": "repo-file-v1:sha256:531c15f165558680a0e86ffb89dc3c1d7af0c45f2d1b665ab12a95839f47b6c1"
+        },
+        {
+          "resource": "repo://infra/database/schema/010-navigation-tool-link.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:f45df38fde8c2b0b1760818c72217a30e664c527d7c113874c4aa61e52f2cc80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYzczZGFlMmZiNTgyMjcxZTg1OGM2ZWViOGIwZjcwZTc2ZWYzNTExYTZmNGU0YmFkZTg2YTUxNGE2MzI2NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMzZjNWQwOWFjMmIxNGQ4ZTBlMWM2NDhiOTA0OGFkNTc3NjM4OGUwYWFmZTYzYjNmZjIwM2U0ZWEyOWE4MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7741394b01814a6dbe6a289e36625d0e",
+      "statement": "StudentForm is a client component using react-hook-form with its own Zod schema duplicating the action's schema, calling createStudentAction or updateStudentAction, showing result.message in a toast on failure and navigating to the detail page on success.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/students/_components/student-form.tsx#L1-L120",
+          "version": "repo-lines-v1:sha256:58d90dd603a82adddc8d2f120c42edeeb9892b708b8f7208d1e6054e10543d86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjM3ZGIxYjhkYjNmYmVhMzZhNWQyYTZmZmQ1ZjMzOTNhNTNlZjA1MDQ3ZTBiNWU2ZTE0YTQzNGU0MDZmZGZjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNzMwYjUyMTcwMjMyMjIyMzRjZjJhMGFmMjA1Y2MwNjNkNmQzNTVhNTYxMGYwZjNhNzY2ZTZkMTIwOGVlODU0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_85f0503e34a3410aa4a29c814654161e",
+      "statement": "Quality gates are bun run lint, bun run typecheck and bun run test (Jest via next/jest in jsdom with @/ alias and mocks for lucide-react and nanoid). Lint and typecheck must pass for the entire codebase before commit, any is forbidden, and PRs target dev. Existing tests cover session, field mapper, auth config and middleware but not actions.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L9-L25",
+          "version": "repo-lines-v1:sha256:610ad3009e305e51b60d56c5b190bfdecfd8f19ac4d5f341b0c62214fd4e0654:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYTFmYTc1MGRjMzlhNTY2YmZhNDQ0YjRmMjFjOWM4NDFiNTk0YTQ3YWM3NDAyM2E3ZTk5ZjIxMjRiYmZiNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYzQ2ODg0MWM4OTBhY2RlZGQwNDMyZTg4MGQ5MWI2YTBlNjQxNTQyODdjYWZlNWIzMmExOWQwM2ZlZjI3YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZWE5ODhkOTY3NmE4ZGFlNzc0NzVhZTcwMTQ0MDNiMTY1NTIyODU0MzhiMTRmNmJiNjMyODc5MDlkYTBmYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNWJkZWQwNTA5NDMxOTRiZWUyODM0ZjQ2ZGU4NDhkOTgwOWExODYwOWRlZjhmMjVlYzBiZDIzODM2OGZjNjcifQ"
+        },
+        {
+          "resource": "repo://__tests__/server-session.test.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:60a4000587055444154829f5ddbc8c3a06c62097c92c8da1d005ab95b734c1cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MmI5YzYwODQzYmQ2ZTNhOGJhMTY5YTc3ZWUyZmEyZmZiNTA5N2UxNDFlNDA2YTFiNGE0N2MzNzczYzMzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://jest.config.js",
+          "version": "repo-file-v1:sha256:64b8b059b91dd02da620512af35ee8120e56c5896813eb892317003f3650dd3f"
+        },
+        {
+          "resource": "repo://package.json#L1-L20",
+          "version": "repo-lines-v1:sha256:17813740db018727dc21661a959781824b289919767764ca21d817173023ebb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1YzM5ZGEwNjU0MzI2ZDZmNWUxZTlkYWM2OGY4Y2NhMTI2YTgzNmMwNTQ4NDQ2MmUyNmVjOTUzNDNkNWIxYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMDc1MjBkMDdkMGM2NmJiMDRkZWEzZWRiZGE1ZTU1N2VkMDMxYWVhY2U0NWEzMTNiOGYyZDg4MjYxYWVmNmIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

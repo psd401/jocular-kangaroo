@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e77a6bf5d1c696fa0ec0f0f631e8df74cfaecfb21f83adaf3b3bdee58a87c6ed",
+  "claims": [
+    {
+      "id": "claim_99ceb74943204a06b95e15b1829464e4",
+      "statement": "The repo-local CI workflow runs only on pull requests targeting main or dev (no push trigger), cancels superseded runs via a concurrency group, and has two jobs: lint/typecheck/test with bun, and CDK validation (build, synth with dummy account values, informational cdk diff written to the step summary with `|| true`). It does not run `next build`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L107",
+          "version": "repo-lines-v1:sha256:d212e6c48e2353b412aeba2bf692d20dec202b415edf0f432a51ebc428a2c783:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MDdiMzZjMzBhZTEwYjA0OTVkYTM5OTE1OTg2NWI5NjY0Yjc5MGYzNjYxYmU1YmI4MTA4NTQxMWI3NDM1NTk1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1YjE5NGU4NjE2YWI4YmY1ZmM4MmY5NmU3ZjZhY2VmOTA1MDc5Yjg5ZjlhNzQzODRmMzNjMzJkMTk0MjMzYzUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_45a16fe586b84da7b5fd452540d2b0d7",
+      "statement": "PSD CI calls the org reusable workflow PSD401/.github reusable-psd-ci.yml on every pull request, with the build command blanked to skip the build step because ci.yml already covers lint/typecheck/jest.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L12",
+          "version": "repo-lines-v1:sha256:9da01524396e726501c10c58b9293cd65b3ba867dd7aae239479101010de89c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ODNlY2M5NzY5ZTgwMGI5MDBkYTM3ZTFiYjdmMzExZDU0ZWRlZmU4Mzc5ZDEzYmQ4YWFiZDBiN2RhODk5OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37096a34ad87428bb6f563e2ca71ccfe",
+      "statement": "The Security Scan workflow delegates to the org reusable security scan and runs on pull requests, pushes to main, a weekly Monday 09:00 UTC cron, and manual dispatch, with read-only permissions.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDdmYTJlMzYwYWNjZTBiOWE2YTg3MGE1ODIxNjMwMGNhMzAwZDc0NTUxMzhhNDMzNTI0MjExMDY5MzQ2NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5dd4efd8da6e4e71b58c9b1d21e18aef",
+      "statement": ".gitleaksignore is a reviewed baseline of historical gitleaks findings containing one false-positive fingerprint (a Secrets Manager ARN example in docs/DEPLOYMENT.md); new findings are not covered and still fail the security scan.",
+      "evidence": [
+        {
+          "resource": "repo://.gitleaksignore#L1-L5",
+          "version": "repo-lines-v1:sha256:b7a7e5e8be03803e0aecf9444d12332ff507d8be5bfbd257ee5f0524a3e34724:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2MyNjNkZTkzNDU4M2NiMzcyNjAzYWJhNTU2YzEwODc0NzNiMTRhNjIzZDE3OGVhMjJjNjg1NDM4ZTU4MzljNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1YmQxNjM2ODI5MDZhNzQ1MWYyNTA2NzdlM2E1NjljMDUxZTFjMDFjNzk5Yjg1YTQ4YzBiOTJhYTA5Y2NlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1460161e7179471187262ac570fee89b",
+      "statement": "Git flow: PRs target dev rather than main; CONTRIBUTING requires CI pass, at least one other reviewer's approval, and use of the PR template; bun is the only package manager with bun.lock committed and frozen-lockfile installs in CI (npm exception only for infra/database/lambda).",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L24-L24",
+          "version": "repo-lines-v1:sha256:703fc1c1f374b9c93afff769aeb1a7f5a607969caa3ea655a5eb7f2c7e5a93c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md#L152-L160",
+          "version": "repo-lines-v1:sha256:f4261112f4fa36e82ea31b738b88c7c6481cfd401fe382c9841170c04f44f298:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYzZWVjOWYwODVmYTRmOTBhZWExYTQ2OGU1NWI2MWNhZWNiNmFkYjFhZTkyZWQ0MmM4MGEzY2QxYjhhMDg2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY1OGYxMTdkZThlYjhhYjk3YTJlMTY0ODA3YmZlZWJiMjE5N2RhMTgxYjFjZTgxNTViNjk2OGQwNDYwNjUxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE3ZjFmYWEwOTFjZDM0ZjZlZmMzMzQ5OWMzYTZhZDZlMGQ5M2E5OWUzNWQ0MWE4ZDhhMTE3OTk4NGVhZjVjNCJ9"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md#L5-L11",
+          "version": "repo-lines-v1:sha256:aa2a5556fbb9a804a6bc5fd1136abb4f2709d8e1367d0b0d8c893a076b8fb267:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3OWRmNjZlNzM3YzZhNzE1YTEwZjRkZDc3MzBmM2I4NmQwY2VkZGM4ZTU4OTY5NGNhODJjMzE1MDhkYzU0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4ZTQ5MmQ0NWNkMzFmYmQ3ZDYzN2Q0N2RiYzFkZDJkYWQyMWFjNmQ4NzIwMWQ0YzlkYmEwZTljYzY3YmVlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I3Y2EyZDkwYjQzNmUyYzZlZWYwMjk5MDU2YmJkOGM3ZTNiMjkwMjc4ZDI4ZThiYjhmMTFhYzdjNDVkMjQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFjYjkyNjU4ZTU4NzZlYTU5YjM1NjIyMDY5N2IwMDQ2NThmNzRmOGNiMTk3Mjg4YzkzNGQ2MzRhNWUxOWUzZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_86941411c79d4bb08a41defe914c0d67",
+      "statement": "Dependabot checks weekly on Mondays for bun (root, limit 10, one minor-and-patch group), bun in /infra (limit 5, separate aws-cdk group plus minor-and-patch group) and github-actions (limit 5).",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L62",
+          "version": "repo-lines-v1:sha256:dc12e4540dc98614287df7f23ec2af046d4b52604284ba9244c5077ff2764b72:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmExMWRlMDExNTc5N2RhYjBmMWY2ZWFiMDExMWE4ZWMzYzIzNDhlZTc1NTM4ZmNlMGE5OGM3M2M1MWVlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzlmYTNjM2RkZGNjN2I1ODE0YTZhZThhZWJmNjBmZDk5ZDE5ZDE3YjJmNTI1MGJhN2JmN2NlODVmMmExYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_794e5151cba64fcfa95a86bae3e0ffee",
+      "statement": "Dependabot auto-merge is enabled (squash) only for PRs authored by dependabot[bot] whose updates are patch bumps of dev dependencies or patch/minor bumps of the shared PSD workflows; other PRs wait for a person. Claude review skips Dependabot PRs but a same-named no-op job keeps the required claude-review status check passing.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:a1a8fea504204bf676eec34eeca31f97eee0d47ad40ed642c68d7f1c3b7a20af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTA5OTQ5MTdmMDEyMzc5ODExOGExYWU5MzMwYWIwMGFkZmVjNTdiOTFlN2Q0YjkyZGI4MmE0MzUyYmMwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac9555b8fae14a6fb760751ecef8b662",
+      "statement": "The PR template contains a description, a conventions checklist (no console.* in shared code, Winston logger server-only, lint/tests pass, snake_case DB fields, .env.example updates, app builds without module errors) and a related-issues section.",
+      "evidence": [
+        {
+          "resource": "repo://.github/pull_request_template.md#L1-L23",
+          "version": "repo-lines-v1:sha256:1c2aa9dffaf781ac02564631dac77f87335fe005c55ee0823a36ca4f80fbd539:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNDk4OTRkZWM5NzYzNGZmNDdiMjEwZDkyMTAzM2U5NThhN2M2OWNhYjIwM2NkMWJkZmVlZmVmNzc2M2FlMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMDEwNzRlYzc0NTc5MzU5ZjE2YTJjNTQxMzMxYWYzMmJjNWVhYjhmMWM2NmEwNjc1MjJlNzNhNTYzMmM4NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

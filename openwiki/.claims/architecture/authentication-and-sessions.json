@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b6ef724f1b3e9ec29ce662c5bea6d9a2d309233df158cf9a293165af2de34d9f",
+  "claims": [
+    {
+      "id": "claim_96e404ac178b416fa1c9479fadd437e9",
+      "statement": "NextAuth v5 is configured with a single Cognito OIDC provider that enables PKCE and nonce checks, uses a public client (token_endpoint_auth_method none), forces prompt=login, and derives redirect_uri from AUTH_URL.",
+      "evidence": [
+        {
+          "resource": "repo://auth.ts#L1-L35",
+          "version": "repo-lines-v1:sha256:47322931c100629363fd29bb815109574679cad4d1d4cc6bd696d0de2a87eea9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZDlhODBhNDM4N2VmMWY0NzRmYzIyYTRmMjI4OGE4MDc1YTRmYjIyMjVhNTMyMTNlMTliNjBhNjRlYmFiYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MGQxYzBmMWM0MDRiNTI3Mzk2ZTBiODhkN2U3NmI1NjhmM2U2ZDU2MzE0MDM3OGQ2M2RjMmU4NDU3YjE4OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MGNiNTQyMGY5MDBmMGEzNzI4ZmIwZTBjNGUxZDQzZTk2MDhmYTNiNDIxMTU1Njk0MTM3MzBjNDIyODU1YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fb7f9544112471eaa9684d8e2192235",
+      "statement": "Sessions are stateless JWTs (strategy jwt, 24-hour maxAge) stored in an httpOnly, sameSite lax authjs.session-token cookie that is secure only in production.",
+      "evidence": [
+        {
+          "resource": "repo://auth.ts#L119-L135",
+          "version": "repo-lines-v1:sha256:06bcd81ef41cc4da3d896293f737ef0d9f84962d7634009c5c6dc1d47a3969f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1OTQyZDBiNzkxZDIyNGJhZDI3NWIyMjQzOWI1MDdiMjE2Y2RlODZhMGI1NzY4MmQ4MGM2OTFhOTVjNzgwZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NmZkYTI2NjQzYjhjOGY1NDczMTVkY2RkNjM4ZWI2MjE0MzY4YWMyZGNiNjQ3ZDMzMmY2YzA3ZDAzNzNmMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZDMyNGVkYmY3NTliZGI5NWFiODdjMjFmMGIwZjgxMzMyZmVkNzdjMDdjMWEyOGI5YTk2MzkzYjMxOGMwYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmZDQzOGMzMGNjZGY3ZjIzMDNiM2QwMmUxMzBkMTcyZTM4ZjRhM2ZkZGJkZWJmNDMzNjc4YTBlYjA1ZGRlZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_219643a64f05489980de04d290969f22",
+      "statement": "The jwt callback decodes the Cognito ID token payload manually (Edge-compatible) at sign-in and stores sub, email, name claims, access/refresh/id tokens and expiresAt in milliseconds in the app JWT.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts#L38-L70",
+          "version": "repo-lines-v1:sha256:d041d7a416579107d0f243cdaf75b2ea86d1c614ddc10fce782807df979491c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwY2M2ODkyZjA3MWE2MDcwZDRiMDFlNDM5OWY0YWFiZGQyMmMyZTYyNDhjMmRiMjk4MTQ4ZDZmZGQ3MDdhNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMDJhODM0YzA4MDAwNGQ3OWE1NjNkMzA3MjZkMGYwMTc0Y2YzNjYyNmQzZGVhNjU3MmQxNDJiMzY0MGU2ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmM2Q1Yjc4NzkwMTUwNGFiNjE3MTY1Yjc3NTI4ZjY5NDMzZmQyZDM4OWFiYzI1NDViNTAzZGZmNTE1NTYwZTIifQ"
+        },
+        {
+          "resource": "repo://auth.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:f68292ef371f07c0fb10b27e6252c31c34494b64f4fb1bf4a4d38dee39d010ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MzYyMmNhMTJhOTQzZTMwZjk4MzFlMTdlZTJiZTdjNDI4M2E2MmZhMDYyZjljYTg2ZDRkZGUxNzY1M2ZiZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMWM5MDFjZDE5ZjZiNjU5OTBkMWVhM2M5YjRhOWRiOTEzZTQ1NmJhMmFjYjQ3NmZkMjgwM2ZlMzgzZjFjNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MDNhYjcxMzZmZjkyZmRjYWZiNzAwNmY1NjcyY2VmYTY3MGNlNDBkNGU3NDc1MGRiZDQ0ZmJhMDE3ZDg5MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_277c21f325f84aeea7d877dcd647dd21",
+      "statement": "Token expiry is a hard cutoff with no refresh: the jwt callback returns null once expiresAt has passed, and the session callback refuses to project a user from a missing-sub or expired token; the stored refresh token is not used to renew the access token.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts#L72-L112",
+          "version": "repo-lines-v1:sha256:608fa0296e168cbff620051360a14142121b261fcd6e330f373f88436c1aa421:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMGViOWUzNjAxM2YxMjYyZWE1YzE4YTg3YTkzZDVmYzBlZjY0YTA0ZmRjNDVjODI2OGE0ZDE1MDljMzYwMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhM2IxNjhmOWMwNGJlMjY3NzBhNmIxOTAzOTE5YjEzZDIzYjMwNTU4MTI0MzZkNGNmMDM4Y2M3OWYzZmRkYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMWM4NzU2NWY3NDZiYWVjZTMyMDBmZjVlODE1NWY2MDA2NjFjZWVhZGMzZjY5YzZiMjkyZDAxNjZlOGY1ODEifQ"
+        },
+        {
+          "resource": "repo://auth.ts#L63-L80",
+          "version": "repo-lines-v1:sha256:c2b4795ffabb3de9e73fd9850beda83bcf3ea07ffedd2a74312a0992703a22c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZWI4NDhhZDM1N2M5ZTk5OWNiZTEwNGM3NTA4M2M4ZDdlYzI4ZWMzOWU0ZTQ5YjQ2NDU5Zjg2YWQ5MDNjMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MjM3NDRhODhiMTg2N2Y3ZjUxM2E3MWE4NWNlYmUwMzc3ZDFhOGE5NjdhMTQ0OWM5M2NlYzMzNzhhMWFlYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExYTc2ODllNTFkMDQ4ZTA5NmRmYWI2ODViMDA3OGI2OWI3ZDI0ZjliZDA2MzBjM2UxZDhlNTAxY2Y3MmE4NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNDI2ZWZkYzI3NGUwOWQzNDgzMzM4MjJlN2QzNGQ0MDBmNWE4MjE0YTZlMzM4ODc2ZmFiYzJiNjAwODA5YzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e54b64ba940343158c43566786f91773",
+      "statement": "The session callback exposes user id/email/display name plus accessToken, idToken and refreshToken on the server-side session, with type augmentation in types/next-auth.d.ts.",
+      "evidence": [
+        {
+          "resource": "repo://auth.ts#L72-L103",
+          "version": "repo-lines-v1:sha256:0928da72403d091b5b5099ccde932be2ad19a2d66dd599db8d60faac831bd723:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZGM2YjVmMDBjNmUzYmFhODhlYzAyNTNhZjA4NzJiMjc2YjQ5ZmZlYTY1Zjg3YTQyZTZlMDIxZjJmMWY3Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTU4MDNmNTg2ODI1NjNmNDQyMGQwMTY4YTkxYWMyODZiODJjNmIxYmNjNjA4ZDNmYWNmMDkyZWI4ZWU3YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxN2NiMjA4ZjNjYzQwNzk3MTc1MjUzMjAzN2ZkZThkYTU4MWQ4NDliYWU1YzYwNmJjZjAzYzQxZTUyMjQyZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYjRjOWQ2OTYxZDhkZjIzYjkxYWNmZGJhMjlkZTJlZGUwMTUyZjBiMjQzMDgyMTNjNTlhZDVjYWEzODE0YjgifQ"
+        },
+        {
+          "resource": "repo://types/next-auth.d.ts#L1-L31",
+          "version": "repo-lines-v1:sha256:dff7072cec00f931cf1035542b687b29b9fadf9385f0b76ebe6ed78a51230fe3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZDlhODBhNDM4N2VmMWY0NzRmYzIyYTRmMjI4OGE4MDc1YTRmYjIyMjVhNTMyMTNlMTliNjBhNjRlYmFiYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cae650568e5b4396a62ac58a54c7d864",
+      "statement": "The redirect callback allows only relative or same-origin URLs and otherwise falls back to the /dashboard path, preventing open redirects.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts#L131-L149",
+          "version": "repo-lines-v1:sha256:2aff0ed065dc63649f1f78e793be00cc1539391e9ac396011283ff8ce5d18353:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZjI2MTY0MTgwZjRhOTVkYjk5M2Y0MTE3NzRhYzMxZjE5NjU3MjlhMTQ3MTdlNDcyZjNjN2QwYzUwOWZiNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMDczZWYyMTNiYjAxMzVlOTA1NDNmMWI0ZDFkNDc3YjAxNWI5YjdmNTQ4NmExZGMwYTFhNmNiNDQ5OGQ3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://auth.ts#L104-L110",
+          "version": "repo-lines-v1:sha256:0061a7ffec7db374b79fd9a21104af5024408a8256c3fb7b09891846fa226165:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNmY2JkYzNjM2M0MWU4MDliZjMwMjY2ZTVlMjhkNGFiMDI0NDZhMzI3YWIxNTUzZjRkY2NhNjEzMjVkYWViMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDJkMjIwYjIyZjU4ZmQyMWQ3OWVkZGY0ZjUyMjBlYWZlZjRkMzMxZjhlODgyYTgyYTI1YTM2MThjYjMwNDM5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVjZDMzZjBhZGM3ZjExOGZkNTAyMTkwYzk5NzgyZmMwZmU3ZTAxNjViNDg5N2IxZjBiMjI2MjkzODZlMzYwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d5ef616d3694a47952efb325bbfdf75",
+      "statement": "Middleware wraps handleAuthRequest with auth(); it treats a request as logged in only when auth.user.id is a non-blank string (failing closed for error-only or blank-id sessions) and redirects others to /api/auth/signin with the pathname as callbackUrl.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts#L26-L62",
+          "version": "repo-lines-v1:sha256:a01706fd02ee41d6d37a215fe1b93af68734084e5d099bb69f82695bdc0b74e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MDAzYzQwMzlkZTZkMzQ3OGM0MzU3NGFlOTE1MzZiZjA3Zjc1Nzc5NjE4YzNmOGZkNmQ3MTdhZmZmMGZmNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyODIwMTQwNjY3OTgwYWM0NjIyZmZiMGE3MzYxOTRhZmZlMDkzNmU2ZTQxNDA5Y2MxNWFmOTZlZjUwZGUzZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYmM5YTUxMGY1ZmIxMDIwOTUwMzIzYzg0YjY5Nzk1ZWU4ZmY0MzcxZDRlMjViZmM5YjFmYjA0ZDI1Yzk5NWUifQ"
+        },
+        {
+          "resource": "repo://middleware.ts#L16-L61",
+          "version": "repo-lines-v1:sha256:df748c56b4fc34ca4f1e47f724a2e2ddbb2532415a69753950ac28503e1a04e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNWQ1MzhlODk3YTRkNWM0NjljODBhODVhMTk2ZTJlODQ3NDgxYWYyMTlkM2M4ZGU2OTU0ZDA3MDU2YzMyMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDRlM2RmNTQ3YzU2ZGY2M2MxMjg2YjY1YWZjZmQ1YzAzODZjMmQwODVkNWRlODkzYzc0Y2IyMjcxZGM4MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNGUyMDc5MmExNGQ4MTM4MjYxNjBlZmZiYjdiMmUwNDQ3YmM3NWYyZjcyYmI1Y2ZmYjkyYzNhNTUyZjQ4ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYmM1ODI2ZTUzNDdjMWQwNmY2OTg1MmVjMjE3OGJhOWI3NDNlYWE4NmU4MWYyZTA0ODgyZThmZDNjZDgwOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_775fe821bab04b15a26ab08e696b305a",
+      "statement": "Middleware public-path rules: PUBLIC_PATHS entries match exactly or as a prefix followed by a slash, static assets pass through, and config.matcher excludes api/auth, _next/static, _next/image and favicon.ico so middleware never runs on NextAuth routes. Middleware does only authentication, not role checks.",
+      "evidence": [
+        {
+          "resource": "repo://middleware.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:850d91aaed442a583c0656fce7ccf92a068972e956ede5e18674b0c4b1e20882:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YWQ0NzZjZGY3MjQzYmNiYTM4NGE2ZWMyMGIwNDcyYTkxOWMzZmFiYjI2ZGM3OTFmNmIxY2E2MWFjMjk3YmIifQ"
+        },
+        {
+          "resource": "repo://middleware.ts#L30-L80",
+          "version": "repo-lines-v1:sha256:463e3dc77547c779b8e29c985db345cacbc3ebcb72e2951d5c968a373e6338e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNzZhYTRhZjZhN2YyYzA5NGVmODdiNzAwMWVhZDcyNDEyOThmZWQ4YThhYjk1YjZhM2E1MjkxODRjZDg3NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MWFjNzdhODU2ZGQ4NGQ4YTk3MWM4NGRjMjEwYWQwNTVhZGQ4NjcxYTg1NDMxOWQ1NGU4YzZmYmViNTlkZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0fa33d5b9ce42f8b8aee88c1c03b43f",
+      "statement": "getServerSession in lib/auth/server-session.ts wraps NextAuth auth(), returns null when there is no session.user.id or when auth() throws (logging the error), and otherwise returns the user with sub set from the id; API routes like /api/auth/me and /api/auth/user-tools and requireAdmin/withAdminAuth build on it.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/server-session.test.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:60a4000587055444154829f5ddbc8c3a06c62097c92c8da1d005ab95b734c1cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MmI5YzYwODQzYmQ2ZTNhOGJhMTY5YTc3ZWUyZmEyZmZiNTA5N2UxNDFlNDA2YTFiNGE0N2MzNzczYzMzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/auth/me/route.ts#L1-L33",
+          "version": "repo-lines-v1:sha256:590a39f8806ffd8b0b2e82cd756a7eaadfe1b8b559253a5cbb294f5036f572bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/admin-check.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:965ec7335bdac8466e62168338281862bd192efcc79143d45262b18de9d7ca46:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server-session.ts#L1-L34",
+          "version": "repo-lines-v1:sha256:d62f3695f320e87fe8ab49f7eff991252534f36e66fff037690fd6f8a37051b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a2991745e8042608423d6b56a3acfcf",
+      "statement": "The Cognito-cookie based helpers (lib/auth/jwt-validator.ts, server-session-simple.ts, lib/aws/auth.ts, amplifyServerUtils.ts) are legacy, are not imported elsewhere in the TypeScript sources, read Cognito/Amplify cookies rather than the NextAuth session cookie, and getAuthenticatedUser returns a placeholder user.",
+      "evidence": [
+        {
+          "resource": "repo://app/utils/amplifyServerUtils.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:b53ac6fa5453bc5cfa41b0df852920120fd8b5b6b150eaae03b22b2392724314:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI1NzU5ZTIzNjhhNTdlM2ViZGMwMWVjNGZlMjU4ZTRkNzQ1ZDNjMmU4NGE4OGU1Zjk5NzVhMzEwMzViYzA2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk1NzZiNTRlMjU1ZTNjOTQ4ZWVhNWI1OTA0ZmEzOGI4MTY4MmZkZDNjYmQ5YWU4NDFmZjBlN2JkODBkMzk0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/auth/jwt-validator.ts#L1-L84",
+          "version": "repo-lines-v1:sha256:55a32445f5796b3b4cc2b94bbe5338fbc3a870a03608266872d1e5dd6a3f1c76:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MWM0NmRjMjJhZTEyMzEzYjEyOTU3NzNjYTY0OThlN2EzN2NlNWJlNjMwZDgyYzUyZDEzMjdjZDk1YzNjYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server-session-simple.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:15a350beb2a02fcbda5e1ebf92348ef45554a58fd1b8dde976ed5a49c140329b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZjgyM2MzNzM5ZGJhNWU3NTAzYWI4YTM2MDY5N2Q3YjZhZjRmZGE0NTJiNDY1NTBiY2E3MjA2YzNjODAxZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/aws/auth.ts#L1-L46",
+          "version": "repo-lines-v1:sha256:7a5cef63ae72fa451b906745c5ca0416dfc1a16fc37858262cc7704e7c8f2bbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNGUyMTFmOWU1NzVmOWIxOGEwZGJjYmMyZmQzYzFjZWVmOTg5NGQ2OGRlYTBiMDQ3ZGUwZTA4ZTVkZTY4NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45778cb5d08b4116a91c553b042643ce",
+      "statement": "The /signout page immediately redirects the browser to /api/auth/federated-signout, which redirects to the Cognito hosted-UI /logout endpoint with the client id and AUTH_URL logout_uri while clearing NextAuth (authjs.*) cookies on the response, and falls back to redirecting home if Cognito config is missing or on error.",
+      "evidence": [
+        {
+          "resource": "repo://app/(public)/signout/page.tsx#L1-L19",
+          "version": "repo-lines-v1:sha256:0cbd1df6e8655d8e46cf3186ef31d8c0e00fd16a6599ebe6929d51e7799c52e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MzY4YTIyNzcxMzMzY2Q4ZGUyMjk5ZDJkODUzOTQ0NzVjMWUxMmM0ZDg3YmFlNDRmMDgzZGI5ZTllNzVkNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/auth/federated-signout/route.ts#L1-L90",
+          "version": "repo-lines-v1:sha256:f9fb3a30796e702d234f9b53ed3c169325e9d5fdf351f3e4e3413310490af6f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzZhNTk0Nzk5MWMxYzc4OTI4MTQxMjZiMGNjNjBjMGNhN2ExYThiYjYwZTI1MmQ2NmNjNTcwYWY2OGEyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88cc9896c25342708d0b8e03d04dc27d",
+      "statement": "/api/auth/signout and the signOutAction server action are alternative sign-out paths that call NextAuth signOut with redirect false and then redirect to the Cognito logout URL (route.ts does not await signOut; with no session they redirect home).",
+      "evidence": [
+        {
+          "resource": "repo://app/actions/auth.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:960342ad4ae7367c2aba26caf5dc516a46bfa14d1318bd15206805d00926c7c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/auth/signout/route.ts#L1-L44",
+          "version": "repo-lines-v1:sha256:5f761833191a1b3e3b3c5f71ea998a779a4b72aa6cbcd679861bacb617d141a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNmUzYWVmOTAwN2NjZmY3YTdiMzgxNjM4NTc0MTNhYmFjZWRmNDBlM2MxNzM0NjcwMzQwMmExYzZkYmFmYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bd2d143b3184178b6ade4fd52289ee6",
+      "statement": "lib/auth/cookie-utils.ts provides helpers targeting legacy Cognito/Amplify cookie names (client-side clearing, Set-Cookie clearing headers, name regexes), not the authjs.* cookies, and is not called by the federated sign-out route.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/auth/federated-signout/route.ts#L1-L90",
+          "version": "repo-lines-v1:sha256:f9fb3a30796e702d234f9b53ed3c169325e9d5fdf351f3e4e3413310490af6f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzZhNTk0Nzk5MWMxYzc4OTI4MTQxMjZiMGNjNjBjMGNhN2ExYThiYjYwZTI1MmQ2NmNjNTcwYWY2OGEyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/cookie-utils.ts#L1-L101",
+          "version": "repo-lines-v1:sha256:b3a02081147b6fd14d0153f669b6021e2f9b7ea8d1709063b752d0f325b2f4c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTBiMzZhYTc0YTU5YmNmNGE4ODE4NTgzN2Y2NThhZmFmMzY0NmVmZjJiYjE2YzM5MjhkMGU5MzM1ZTk0NWQyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad896fbef58d45b289532d8147760846",
+      "statement": "The repository has no catch-all route file under app/api/auth that re-exports NextAuth handlers; only federated-signout, me, signout and user-tools routes exist there.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/auth/me/route.ts#L1-L33",
+          "version": "repo-lines-v1:sha256:590a39f8806ffd8b0b2e82cd756a7eaadfe1b8b559253a5cbb294f5036f572bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://auth.ts#L142-L142",
+          "version": "repo-lines-v1:sha256:26fb0f122629417e801168494aa208c3bdcc96383f3c8f27416a8d8a844d7ea0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZmYjBmMTIyNjI5NDE3ZTgwMTE2ODQ5NGFhMjA4YzNiZGNjOTYzODNmM2M4ZjI3NDE2YThkOGE4NDRkN2VhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZmYjBmMTIyNjI5NDE3ZTgwMTE2ODQ5NGFhMjA4YzNiZGNjOTYzODNmM2M4ZjI3NDE2YThkOGE4NDRkN2VhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRmMDEzOGUzMjg2ZmM1YWMzNWRhNDEwMjNmNDlkN2RiNTZjMjA0NzZlMDYwMjk0YThlYTJiOTYyMTNhN2UwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

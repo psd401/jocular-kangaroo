@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5cf39cc1ca0f69e30068ceb46ff3e825a8b4d608de097ae27ac4ef6bbba6743e",
+  "claims": [
+    {
+      "id": "claim_c4f331a451de47fd985f3ef36f463372",
+      "statement": "The root layout wraps every page in the NextAuth SessionProvider wrapper, renders the fixed GlobalHeader on all routes, and mounts the sonner Toaster; the (protected) group layout only wraps children in UserProvider and does not render the sidebar or enforce access.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/layout.tsx#L1-L8",
+          "version": "repo-lines-v1:sha256:e237ab235dbf3a7a6abea64fe77fd817fee1713d6b3ff75974f7e6c7912cad43:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQzNjhhMjI3NzEzMzNjZDhkZTIyOTlkMmQ4NTM5NDQ3NWMxZTEyYzRkODdiYWU0NGYwODNkYjllOWU3NWQ2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNkYjBjNmQxMWFmMDdlMWVmMDE4MzM3MWE2N2JmOTkwYTQzOThmNDlmMTRkNzdhZmE1NzIzOWM1NGUzOTIwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/layout.tsx#L1-L39",
+          "version": "repo-lines-v1:sha256:387b4eace0cc69aa8533a2ca1afd25ed73e374323f91ae32e693f748971ba654:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZDhlMWU3ODc3YTYyZTlmMmMyMmE2MDFhYTYyM2E1YTlkOWQ4ZDM3Y2M2ZDZjYTkwNWM5NTI3YzNhOTViMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://components/utilities/session-provider.tsx",
+          "version": "repo-file-v1:sha256:0158d8f3586a6537963f8d127609684cdedda8677ee947ecc59c6e7fa20bf88d"
+        }
+      ]
+    },
+    {
+      "id": "claim_5304a34b1a8e406482e10a5f38d148e9",
+      "statement": "UserProvider fetches the current user and roles once on mount via getCurrentUserAction and exposes them through useUser(), which throws outside the provider; client-side WithRoleCheck/withRole use these roles to hide UI or redirect.",
+      "evidence": [
+        {
+          "resource": "repo://components/auth/user-provider.tsx#L1-L41",
+          "version": "repo-lines-v1:sha256:a50162bc9bc29d0a718901aefc1da4b9451bd915d9a94bd279fd1ca30399fcd4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MzY4YTIyNzcxMzMzY2Q4ZGUyMjk5ZDJkODUzOTQ0NzVjMWUxMmM0ZDg3YmFlNDRmMDgzZGI5ZTllNzVkNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://components/auth/with-role-check.tsx",
+          "version": "repo-file-v1:sha256:52857b69713c0aef142599872e1624231dab57bac7ed4fb4b3941dbca7abb23d"
+        },
+        {
+          "resource": "repo://components/auth/with-role.tsx",
+          "version": "repo-file-v1:sha256:90248c9d6f6e1be066ba4eb76946a3e377b8835f08b65f03e30281c5283a3da0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6841ba9c45444ab086379adba77b6629",
+      "statement": "Authentication is enforced by middleware.ts: paths not in the explicit PUBLIC_PATHS list (or static assets) are redirected to /api/auth/signin with a callbackUrl when the session has no user id, so a new public route must be added to PUBLIC_PATHS and not merely placed in the (public) group.",
+      "evidence": [
+        {
+          "resource": "repo://middleware.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:dda98913783e7c8c946876355a07da214ea4c0bd21a02570d8c08a883c912a40:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c79b978459343d8ad8f75f5e8c74c47",
+      "statement": "Authorization is per-page rather than in the group layout: server pages call requireRole (e.g. administrator for admin roles) or render an access-denied card when server actions fail.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/roles/page.tsx#L1-L40",
+          "version": "repo-lines-v1:sha256:317de3ae67859d5abeb2782be50a8331b06b2cea9de6270b1962309947183f70:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YjU3MGYxY2YzYWI4NzE3NjQwZWMxYjMxN2E3NzdhNDE3M2MyMDRjYjIxOTY5NzQwYTg4NWNmOGQyZjQxYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/users/page.tsx#L1-L47",
+          "version": "repo-lines-v1:sha256:ef6dec52be2a0352597cf6d247879c2fdf617b1065ee0c4c5539df37e04a5d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYzkwMGUxODkwM2U4ZWIyOGM2MmU4NzBiZDU0ZjAyOTVjZWQ1ZDk3ZDAyMzJhYmQwNWE1MDA5OTkyYzE0NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b723e69c49954359ae33e200cca5b382",
+      "statement": "The (public) group contains the landing page, which redirects authenticated sessions to callbackUrl (default /dashboard) after a short delay and otherwise links to /api/auth/signin, and a /signout page that forwards to /api/auth/federated-signout.",
+      "evidence": [
+        {
+          "resource": "repo://app/(public)/page.tsx#L1-L92",
+          "version": "repo-lines-v1:sha256:108ee1f422621d949463aa8350317b1429f868ae0d4172e8a8e516d1d4d962ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZmYzZTg1ZDY3MTVhN2E5ZDBmNmMxYjMyZjMwY2Q4Y2IxNDRjYzc5YzhhYmFlOTUzZWExMzc4ODlmYWUyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(public)/signout/page.tsx#L1-L19",
+          "version": "repo-lines-v1:sha256:0cbd1df6e8655d8e46cf3186ef31d8c0e00fd16a6599ebe6929d51e7799c52e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MzY4YTIyNzcxMzMzY2Q4ZGUyMjk5ZDJkODUzOTQ0NzVjMWUxMmM0ZDg3YmFlNDRmMDgzZGI5ZTllNzVkNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0344c894899f447d802b1030f9ffdb24",
+      "statement": "Domain route folders follow a consistent pattern: list page as an async server component calling server actions, new/, [id]/ and [id]/edit/ subroutes, and a private _components folder for client tables and forms; detail pages await params (a Promise) and call notFound() on invalid ids or failed lookups.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/_components/interventions-table.tsx",
+          "version": "repo-file-v1:sha256:1ddbeaeeacbbb865047fb2dc6a8c70b28933b907cf23336dc1d823ae72c028fe"
+        },
+        {
+          "resource": "repo://app/(protected)/students/%5Bid%5D/page.tsx#L1-L40",
+          "version": "repo-lines-v1:sha256:64d8f74ad8ce8b1d0320123a465099987ea5080ad8ec693893042dbc29b0a4a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MzczZDMxYzEwNmIxNDQ2YjRjNjgwNjhlMzJhOTI0ODU4MzU5MDY3Njc2NmJmZTYzNGY5NjE5MDFkOGQ5MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNTE3ZTJjMjM4ZWFmZGViZGU5ZDc3MzQxMWNkNDRkZDkzYTJmNGJiZmY0MjZkZDI3ZWI0MDMzNjA4ZWM0ZDIifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/students/page.tsx#L1-L40",
+          "version": "repo-lines-v1:sha256:6c3f1ee0279848c25a8bd2486644b139f2d5c3dcdffd8f09c31ad5164dd92647:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYzkwMGUxODkwM2U4ZWIyOGM2MmU4NzBiZDU0ZjAyOTVjZWQ1ZDk3ZDAyMzJhYmQwNWE1MDA5OTkyYzE0NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34e32422c8fe4b378731f1ba925cedd6",
+      "statement": "Sidebar presence is decided per section: dashboard, students, programs, interventions, users, admin and page/[pageId] each have their own layout that renders NavbarNested with pt-14 and lg:pl-[68px] offsets, whereas pages such as calendar, reports, schools and settings have no layout and show only the global header.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/layout.tsx#L1-L21",
+          "version": "repo-lines-v1:sha256:f1849dc01dacf1a68c0142186ec8fceea220dd367a45add3da1883893d65ddc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzY2Y4ZjZlNDZiMjY1NjFkYzBjZDc1Zjk1OThlZjA3YmI5MWU1YWVkYTIxNzc2NDY2MDdkMTVhZjE1MDlhODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/dashboard/layout.tsx#L1-L18",
+          "version": "repo-lines-v1:sha256:b84e4457579ed7fb2f7f12d109c9909ee6c647390db0e7ee4bcb1b10496b14ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzY2Y4ZjZlNDZiMjY1NjFkYzBjZDc1Zjk1OThlZjA3YmI5MWU1YWVkYTIxNzc2NDY2MDdkMTVhZjE1MDlhODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/page/%5BpageId%5D/layout.tsx#L1-L18",
+          "version": "repo-lines-v1:sha256:60fa3fdf8210ea54782bb7ffef21985b5efee74d43677caee7dbb824e8c649b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzY2Y4ZjZlNDZiMjY1NjFkYzBjZDc1Zjk1OThlZjA3YmI5MWU1YWVkYTIxNzc2NDY2MDdkMTVhZjE1MDlhODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/students/layout.tsx#L1-L18",
+          "version": "repo-lines-v1:sha256:a1eb255f05c129e8c6ef12430223fd7ab20e0c1c6c652b64a431a43a4623adc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzY2Y4ZjZlNDZiMjY1NjFkYzBjZDc1Zjk1OThlZjA3YmI5MWU1YWVkYTIxNzc2NDY2MDdkMTVhZjE1MDlhODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_808b372945464fa3ae779ed40780c77f",
+      "statement": "The /page/[pageId] route builds a landing page from the database: it looks up a navigation_items row of type 'page' whose link is /page/<pageId>, loads active child 'link' items ordered by position, renders them as a card grid, and calls notFound() when the row is missing or any error occurs.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/page/%5BpageId%5D/page.tsx#L1-L88",
+          "version": "repo-lines-v1:sha256:9873b9bb6f7d8bfd21c851dfcda22999422d57f85402251b62e8f2ceb66dd347:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZWNhYTBhNjgyZTM2ZTIwNWE0MDExZjg0MzI4OTJlNWI4NDRmNTg2ZmE4NDdkNmY0NTA3ZGViYzFiYmZkZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b90a0108f544413b266862ba772cf3d",
+      "statement": "NavbarNested is a desktop-only collapsible sidebar that fetches /api/navigation on mount, groups items by parent_id, sorts top-level items by position, falls back to /page/<id> for page items without a link, and delegates rendering to LinksGroup; icons resolve via iconMap in components/navigation/icon-map.ts with IconHome as fallback.",
+      "evidence": [
+        {
+          "resource": "repo://components/navigation/icon-map.ts",
+          "version": "repo-file-v1:sha256:71b9f0f993b349bec8b4cfe9080dce7d1f003b295851de0e65fceb40a6bf5a8f"
+        },
+        {
+          "resource": "repo://components/navigation/navbar-links-group.tsx#L1-L150",
+          "version": "repo-lines-v1:sha256:43860cc82ed540bde342c26a2826a3ed10b4c87f3e6c5b0a66b426326f94f1bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjM3ZGIxYjhkYjNmYmVhMzZhNWQyYTZmZmQ1ZjMzOTNhNTNlZjA1MDQ3ZTBiNWU2ZTE0YTQzNGU0MDZmZGZjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwZTFiZWM5YjIxZGVkOTg5NmNmNjUyYjYwNDdlNDk4YTAxNmVmMTExMThlNWI3Mzc5Yzk5YWNiYmNlZTdmMjg2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMzFjOTFjZDhmMDg3OWQ4MTc3NmUxZGFhOTU4MTU4NzZlMzY5NmQ0OWNjMzk5MTAyMDFhNzcyMGY0YjgzMWMyIn0"
+        },
+        {
+          "resource": "repo://components/navigation/navbar-nested.tsx#L1-L193",
+          "version": "repo-lines-v1:sha256:86572a0d63e826acc298c087f6a8f6c1ce42ff2ac121a56f934be46637f48d1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTkzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjM3ZGIxYjhkYjNmYmVhMzZhNWQyYTZmZmQ1ZjMzOTNhNTNlZjA1MDQ3ZTBiNWU2ZTE0YTQzNGU0MDZmZGZjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3M2RiMGM2ZDExYWYwN2UxZWYwMTgzMzcxYTY3YmY5OTBhNDM5OGY0OWYxNGQ3N2FmYTU3MjM5YzU0ZTM5MjBiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_343f8ec4ef15452a8642f02c4bafed8a",
+      "statement": "GET /api/navigation requires a session (401 otherwise), returns 500 if RDS/region env vars are missing, and filters out items whose toolId maps to a tool identifier the user does not hold; items without a toolId are visible to everyone.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/navigation/route.ts#L1-L150",
+          "version": "repo-lines-v1:sha256:6a14b902cab3d0aed7c9737699a45e70ef0b5c5243785021c4539ad07f53e8d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5YTA5ZGQzOTI1MDJkOWU1MTc1MWMxZGJkZDY0MjI2NGVmMzc0OGYzOTY3Mjg1ZTlkMDcwYWJhZjUzNjNiM2U4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwM2U4ODQzOGYzYzYyZWZlZmFiMzY2NjI0NjRhM2RjY2NiY2RmOGI3ZWNhNTNhMjYwOTBkMTAxYzNiNTU5N2U3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5MGNmNGRmYjA0N2RkNmRlYzJmZGNmMTQ5ZGQzMWJhNTZiNmZlZDhjOTQ2ZjY3YTZmNWQ4NGRhYzYyMGM2MjA3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee65e78915d742ecb16057a909b8c033",
+      "statement": "components/ is organized into ui (shadcn primitives plus a few custom ones, with an index.ts barrel kept for AWS Amplify module resolution), layout (GlobalHeader with a bug-report popover that files a GitHub issue), navigation, auth, user, features, and utilities (providers and error boundary).",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/users/page.tsx",
+          "version": "repo-file-v1:sha256:be15924a332aa1c351d031ee548c25261e3de96f2621d96f7ab22799137d8e42"
+        },
+        {
+          "resource": "repo://components/layout/global-header.tsx#L1-L120",
+          "version": "repo-lines-v1:sha256:a974c405feba3c74281e36d96e2dd88b3954fa42fe6f4a83afeceae355bcbbde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNDM2OGEyMjc3MTMzM2NkOGRlMjI5OWQyZDg1Mzk0NDc1YzFlMTJjNGQ4N2JhZTQ0ZjA4M2RiOWU5ZTc1ZDY3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2Y2JjNWU5MDQ3NjFlZGEyZTZiYmU0MWUwYzgyZTI4N2FmNTRkOGYyM2M4MzA0OWVjOTk5NzAzZjMzNWFjNzE1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2NmQ4YTI4NmQ1MWNkYzExNDgwMDc0ZjAxOTFlZTNjOTI2MDljN2RlMmVlNDM4NWVjNmU4Yjk2ZWI2MGY4ZGJhIn0"
+        },
+        {
+          "resource": "repo://components/ui/index.ts#L1-L35",
+          "version": "repo-lines-v1:sha256:75aab7bc30b65c780b56dff2dd4b03657c6d20cb00a0e3b7467df692bb51710e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YjBjMzQyNzNiMjY0OTU3ZGEzNjkxZDQ2NTZlZWU5OGJkMGE1MTliMWMzMzY4MDUyZDgwMTBmOGNlZDNhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NjBlNjk1OGZjM2NlMzY5MjNiMTkxOTUyYWY1NDcyZDgxNmY2ZjQxNTM3MTg2YTZjNmY1NzFiMjg2YWViZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://components/utilities/session-provider.tsx",
+          "version": "repo-file-v1:sha256:0158d8f3586a6537963f8d127609684cdedda8677ee947ecc59c6e7fa20bf88d"
+        }
+      ]
+    },
+    {
+      "id": "claim_9451ef424ecb468d817a63750194ee1c",
+      "statement": "shadcn/ui is configured with the new-york style, RSC and TSX enabled, slate base color and CSS variables, pointing at tailwind.config.ts and app/globals.css; Tailwind 4 loads the legacy JS config through @config in globals.css, whose HSL CSS variables (with a .dark override) are mapped to semantic colors in tailwind.config.ts, which also enables class dark mode and the tailwindcss-animate plugin.",
+      "evidence": [
+        {
+          "resource": "repo://app/globals.css#L1-L60",
+          "version": "repo-lines-v1:sha256:fa735ba09f2a8bacb9dce126b29baff7b0f728e51fd8fd821b7e20db302077b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMDcwZTBiNDViYjIwMWIyYjgzOGE1MmFhYWE2ZTk2NWY5NjRlMGI1NDJkOTdmMWZlNTE3ZmU1OWM0Yjc1YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZWYyYjY0M2YyM2IyMTVmNGU5ZDcyODk2NWU5NDI5MDkwYjZhMzAzZTA4ODljNjYxZWJmNTM1N2JmMTk3YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MTdkOWU3MzlmMzdhYTRlOWVmMWI0ZTRiYmU2MjZjNTJjZmU0MDQ5ZDJjNTE3MTA0MDA1ZWNlYWVjZmViYTkifQ"
+        },
+        {
+          "resource": "repo://components.json#L1-L16",
+          "version": "repo-lines-v1:sha256:5ab5f12c9d58ca7198637ed72f8a335785694bef656f9cda38b6bef33319991a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:60538125cb250d908875a7de2cfa14fc2c8591bb25567969b722f39c09d21a55"
+        },
+        {
+          "resource": "repo://tailwind.config.ts#L1-L81",
+          "version": "repo-lines-v1:sha256:42a1ed30c33e55e60b35f77d55e31ba8cec686a3e8569676e185cc9a753c7932:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZDJkZTZkYmY3MjRjMmQ0NTg0Y2RlZDNiM2NiODNjYjNhOWJiZjcyMGUwYmIzNzQ2ZGJhZGNiOTAwNjVkNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZjkzZmZhNDg4NmE5N2YyZmI1MDkzMTkyNGNhZDY1NTI2ZGRjM2FjMDA4NmM5ODRkN2E0MWZkMGUwZDI1M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11aa24f7088340d7b096503554344038",
+      "statement": "next.config.mjs sets standalone output for AWS Amplify, restricts remote images to GitHub and Google avatar hosts, externalizes mammoth and pdf-parse for the server, raises the server action body limit to 100mb, and adds webpack aliases for @, ~, @/components and @/components/ui.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.mjs#L1-L53",
+          "version": "repo-lines-v1:sha256:f711ade9d0a279b630ecbcf5bb31f609a149b01c4f481fe9ae257a316ea6bdb7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYjAwNDFmM2M1M2YyMWM5Y2NlOWYwYWFjOGI1NjdkODY1NjcyNDA1ZmI5ZTk2MDQ1ZmQ5YzJjMWVkOTIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjY2E2YjkzNTA3OGUzZmExYTNlNWYyZjNkOTEwMGU1NmFhODJiNTE3ZjgwNmQzOWZmMjhkN2JlMWU3NjA1ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6568177909ce4fc4890d55606f49da4e27ea3f05e04aa859e01bce60b731cff1",
+  "claims": [
+    {
+      "id": "claim_28ef7efa34b540cb9ceb43bda045b5ef",
+      "statement": "All server actions return the ActionState<T> discriminated union: a success branch with isSuccess true, message and data, and a failure branch with isSuccess false, message and optional error. It is exported from types/actions-types.ts and re-exported through the @/types barrel.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L30-L33",
+          "version": "repo-lines-v1:sha256:bc0ea4204012e48b00574c080bf7444bfba5acdb5a434e42de443ce8d53247e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FiNTdkY2RhZjBmMGE1MjNkMjk4YWViOTQxMjQ0ZDZhYzdjZTM1NmM5MGMwMzA5MDQ5NzJiM2EwYzBlMTZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGFkYmY0MjI0Y2U3YjNlYzhmNzJhYzkyMmQ1ZTA2NWJkOTRiNWQzYTA1ZTFiNjM3MWQ1YzRmYzI4NTU5M2Q0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc5YzUwNmE5Y2I1NzZjYTllNzY1MzQ5NTUzNGJjMmZlMjViMDFiYjg1YTYxYzI3ZjA0ZWY1YmRmYzY5ZjZkOSJ9"
+        },
+        {
+          "resource": "repo://types/actions-types.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:03444b49433aa8ecfe3dea082b0a4d5c0dde9d5c327d66ea9c9c71a9db78bd90:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQyMDgzN2Q5ZDY4YmQ1ZDc2Yjg0ZmVhZTkwZDFlYTU0Nzg5NTRmMDE0NjFmNWU5YjVlODhkYjUwNGY1ZTQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8576ba75f85a4e2db8712d7d175ea6c0",
+      "statement": "handleError in lib/error-utils.ts logs the error (by AppError level, or as a standard or unknown error) and returns { isSuccess: false, message: userMessage }. The default message is 'An unexpected error occurred', and the raw error is attached only when includeErrorInResponse is true, so a thrown error's own message reaches the logs but not the caller. createError builds an AppError with code, level, details and cause, and createSuccess builds the success state.",
+      "evidence": [
+        {
+          "resource": "repo://lib/error-utils.ts#L1-L99",
+          "version": "repo-lines-v1:sha256:eb970ace5ebf6dfb74db82ba15c0019d24b611101af8f4d87a4a194cd5584e52:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MGRiMDcxNmJiNjkwZGJlYTk2YjVjYWEzNjhjMjJmYTRlYzQxZTkzMDAxZTJlNTY2NWIyMTc3NGZjMDIzYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11e12bf1ab874f858b0fb55f406bfd21",
+      "statement": "The CLAUDE.md server action template (generateRequestId, startTimer, createLogger, sanitizeForLogging, getServerSession check, executeSQL, createSuccess, handleError) diverges from the code. lib/error-utils.ts has no ErrorFactories export, and handleError's third parameter accepts only context and includeErrorInResponse, not the requestId and operation the template passes.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L67-L105",
+          "version": "repo-lines-v1:sha256:1ad82e9ae556caad95a8c33e836ef70792d22dfb1997bbe6a4d73d9148135665:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NGJmZTRiMzE4ZDNlMTA4YTgwZjk3MzQ5Yzc0MDRlMjI1ZjUyN2FhNjhhZGI2YjFkNWE1MWQ4NjAxN2EwMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NDkwMzlmNzlhMWVmOGIxNDNiYzY3NmUxZDdlZGNiNTY1M2RjZGUzMjgzNmJlYzJkOWI5ODI5ZWIzYTIyMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxODk4NTM1MzA4NmYzMGQ5ZDQxYjg5NWJiN2ExZGRkZjE1NGQwZjJjNzFkYWVjNTVkZGMzNmI3ZWFkNzI0NTgifQ"
+        },
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L318-L332",
+          "version": "repo-lines-v1:sha256:aecdb8d9ad55c86832c939df21c1b69b04a4b6cb4de20a519d3bf773de7df93e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMDk2N2Q3YjYzYTRiNDM3NzAzMzZiMWM2MTcyMjM4YmVkNmE0ZjU4YTU4NjhlMTI2YzNmMWNlZTdlZGI1MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNDlmZmJhMWRhYzBhYzE0MDlkMDMxM2MyOGU5NmMwODAwMWQ2ZmQ0ZGM0YWQzYzFhOTI0NTYzNTQxMTAxMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmYzBjZDAxMjMyYzllY2RmNDlhOGQ4YTJiOWZhMTc1MTBlMTRmNGYwNjMwMjhhY2QyMTY2MjAxYmEyNjZmNzIifQ"
+        },
+        {
+          "resource": "repo://lib/error-utils.ts#L25-L40",
+          "version": "repo-lines-v1:sha256:d4793b271b50160ce1b1dd3e91d4de67df3b0e816f8ffeb4444a3c95d9f99b16:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZTAyNjY0MGU3MmNiMjEwNjFjOWY2YjQzZWNkNWVlY2VjMmEwMzY4YmRlNjUxZWUwNDc1YmI3ZDkyNTRkNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkYzQ1ODM3NGUwZGE1MDcyZDExNTZkNGJhOTYwMGExMmMxZGUzMGViYzA5MTU0MTExYjExODk5NzdhNTBlYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMTZmNWRjNzQxZjM4MTg5MWE3ZmNhOGJmNjU3YzIwOGE2YWI0ZWUzNzcxOTU4Y2ZkNWI4MDg1OGI2OTdkMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a0935f5d5e74a38b21892809dad63dc",
+      "statement": "Most actions in actions/db return plain { isSuccess, message, data } literals and do not use createSuccess or handleError. Students, interventions, programs, roles, schools and users actions swallow errors with only an 'Error logged' comment and fixed failure messages. Navigation, jobs and get-current-user use the default logger, and get-current-user returns the message 'DB error'. Only settings-actions.ts uses createError, createSuccess and handleError, and it still uses the default logger. No file under actions/ uses generateRequestId, startTimer or createLogger, although the logging lint rules require them for actions/**.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts#L120-L127",
+          "version": "repo-lines-v1:sha256:660bca16fea82416665b584cf9369948fe7bda3ad341f1e4dda2dfa6ce0de015:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDgyOTEwNDE1YjU4MDUwNWM4NjFkODVlMDQzZmRjMjczYmQ0MmY5MGIzMWE4ZGVkMjRkNzkxNDA4MDlkMTEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Y4ZmYyOWQ0MWFlZjg1ZTZkZjYwMTllMDNmZjZlOWJhZWE2ZmU0OGRhNmFkZjAzYWJmNTY3ZDgzOTFiMmUzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzNkYjBjNmQxMWFmMDdlMWVmMDE4MzM3MWE2N2JmOTkwYTQzOThmNDlmMTRkNzdhZmE1NzIzOWM1NGUzOTIwYiJ9"
+        },
+        {
+          "resource": "repo://actions/db/navigation-actions.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:31db6a33f51edfa8abc3ff0171c282e273636f746eaa974eccd900377e241d96:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTg1YmQ5OWI2M2U5YTgyN2RmNDlkMzZhYzVjZWY0YmUzZjUxNjc3Njk3Zjg1YmRlZmY2NjQ5NWRkZTllNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YWE3ZTU5NWEzNTkxYzQ0ZmU1MDlhMmUyYzgwYTc3Y2FkYjU5NTJmYzQyN2QyMjNjNzk1N2EzNWQ4MDBjOGQifQ"
+        },
+        {
+          "resource": "repo://actions/db/schools-actions.ts#L10-L45",
+          "version": "repo-lines-v1:sha256:0229ed45fd6b15a1cb4feeb51741d55bbbe31e4ec1e23c9747c170dd74ef3c8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YzdlNDE0ZjkxMWI3N2E3ZDA3NTc4MWNhYmZhYjFmY2ExOWNiNWNjNWRhOThjNzNmZmQ4ODc1NzUzNGJkMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:9123d828187d0eb0c59f206800f679abc80917481e62e717002be4db4b920662:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMDBhYmE2YWNhN2NhMDQ5NjhjYjNlZjA2NzFkYWRiNWQ1OGFmZWE4MWEwNWM4NjZlMzQ2ZDc2NGY5NTA0NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MWQ1Y2ZkNWFkNTczNjhmZTA0MTVmOGRhMzQ4NjJjNmRkYWM4MmI4OTMyMDM1YTc4YTBmZmQxYThlZTdmOTQifQ"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L38-L62",
+          "version": "repo-lines-v1:sha256:b7d2f3defb041e191d9304ce522c6bf57a2f9b82ffd6c30e542081e31e5c6e3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYTg1NjE4NTQ1N2I4MjM0NjUxMzg2YmU2MTUwMjQwYzZhNGQyOGQ2NTY0YTVjNGU2NzhmY2M2YTVjYTJmNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OGUyNzQ2NTE0YTM3NGRhZDFjNTA3YTZjNGJiNWUzZjliMzc5Mjk3YzVmNDAzY2IxOGEyNDA3ZDNjNWE5NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZmI5YjFmYWMwOTkxODUzYjQ0NGRmNjNhMjE1ZTRmYjRmMmI0OTc3NTY2NmVhNDY2ODgyMzA0NDRiZDA2NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMDBkZjY4Y2Q1NjJiMWZiNTZiYWVkZDlmMmIxNzRlYWFhN2ExNzA4NDA2MTE3MmJlNTIzODdhMTczMDE1YTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b1dd8867fe34a99a87d0bb24e09919f",
+      "statement": "Authorization is performed inside each action: domain actions call getCurrentUserAction and treat a failed result as 'Unauthorized'. Admin-only actions then use hasRole, and mutating student, intervention and program actions use hasToolAccess(userId, toolIdentifier). Some actions, such as the navigation and jobs actions, perform no session check. hasRole compares role names case-sensitively, and the code is inconsistent about casing ('Administrator' in roles-actions, 'administrator' in settings-actions, against the seeded 'Administrator').",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/roles-actions.ts#L28-L45",
+          "version": "repo-lines-v1:sha256:ad93a3ddc467fef840fb47dafbf860711b5ac7feba77797a24e5defdda952b69:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NTc3ZDc3NmZlYWQ2MDc5OTQ1NDc0OGJmNTlhNDgwMjI3YmIxZDNhNjJkOWQ4ZTkxN2Y3NjYyOTY5ODc3YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMjAwNjBhNjMzMDEyNTU3ZGJlMzQ0ZGY3OTkzNTVhM2Q4MGQ4NzdkNGYyNDBhNTAxYzM2M2JiOTI4MzFhMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1N2E4ZDg2YTlhOGYzMjhlYmEzNDAyODI4YzRiZDIxMzcyZWY3MzU0MDIyNDAzMWE2NWEzYjdmNDRlMjg3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMGZkYjQxOTZiMjY1NjI5ZDdmMWE1Yjc3ZTM4MWRmZTM2ODFmZmRlMjZlNTY3ZTBiMTg1MGYzYTQ4MjFjODMifQ"
+        },
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L38-L52",
+          "version": "repo-lines-v1:sha256:d072defda94004477e3561b58e2d010859c901e94023989ff50db1f34df1c011:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOGUzYmM0ZjZmZjk4YmE2NGI1ZjNjMThiYzBmZGY0YTg5ZTIyN2VhNTNlMGFiNGE0ODViZGI0MTViNzQ5NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNmU2NDg4YmVmMTRiZDExMjJiMGVlNmFhMjlkZDYzNjBhZGUyZGNhNGM1ZTlkNmFkNDc0ZDVhMzE5YzM2NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiY2EyODhhOTcxMGJkZjkxOWRjYjU3MjlmMzY4ZGEzNWQwMjZlNThmMjY1NTVkNzVkMTNhNDI0MjQ2NWE5MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4Mzg4ZGIwYzc1NTVmMWM5YzdmZDYwODgwYTY0YzFlM2NhZDg1ZDJiNDEyNjAxM2NiNzk4ZWQzM2ZiNGUzNTkifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L205-L220",
+          "version": "repo-lines-v1:sha256:6be602acd487688cf8371c2eb0e11f565feaa538a7a41fa2873097b67bfdd4e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTY1NDYxMTA1Mjk2NzQ0OWIxNTgzNWNkNTM5YjdmNTIxZmQ0ODU2ZDBhODcwODU2NDc3MzY4NDg3NzAyYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZjdkYTc5MDMwN2QyZDI4NzEzYzc3NzFhZTVhM2UwMjA0YzhkZTJhNzZjNjhkZTk4MWE4YWE1NTliMmE4NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5YWZlMGY1ZjNhMjkzY2YwZTJiZmUyODc2ZjgwZjhmYmFlN2RlMzM1NTI4YzY1YWNkNGI3ZDNhMTYxM2Y1MzUifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/005-initial-data.sql#L1-L8",
+          "version": "repo-lines-v1:sha256:ab5be58fed9abbd16fc12cf1b375e0cd7ca3a5bd0589fa44b0b6a1b84cf9f5ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3YjlmNTJiMDA0OTIyYTc2ZDZjNzgwYmQxZTdhMmY1MTZjMzhjZWRmMmM3YzNmYmJlMDM5ZTRlZTNjMDYxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4YmY2NDY1ZTBlOTVjNjk3MDA3NGVkNDNlYWJjZDczN2IxNDlhZWNmOGUyN2U3ODQzNmY2NDg4ZmZlNWI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkwOWM3Zjc5ZTg1ODEzOWZiMmNjN2RlZWE4ODRkZmUzNmE3NDY2ODVlZjM3NDhjMjkxMzM1MzMwNDlmYWFhNiJ9"
+        },
+        {
+          "resource": "repo://lib/auth/role-helpers.ts#L1-L41",
+          "version": "repo-lines-v1:sha256:fff593174815f88e0b4421ee413bf1272932ef8dc3d4521c8eb9844f44d7035a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:417acc3eb341915cd237e649e1aba8395bdf728a7c17750d488808a5076a39dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTYyNGZiMDYxMjhhZGI3MDMzNDlhNWMzNTZkYWU5OWY2ZmUxMjE4ZGEwMDA4Yjg0ZTU4MzhiNTIwM2ZmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87abf124572f4ba6b15576e9417e2634",
+      "statement": "getCurrentUserAction resolves the signed-in user by cognito_sub, falls back to email and re-links the cognito_sub, or creates the user with the default 'student' role. It updates last_sign_in_at on each call and returns the user together with role records. hasRole and requireRole depend on it.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts#L22-L120",
+          "version": "repo-lines-v1:sha256:8c15331b91848910188528d17cda6ee432f3d653a2f216a04b17ae265223589d:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MDFjOTRiNWE3ZDMyMzA2ODU3N2NhMjQyNGU5NDk2YTAyZTI1Y2EwODYyMGFjMDk2MWEyZGViMzk4YWFjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MjkxMDQxNWI1ODA1MDVjODYxZDg1ZTA0M2ZkYzI3M2JkNDJmOTBiMzFhOGRlZDI0ZDc5MTQwODA5ZDExMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ZmY2YzljZTRmMGUzZDJjNGUyZDc2NmVlYzZiMmQyYmU3MTFkMmI0MDllMWI3NDliNzY3NjVhOGMxZTdiYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZjczMzcxYjUwNWVjMmJmMWZlNzU3ODEzNDMxYjc3Nzg0MmY5MTA0N2M3Y2Q1MjQ3ZDdlMGI1ODA0NGFjNjIifQ"
+        },
+        {
+          "resource": "repo://lib/auth/role-helpers.ts#L1-L41",
+          "version": "repo-lines-v1:sha256:fff593174815f88e0b4421ee413bf1272932ef8dc3d4521c8eb9844f44d7035a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b7a2b2becb34eec824bd75a7c9cff5e",
+      "statement": "Actions access the database through executeSQL in lib/db/data-api-adapter.ts. It uses the RDS Data API, validates RDS environment configuration, retries up to three times with exponential backoff on 500/503 and throttling errors, and returns camelCase-keyed rows. Actions pass typed parameters rather than interpolating input.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/students-actions.ts#L58-L100",
+          "version": "repo-lines-v1:sha256:d86438a816a88ce2209acb27f2abe59f7062a20e39657db60f9d006fcb14a6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Mzc2ZTI3MGFmZDQyMTFhYjJiNTk0MWQ4MTY2ZjQyMDg2NmNhMTY1NTYzMjM5MTA3NDdiMzA1NGNkYjI5MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmYmY1NjI5OTMyNDllMzIzMzE3NDRlNmY0YzkzMGY1NzdkN2ViM2MwZGU3MjU3MDEzZGNjNzk3MjczNGI2ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYmIwMGIxZjgxMzRhNTAxYzVhYTQzNzBhYWY3YTM1OGNjMmVjNmU1N2UzZTI5ODgwMGMxZjM0YjI5ZDI0OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MDM3ZmU2YTdmMzc5MzVkOGJmZjBhNDUzMTdmYjM2ZTMwYzFlODg0YmI3ZTA2MzcxMDIyMWQxNjk4YjhiNGIifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L64-L211",
+          "version": "repo-lines-v1:sha256:c758c21b48a4000399be499aa9a0cdbff80a8e3a1c813a62beb4a92a67e6fb76:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxZDY4OWNmNGM0YWRkNmE2YjkzNWM2MzZlYjY1NWI1NDcxNzE4MTJmYjI4NjhiY2U3YzY0ZTI1MDkyY2YyZGRlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyNjg1MzhjNWEyMTc5OTk4MWJmYTdkM2JhMWQ4ODY4MWQzYmQ0MzFhYTE5ZjM0M2IyZTM5MjBiZDUzYTU0YWQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNzkyOWU5MWUwZjk5YzNlODI1ZGU2OWI0MzVmYjY0ODRkMWIwYTFkZjJmNDY1NjFhYmYxYTI5ZjA0MTg4Yjg4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1feed1de23e944afa242e7d59f867203",
+      "statement": "Input validation for actions is done with file-local Zod schemas (safeParse, returning the first issue message) in the students, interventions and programs actions. The shared schemas and validateRequest/validateSearchParams helpers in lib/validations/api-schemas.ts serve API routes and are not used by actions. lib/api-utils.ts withErrorHandling wraps handleError for routes and maps error.code to HTTP statuses (UNAUTHORIZED 401, FORBIDDEN 403, NOT_FOUND 404, VALIDATION 400, CONFLICT 409, otherwise 500).",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/students-actions.ts#L16-L38",
+          "version": "repo-lines-v1:sha256:8dd4cac37c1bbbd5116f31ea2b3a907ab7a31f3ee61d308b4f2d7b1b4b00d290:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZGVkMDZkM2Q0ZTk2NjU2ODJiMzU3NDg3YjAzZTUzYTJjMzhjMDgyMzEzMDNmNmFiN2Q1N2UxMzRlM2UwZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MGQ5NzgxODdhNWU5M2U1MDRlZTkwNjZlMmY0ODYyYjVjNjY0NGE4NTYzN2E5ZjY2MmNjNWM4ZmIzMDE4Y2QifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L230-L242",
+          "version": "repo-lines-v1:sha256:530bbe82264d34c994a61b30bd09d0df3dc83124b8a82b866f0df5147206d522:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMTBjZTY3MDU0ZWM5ZmJjMDc0NWUwZTg3MGNlZGVlZWI1YmRhZjI4Nzg2MWM2OGYxMDZjZjM3Y2EzNGQ4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZGM3ZThkYjRkMDYxMzY4ZjYyYzNjN2Q3ZTQxMWJjYzdjYmVlMzVjNTFkNzM5NTlhNjUzMzZiZjQ5MDczMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NzY4NTM5MmY0MGQ0YjE5NTQ3NzAwY2NhOTRhYzQ0N2NmMTQ1ZWRkMzVhODY0ZWQyMDc5ZmMxODc0YmEwMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwYjA3ODAzMjExNDY4MTY0ODcwOThiNDUzOWNmZjQwNGZmYmQ0MzRmNzQ5M2I2YzU4ZWNhOGM5ZDdjNGU0YjEifQ"
+        },
+        {
+          "resource": "repo://lib/api-utils.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:49940b2d2b1a3199a77aacc31975f32f2d80ec462f561354577587288115b651:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMWYyOWJhODgwMjQ1NWQyODZlNzZiMTE0MTdlMGRjZjNjMmIyODY5MTE5NmFhODMxMGY2NjY0MjkyMTJkZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhZWZiZmMyOWY1ODc1OGUxOTQxMzEzNzY5OTM1ZTY4ZWIzZDg4Y2E4M2NjZWI5YTNjZTJhNzEwOGFiMjE4NTEifQ"
+        },
+        {
+          "resource": "repo://lib/validations/api-schemas.ts#L111-L144",
+          "version": "repo-lines-v1:sha256:d9b07fc1b30bd564b398db5059621bd7fc3731eaa0c070425a922f448dd2c0b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwOTVjNTQ3YzhiMWZmYzNiZDZmZDZkZjZjNjc4NzQ0YzRhNmZmOWUwM2I5OWE1YTZlN2MzY2ZmYjVhNDUxOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNjk4MDQyMWI1MjM3YmE2MjUzN2Q3ZDc4ZmQzMjY1YzQxZWNjNjFlMzYzNjk0NmQzM2Y3NGEwNmZlMjQzNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3dfcbfa1326341d18d3c24182d14026d",
+      "statement": "Mutating students, interventions and programs actions call revalidatePath after success, and settings actions call revalidateSettingsCache. Actions are imported directly by pages under app/(protected), and app/actions/auth.ts holds signOutAction, which redirects to the Cognito logout URL (or '/') instead of returning an ActionState.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:74b134f051fc2c5e246c0f7da05d783ea701757550075191a90148be215caf3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNDU4OWIyMmRhOTg3ZjdiY2JlOWIwM2JjM2E4OTVjZjhhYjYzYWM4NjE4NTgyNGI3OWNjMDhjYmNiOTU1OTcifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L318-L322",
+          "version": "repo-lines-v1:sha256:6da4175ed9da2e79d8c5e9418d37f06d03dad0965f3181f567e154bbff651c63:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI3NzVlMTBkMmQ3YzU4ZWM0YTM0M2FhMGU3OTZjODhlNWFhMjMxMTZlYTkzZDRmMzdhNzBmNTEzYmZkZGNjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjBiNDNiMTBkZGQ4ZjU2NTdmZjUyYjhkOTJjM2ExNTA0MGZmODA0OTVmNTZjNmQ5YzU0NWJhN2U5ZWQ5YTIyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVmNjA4NWFkMWU1ODNiYWE5MTM5N2Y2NjU4NzQ3ZTQ3MjdmMzE3ZWQ5YzVhNzE5Y2QwNjRhYzBlNDdiZWI3MSJ9"
+        },
+        {
+          "resource": "repo://app/(protected)/students/page.tsx#L1-L15",
+          "version": "repo-lines-v1:sha256:583c8b6e6d494db0d919488d5e59ef9af51c9ed29c44b0fcd55ba5d55c98305f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYzkwMGUxODkwM2U4ZWIyOGM2MmU4NzBiZDU0ZjAyOTVjZWQ1ZDk3ZDAyMzJhYmQwNWE1MDA5OTkyYzE0NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOWRiYzdmMmYyNGI1Mjg0MzU3Zjk4NjMwNmZlZjA0MTdjYzZmODFhODNhMDJiZjgxNTBmNzExMmY4ODNiMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMWQ3ZGI4NzZhOTIyMjgyM2E5YjU1MGEzZWJiODE4NzM4NDUyZThlMDdhMGEzNmI5M2U2YWZmMWY0OTZmMDkifQ"
+        },
+        {
+          "resource": "repo://app/actions/auth.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:960342ad4ae7367c2aba26caf5dc516a46bfa14d1318bd15206805d00926c7c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

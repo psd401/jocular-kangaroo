@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3f49eadf830c1b94955b3019b945b688620f0ed0e555b0c529c3e8914f7f34f0",
+  "claims": [
+    {
+      "id": "claim_4528a6cd1a634c828cf5ec68ea583e83",
+      "statement": "Every handler (POST, GET, DELETE) in the intervention documents route runs the same guard chain: getServerSession (401), getCurrentUserAction (500), then hasToolAccess(user.id, \"interventions\") (403). hasToolAccess joins user_roles, role_tools and tools and returns false on query error.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L130-L170",
+          "version": "repo-lines-v1:sha256:1ab00ea8055000f6335e5ccb1558421b0d8029c375abfaf23a01c1b9c18156ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MTk3Y2FjY2MzMTA3ZDBmN2U0ZTcyZGU2MTZiNWNmYmM3NzNlZmM4YmRjNTJkNzgyNDE5Y2E0Y2MxMDQ4MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTAxNzQyM2VjMWI3ODZiMDU5NzY4N2QyYmY1MzE0NjdkM2NlMzJjMDNmOWVmMDAxZmI0YWY5ZTM1MzE2NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMzI4ZmRjYzI1OWE0MTY5ZjgyYThkNDU4MTgyYjE1ZDljOGNjY2ZhZmI1ZTAzOThhNzFhYzY0MjI0NGMxNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZjFkOWE5MzUwYTUyYzBjMjE2MWY0YjVjZjBlOTNlZmVkOTg5ZjQzYTEwMWNlMDZiM2EyOGE4MmRhODU4ZTgifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L264-L300",
+          "version": "repo-lines-v1:sha256:2ac1a2673e260e468229a78c14b0efae9934f03265a540be5312f6ef3ae8a9fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTkzOTUwMjRiYzUxZDcyMWFmNzc5OTdhZGJkOTg2ZjUxNTAyYjVlMTg3MDFhOTA5Y2JjN2Y5ZDFiMThhMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNTc1Y2VhMjEwYjhjNWQ5Y2U1YTBiMGRlYzVjNzIwZDJhZmIwNTk0MTFiNTkzNmI4MjUwNDc5N2IwNGFhMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMjU5YmMxY2Y5MmEwZDNiNGU4YjRjNWQyNTRjM2ViZGFmZWQyY2E0MWE0M2FlYWNjOTk0ZWE4NmMzY2YxYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlZTQ0YzM5MTI0YzU4NjFkODcxNjU2MDAxZmNhY2Y4OGFhZjA1MDk5ODVhMmY4OTJhNTA3OGI4YjQxM2JjNGYifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L8-L52",
+          "version": "repo-lines-v1:sha256:c6b2cc623441dc091ea9c9b02ae31613aa69f2bdc9cdbb748aafdf33f6b90dab:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMjNlMzZlYjRmNmY2NTM0MjE1MGViYzliN2RkMzUxYjczNjMzZTljMmQ3ZmIwNmIxYmViN2MyMDkyY2FmNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZjA4ZTQ4MDNmNmVhY2VkZTg3MTYxZmRiMmM1ZjFlZmY4YWMxNmY2ZWYyNDRmZTE5NWVmNTc5ZjQxZjQ2ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MDA3YTEzMjA4ZjBhNDlmYmQ2NGEyM2ZiYTQ5MDczMzZjNmEwNjIxZjU2OGE4MWNiNmFhYmI3OTFkNzc3NzUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L9-L30",
+          "version": "repo-lines-v1:sha256:bce9b2f2a782162b26bc33d4815c1273321639526fa9aecfb7e2d36f4da1498d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNWExN2NhOTdlNGM4ZWQyY2E2ZDhlNWU1MzBlOWJiOWU0YzViMWI2ZGVkMTliMDI4NDA2MjQwNmRiOGJlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTYyNGZiMDYxMjhhZGI3MDMzNDlhNWMzNTZkYWU5OWY2ZmUxMjE4ZGEwMDA4Yjg0ZTU4MzhiNTIwM2ZmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZjBmYjQwMzJjYWJkMzExZTE2YjBjMjE0ZDYxYTgxMWU3ZmExYmIyMzRkNzFjN2UzMDY2OGRhNTU3YjY2M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_184d02cd8c3b4726aa03553ffc5dbc58",
+      "statement": "POST validates only the numeric intervention id, presence of the file field, and a 10 MB size limit (400 each). It does not check MIME type, extension, or that the intervention exists; the accept attribute in the dialog is a client-side hint only.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/_components/documents-tab.tsx#L160-L175",
+          "version": "repo-lines-v1:sha256:bcb0bd38525492728ec04487caaeb56778d7a3a39f3fe5d7bdc1c6097704946a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOGI1MDg3NzQ1OTQyMDg1YWEwZTQzN2RjNTE1YjYzZDQ2YjM2YTdkMTJiZmRkYTg3YmMyNmI0OTcwMDUzNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOGMxMjI0YzE5NjY0M2FkNDNiNGUxNWJjNDJhNTNlMjVjMDlkOWY1NWQzN2RjNzc5YzYxNmQzYTEyZDgxNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMGQ4MjIyOGVjMGYxOTQ5MTY4NmE5MjBjYjg1Yzc5YzY0NmViMDM3NzlhYzUzNjQzNTI4ZGM0YjFiNmRiZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxYzk3MWFjODJhYzRkNTY5OWUzMGVjYWM0NWY1NDJjMmRiYmVkYWRkN2Y0MmQxMDU3MjM3MzY2NDQ4M2MxYjIifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L54-L92",
+          "version": "repo-lines-v1:sha256:9a57eb39b7a1c4ca48c3c1603dbc7aee2f3736b36e317bc2ab2fb6ea9f00b501:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNWFjMmE3ZDkwZGRmNTcxMzhlMTAwN2FkYzVjYzQ2ZTc5M2E2NjJiNTY0YzZlYWEyMTNhOGM2ZDIzNThlNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MDU3NDhiZWU5NzllMzMwNTBkZDUyOTUxNWJkZGYyNDA0YzFiNWFjMDE4ZGU0YThiYWYxZWRhZjBjMzc5MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhOWNmMjlhZjYxYTc1NDA0NWRkMmM2OTliOGIyNmY5MDZlM2YzMDc4OWI5MGQ4YmVjZmVjNTMxZjQ3ZDAwMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZGYyOWYyOTFkNGE2ZTA5NTU0Yzg0MzVmODllMjYzNTE1MmYwNjdjNzc3OTY5MmI3MTVjNjA5NTY0NDcxNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3cb335c84954d77b7eea550e2d1cc33",
+      "statement": "POST uploads the buffered file via uploadDocument with userId \"intervention-<id>\", producing key intervention-<id>/<timestamp>-<fileName> with metadata including interventionId, uploadedBy and description, then inserts a row into intervention_attachments (file_name, file_key, file_size, content_type, description, uploaded_by) and returns id, key, 1-hour signed url, size and contentType. The signed URL is not stored.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L94-L148",
+          "version": "repo-lines-v1:sha256:a3bb3013c16f326c33eb063acf50d5ddba39c4d290bdf7434037b6d44ddd3ac9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGJmODM4NzUzNjg5NjZmMzEzYWU2Mzk1MzljNDAzNzAwNDViYTUzZTJlMmNlZTkzYmI2N2Q1ZGExN2I5ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MGI3YjZiMzA5Y2U3NGIxMTczZTVkMzBiMDgzOGRhYWVkYjc0ZjdjYzU0ZDY5ZjkzZGQwMWNjN2E3ZDYwZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMWExNzBkOWZkMTkyMDMxNzE1NGE5NmUxYzEzNjFlMWQ2MDY5MmQ5ZDg5MzUxNGIyNjIzMmE2YzVkYjFmNGEifQ"
+        },
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L113-L150",
+          "version": "repo-lines-v1:sha256:204161e7104965ee22d78dfb059607ed8134c90affe82bf65bffa0111d7d4def:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNzc5N2UxNjk3OTBhMDk5ODcxNjYwZTYxZjA4NjYxMWYyNjQ4OTc4MWU2YTFiYjhjMWRkMjY3Mjc3YjNhZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYTNkYjg3NzRlZWUzODIzOWNiNGMxODhjZTA3YmJjNjdkY2JjYTM5NmRiMGNiODA0NzU4NzRmOGYxZDBjMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MmE3MGVkYzk4MGY2NzY0MjIxYjFmMDcwZWFhNDA3NTMzYjg3MWNlMDFiNTNiMTk0ZWE1ZjA0NjJjYmI2MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da27a5be7dcd4c07bac273ce76eab0b4",
+      "statement": "uploadDocument calls ensureDocumentsBucket on every upload (HeadBucket, creating the bucket and CORS if missing) and resolves bucket/region from Settings.getS3 with defaults jocular-kangaroo-documents / us-east-1, caching config and client until clearS3Cache.",
+      "evidence": [
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L16-L60",
+          "version": "repo-lines-v1:sha256:979a76e7b3ed25fdecdc6440267b059557da67ee7412df980f7483d88b6b8070:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YjczMDU2NWRiOTI1N2QwZmQwZWE1ZjFhNjk3N2UzMTE4YTdlOTU1ZWY0OWYyMTY4NjgxMzk0MmY0MTBkMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MTBiY2UyZjMxODdlY2JlZDNkM2ZjYTNiY2ViZWEwM2E2ZTZlZWEzYWU1NzA4ZTk2NDhiYWQxOWQ0ZGQ3NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ODZjMmQzYjRkOTJmMGM3NjEzNmJmZDYwNTdlN2VkZTZmNDZlOWQwZjcxNDg2MDcxZmExYmY2OTY1YmEwZWYifQ"
+        },
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L72-L150",
+          "version": "repo-lines-v1:sha256:ed9f9ede6d959d859883b457fc379650498b69b7509224e14113496c79657bb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MGUwMzNmNjk5MDY5YmExZTQyZjhkNzlkMTFmYzljNzZmZWYwYzNlMDM0YTk1MWI2MjIyMDc2NmQ0Y2EwMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNzZiZTk2OTEyYjE2Mjg3MzZmMjc3NTFlMjk5MWIyZDBhNDVhNTAzNGY5ODAwZWFjZTUyMTRhOWNiMTlkZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MmE3MGVkYzk4MGY2NzY0MjIxYjFmMDcwZWFhNDA3NTMzYjg3MWNlMDFiNTNiMTk0ZWE1ZjA0NjJjYmI2MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1d73eaee5604315b113b80aead06282",
+      "statement": "There is no transaction or compensation across S3 and the database: an S3 object is orphaned if the INSERT fails after upload; on delete, S3 is deleted before the row so a failed S3 delete keeps the row, while a failed SQL delete after S3 success leaves a dangling row. Errors return generic 500 responses with details only in logs.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L340-L386",
+          "version": "repo-lines-v1:sha256:bed5d754eace15d554a4e66bb9fa10e2aff1feabe02f41eaef0d5afffbadb2c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ODEzMmIzYmM2MzA1M2QwZDcwNDEwOGJjZWQ3NDg1YzNmOTVlODIxZTk5OWU1MjFkYjM4NzdjZjBiZjRhOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNTdlMDE3MjhiOGY1MTEzNGI5MzYxZjU4YmY4MWEzZWZiOTZhY2UxZjE2NTFjNWNkN2NhMTM5ZTkwMjk2NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L94-L158",
+          "version": "repo-lines-v1:sha256:6c78175e70702baf3f76ad1e6b1eb9fdc2f093499fd1673b465559cfa49edc7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNDEzMjhiZWFmOTkyNjdkODk2ZmFmNWM1ZTZmMTE5OGM3ZjI1ODhhYTg4NTlmNzQyNTEwMDIzMWVmZjc0MDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MGI3YjZiMzA5Y2U3NGIxMTczZTVkMzBiMDgzOGRhYWVkYjc0ZjdjYzU0ZDY5ZjkzZGQwMWNjN2E3ZDYwZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZWM2N2FmNTU2YzgwMWY4YjI1NWVhODRkYzViZjkzZGQyM2U3M2MyNzA1NDNkMjc4MWExZTFlNjkyM2Q1OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f3e863b7e284586a34a44efcb1f4824",
+      "statement": "DELETE requires a numeric attachmentId, looks up the row by attachment id and intervention id (404 if missing), and allows deletion only to the uploader or a user with the Administrator role (403 otherwise), then deletes the S3 object and the database row.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L300-L386",
+          "version": "repo-lines-v1:sha256:34a2d9e09ca36b2c5ffde02959f7302d7dbb8e8ca22787519cffa1f94041e059:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNTc1Y2VhMjEwYjhjNWQ5Y2U1YTBiMGRlYzVjNzIwZDJhZmIwNTk0MTFiNTkzNmI4MjUwNDc5N2IwNGFhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNzAzNTY4ODRiMGY1NWMxYjhiZWZhNTcwYWFjNDgxMzkxOWJhYTY0MDk3Zjk3ZjllNTVkMTVmYzUwYjM3NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59979eee29394b0faf49ba5fc093ebc7",
+      "statement": "GET returns attachment metadata (including fileKey) joined to users, ordered by uploaded_at DESC, with no signed URLs; the intervention detail page runs the same query server-side for the initial DocumentsTab props.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/%5Bid%5D/page.tsx#L48-L78",
+          "version": "repo-lines-v1:sha256:7ca98053ba5688d871cfafa7ae4ec70d0b8067d33d70222dceb99a4bf1e06986:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NzczZmQxMzZiMjg1ZjU1NGViYTY1OWQwMGFiMDNjMjlhZmZhODNmN2E0ZTZjN2I2NDEwYWZmYzAxMTM1ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjgzZDA3OTgyYTViYzJlMGIwN2RiMDg1NjJkYzAyYmU5OTk2YmVmZmE5ODk3NDg5NzE4Njk3M2ZjNzhiYzUifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L172-L235",
+          "version": "repo-lines-v1:sha256:79a3eab3256c0ae4729fa2c5b25a6411bd20726588cd12f3d8db30e57b8be289:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMjliMzZkZDcwNGE5N2Q5MTIyYjRiOTk2ZThhNTQ1OTA5N2RiYTlkMWIyYzk2MTgzNzZkZTUwZDFhMmI4Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZjRhNzAxNzJmMTAyMzJlMTA0MGJmNTlhYmE4NmJmYzQwZjM5MDU1OGQ0ZGE3ZTliOWRhYTQyMjNhNDZlNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3Y2MzZTA2NzlhMDc0ZDkyNTRhNDk4OGQ3YTk3YTQ3ZDU5MGMzMTE1NzBkNjNjNDkwMWUxMGNhODQwYWI0M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTBlOTgxOGJlYzI4MDAzOGZjZjA0NmY1OWZlM2NmYTIzMjUyMTlmMjAxMzIxNjg4NGE1ZjYxZGM1ZmNkY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01c917d979fe49b29ba7bc51a43a8d6f",
+      "statement": "DocumentsTab posts FormData to the route, refreshes the list via GET after upload/delete, confirms before deleting, and downloads via /api/documents/download?key=..., for which no route file exists in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/_components/documents-tab.tsx#L56-L140",
+          "version": "repo-lines-v1:sha256:9545ddfccc35b4d97bf3b6ab2a2baea8a92829d4c46716fb500033fc05f89688:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NjFkZjk0YWZkNjAyMmVkNmVlMjg5ODg4NzY4NjU1YThiMjkyOWNlNWRmZWRiNjE4YmJlODg0NzI2ODg5MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZGY4NmI0NzZiMGQ2ZGJiZDE2ZmExOWZlMTdhOGJlNzc1MWFiZTNlZTgwN2I1MTBmYjVmOGNkZDBkYWQxNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2NjJlNzQ1NmQ1OWI2YTA2NTYwOGFmNjdkZjEyNTg5OGEwYTBmZGQ2ZDcxMTg3OWM5MTZjYjkxMTNjMzE5NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNWU3ZjBiMDAwNzlmNmViOWM5YTYyMzFhMWJjYjhhYWJhYTg4NDljOTEzMjMxN2RmMzYzOGVkMGE3ZWQ1ZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41bbc5c3b89845ccb81ec23877237cf8",
+      "statement": "Text extraction (lib/document-processing.ts extractTextFromDocument for pdf/docx/txt) is not called by the upload flow or anywhere else in the repository; uploaded files are only stored and listed.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L94-L148",
+          "version": "repo-lines-v1:sha256:a3bb3013c16f326c33eb063acf50d5ddba39c4d290bdf7434037b6d44ddd3ac9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGJmODM4NzUzNjg5NjZmMzEzYWU2Mzk1MzljNDAzNzAwNDViYTUzZTJlMmNlZTkzYmI2N2Q1ZGExN2I5ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MGI3YjZiMzA5Y2U3NGIxMTczZTVkMzBiMDgzOGRhYWVkYjc0ZjdjYzU0ZDY5ZjkzZGQwMWNjN2E3ZDYwZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMWExNzBkOWZkMTkyMDMxNzE1NGE5NmUxYzEzNjFlMWQ2MDY5MmQ5ZDg5MzUxNGIyNjIzMmE2YzVkYjFmNGEifQ"
+        },
+        {
+          "resource": "repo://lib/document-processing.ts#L82-L100",
+          "version": "repo-lines-v1:sha256:0d8790214e90529d1efc49a8bd7e837b8089733a8edfa1787678f6f8041b4e7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MTI4YTk5Y2M0MGRmNjE1NmUzNDI1ZTI2ZDU3OGVjODM0MWJhZTM1Njg5NDU2Y2RjNmE5OTFlZTk3Nzg3NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2OThjMDdlYTFiMTQ4MGNmN2JmOTk4ODA3MjNkMjVkNTM1ODNmZTRlYWUwM2Q2Yjk2NjEwZjJmNGQyZWExNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZTJmNzU3MDlmZGU0MmQ4M2RmYTA5N2JmZWQxMzcyNzEwYTc3YWQ4YmY3MjhhZGVjMjZjMzQzNDg3Y2U0ZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd8709d1d83e4534b5879acd93c520f7",
+      "statement": "Deleting an intervention deletes its intervention_attachments rows but does not delete the S3 objects, while the checked-in SQL schema defines intervention_attachments with document_id and created_by rather than the file_name/file_key/uploaded_by columns used by the route.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L563-L567",
+          "version": "repo-lines-v1:sha256:9feeb282f5dd811bcbce744f2fecfe2436c24beb82c226e89ef59014c4de52ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNhZDhlODUzNDlmZTExODE5ODg1OTc2ZWY5NmNiZTNmNmY2NWMyODhiMjkwNzEzYWNhZGJkZjlhOTI4MDM4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc5MzBiMDc2MDc3MmE4YjliMjAxNWU2MGQ2OGY5M2JmYmYxYmI4YmU4NTEzMDVlOThiNTcyOTM3MzUxZTg4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJiYTM4Yjk4NzEzODZhMWVjOTJiZjQ3NzA0MDc0NjI3OGIxN2RlMjI1MGUyYTBkMGYyOTJlZTdkYmY5NTJlYyJ9"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L103-L110",
+          "version": "repo-lines-v1:sha256:87ee8bbe4f27f5560f140dcef7687966a7f77a743ed5673dd57a6089cfb83454:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhNTgzZDczZjU2YTJkZGFlOTAxZTY2ZTA4OTE2MWNkODY0YTg2YmUyNGEyOTRkNTUxYmRlNTRmNWE5NzBlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0OTM2NDRjMjdkOGFjNDdlN2U2MzYyZTVmMGMyNWEzMTU2MGY1Y2I3NzIyYjc2YTQ1YTI0YmUzN2EyYzRiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I1NjQ0M2FlOTM2YWEyODQ1OGJhYjZkODMzYjZjZDViMmE5MGYwNjhhNWM2NTQ3ZWNhNmFiYTNiYWE4NGQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIwNTE2NTZmNjg3YmE5Mzc4ZjUxYmVhNTgzNDZlZTVlMzhmYTRhOWU0MTdlZThhOTE5ODAxM2I5ZDA3MjY4OCJ9"
+        },
+        {
+          "resource": "repo://infra/database/schema/006-intervention-tables.sql#L115-L124",
+          "version": "repo-lines-v1:sha256:d2c1621c1be3b436d305a46d8844dc50f8bdff7425ca00ea05e800e917cc3a73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNWI3MjUzMmYwYWMyZmY3OTE0ZDU5NjM0MTY4MDcwNDdjMmU4Njc1NDIzNmIxYjcyMzA4YmY3ZmIyZWEwNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZThmMmYxNTg3ZWIwNTdhM2E0MDEwY2RmNTRjOWE4OWUzYTE2ODA1NDI2OTc2ZGM2YjkzZTJkNzY3ZjMzYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YzMwMTExMTAxNzQzMDZjYjRhNDA0ZTE0MGI2YjM5YzRiM2RiNDVmYTBhM2MyOTg2NjdiMmQ2YzA3N2E3OTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

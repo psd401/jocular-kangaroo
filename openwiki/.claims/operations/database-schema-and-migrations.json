@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:396eaa643d3a28c9e5244607dd5d6584b42682aae27fa8aad9236490f1c50b82",
+  "claims": [
+    {
+      "id": "claim_8224f151dd0f4bb4857b4d60894f0f5e",
+      "statement": "Deployed schema is defined by ordered hand-written SQL files in infra/database/schema. The Lambda splits them into INITIAL_SETUP_FILES (001-005, run only on an empty database) and MIGRATION_FILES (006-010, tracked individually), both hard-coded arrays in infra/database/lambda/index.ts. jockular-kangaroo-schema.sql is in neither list.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L22-L40",
+          "version": "repo-lines-v1:sha256:6f493e81031d66302549401fdea7287a7457d008b42ede5aa1c13d0af3ba4cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNTI1NTc4NTBiYmE3OWJjZjEyMjkxNWQ4OGY4ZDVlYTg0ZjgwZDNjZjZhNDkyZmNmNDZiMTlhMTg5YmNlYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2Y2QxY2VjNzE2ODQ1OGVhN2MyMTlhNTFiNGIzNzg5ZjVmODhiNTdhNTU5ZGQxZTU1OTI2YmQyMGRlZDIzODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNGM4ZjRhOTE0NzNlZWI5ZGFlZDdiNTJjZWYzZWVkNjIxZDc0YTZhYjdhZmRjMzk0OWI3ZTVhOGU5NDM4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE3NjVhZmY5NDJlOGZkMzUxYzYzYzcwNTkzZTM5M2Y5MWJhY2Y2YjFjNDhkODE2MWM4ZDZiYWM0OWRmMWEifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/001-enums.sql",
+          "version": "repo-file-v1:sha256:d0b27baa1bacd0995af2de19b58df5c8e0385b24f8b8c2b0c36705f25e91fc9c"
+        },
+        {
+          "resource": "repo://infra/database/schema/006-intervention-tables.sql",
+          "version": "repo-file-v1:sha256:bc9b788cc4f0efedfa20ef9fdaa0b5897aee60539759c4f1bffec4b6c0f83abc"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e256624330048cbabc4954509914173",
+      "statement": "The DbInit custom resource invokes the db-init Lambda (handler index.handler, Node 20, 5-minute timeout). It is bundled with the schema folder, uses only the RDS Data API outside the VPC, and is wrapped by a cr.Provider. Its properties include a synth-time Timestamp and a ForceRun string, so the handler runs on every deploy and Delete is a no-op.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L42-L60",
+          "version": "repo-lines-v1:sha256:5cd2a8c422fa810af58efad4c772d9f75a82bcedb81dc920708ac4d25a8eddf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NjEwMzFkOTRjOTI3NDNkMDgyNGIxZjgxMGVhMTZiYTcwOTAzZGY1NmM1MDg3MGIxYTY1NTBkMmE5NTFhMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ODIwNzMyNzk2NTM0NmFhNDc1NjI4YzhkZWQwZTYzNWI2YTNkMjRiZDUzYWRiMjY3ZGNmYzdiYTE0ZWRlYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYjlmNDRjNzE4NzYyZDFmYzBlZDdhMzg0MGJlOWQxZTVkMGNlNDJiNWVjZDJmZGQ5Yzc2ZjJmMjI5MmI1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOWUwN2IyNmUwNTk5ZWQ2NmRiNTZhN2Q1OTg3ODk4MWFmZTc1NGUwNDkyZGQ1NzY0MTVlYzc4OGFkZDc2ZmUifQ"
+        },
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L107-L190",
+          "version": "repo-lines-v1:sha256:a04189efaf9be6e46d6f99e84b6a8a2df74b2538139e33065f4280c446a7730a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZDY2MzE0OTFkZmVhNGUxODBjZDFkYTE4N2JkOTU1ODg3M2E4YTY1ZmZkMTU4NjQzNGJjYTY2ZDdhOTJiYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljM2Q1ZGI4ZmJhYmE3ODM3ZTY2MWU0ODgzYTBmMWVkZjI1ZTZmMjIwOGIwZmI0OTkyNTU3NGZjZDBiMDAyNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MjhlODk4MTcwZDJhMjRiMmVkOWEyZDU1MWJhOWI0YWYwM2QwNDYzYjc4YmViNzFkMzBmYjg0NDhjYzU3MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzRiOTQxOWQxMTE4ODcyYWExOTU0OTMwOTk1MDJlMmU0YTExZGRkODQ2OTdkZjhjMDI2ZmFjNGRlOGIyYmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60f08f25d56f46f48d9ea0d90f21f8dc",
+      "statement": "The handler treats the database as fresh when public.users is missing, or when the check errors, and only then runs 001-005. It always processes MIGRATION_FILES, skipping any whose migration_log row has success=true. A failing migration is logged with success=false and the error, then the handler throws and returns FAILED, so the next deploy retries it.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L42-L135",
+          "version": "repo-lines-v1:sha256:367e4baf92d2ac4308fed4334155da97a47c522aaea241c5fbbe0798153598ce:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NjEwMzFkOTRjOTI3NDNkMDgyNGIxZjgxMGVhMTZiYTcwOTAzZGY1NmM1MDg3MGIxYTY1NTBkMmE5NTFhMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmN2QxM2I3M2VlYmY1OWFkNTc3NmNjYjkyNzZkMDNhOTZkZWI0ZDM1OGY3ZDdmMDJjYjNkMDZjZjNiOTBiNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYjlmNDRjNzE4NzYyZDFmYzBlZDdhMzg0MGJlOWQxZTVkMGNlNDJiNWVjZDJmZGQ5Yzc2ZjJmMjI5MmI1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNWFkODJjMTQzNmQyMjNmZTlmNDBkY2MzMGFjNWRlMGM2YWExNWQyZTJmZjZmMjlmYzMxMGNhY2JlNDYxMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98ea49f89c9a40c0b3aee14a8b9e1cb3",
+      "statement": "Statements are executed one at a time through the Data API after comment stripping and a naive split on semicolons, with no per-file transaction. Errors containing 'already exists' or 'duplicate key' are swallowed. Migrations must therefore be idempotent, must avoid semicolons inside statement bodies such as DO $$ blocks, and can leave partial application after a failure.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L170-L275",
+          "version": "repo-lines-v1:sha256:1b327a4a1b1384d65018316e35fa4ae8225b16b1d80e35b7e9ed63b7e79746dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NmE5OTZlM2QxMmFiZDZjM2Y4MWFlNTE2YmI2MzliNGFjZmI1MmUwZDE2ODQzNGZiNmE3MTA4MWNkZGRlODNlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmYjU4MGU5NjRmODNhNDczZjQzZDQ0Mzg0NjI5NDlkNjhiNTYwMGZkYTc4N2YxNjM3NDVkMDBkZTg5Y2JmMzZhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_30e64df7d0d7437b9f0ae9a2ec75ed6b",
+      "statement": "To add migration 011 or later, create the numbered SQL file in infra/database/schema and append its filename to the MIGRATION_FILES array in infra/database/lambda/index.ts. The Lambda does not glob the folder, so an unlisted file is bundled but never run. Already-deployed numbered files must not be edited, because initial files are skipped on existing databases and logged migrations are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L22-L40",
+          "version": "repo-lines-v1:sha256:6f493e81031d66302549401fdea7287a7457d008b42ede5aa1c13d0af3ba4cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNTI1NTc4NTBiYmE3OWJjZjEyMjkxNWQ4OGY4ZDVlYTg0ZjgwZDNjZjZhNDkyZmNmNDZiMTlhMTg5YmNlYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2Y2QxY2VjNzE2ODQ1OGVhN2MyMTlhNTFiNGIzNzg5ZjVmODhiNTdhNTU5ZGQxZTU1OTI2YmQyMGRlZDIzODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNGM4ZjRhOTE0NzNlZWI5ZGFlZDdiNTJjZWYzZWVkNjIxZDc0YTZhYjdhZmRjMzk0OWI3ZTVhOGU5NDM4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE3NjVhZmY5NDJlOGZkMzUxYzYzYzcwNTkzZTM5M2Y5MWJhY2Y2YjFjNDhkODE2MWM4ZDZiYWM0OWRmMWEifQ"
+        },
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L56-L100",
+          "version": "repo-lines-v1:sha256:853b00de86ba9513fc07e4b06ab25eb92ef4a05f2a087c27a8dcb470fbe1f990:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MGIzYTMyMWY1MTc3NmM1YTk2ODgzZjM5ZDU5YjNjNWZkNjEzMDU5YTQxZmZmZjVjNTRjOGNiZWFhYTdkMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYmYzYTA5MDZhNDQzNWI3ZTVjMjI2ZTZjYjZjMWMxOGNkMjBhNDBiYWM1ZjM5YTBiYjQwNTMzNzU0ZmUwNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZWNlYTVhYjNkOWUxYmYzZTNiYzNiZDVlNGY4YmY1MzYxZjQyOTZmNjAyNjU0MTM1NDRkYWQ3MDljYTU4NzQifQ"
+        },
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L107-L125",
+          "version": "repo-lines-v1:sha256:3b5e3dae778d2ce930bc30ee71549aadea4ef5211faa886ed536b1c7f850d9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZDY2MzE0OTFkZmVhNGUxODBjZDFkYTE4N2JkOTU1ODg3M2E4YTY1ZmZkMTU4NjQzNGJjYTY2ZDdhOTJiYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNTUyZmRkNjM4ZTNmZmIzMzdhOWZjZGNiYzliYWQ5ZGNiYjUxYWQ1YjBkZTk3NjBlZTU0ZWE4NDM3Y2MzMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MjhlODk4MTcwZDJhMjRiMmVkOWEyZDU1MWJhOWI0YWYwM2QwNDYzYjc4YmViNzFkMzBmYjg0NDhjYzU3MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0MmYxZTJmMWRiMWNkYmYxNmMwYTY5YjY5MTYxYWM5MmQzMWI2NjAzM2UyNzMwOWNiN2Q4YzAyZWUwYWMyOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe4038db69a84f4ca07d0178df95ed90",
+      "statement": "Drizzle is scaffolding only. drizzle.config.ts points to src/db/schema.ts, outputs to ./drizzle and records history in public.drizzle_migrations. The _journal.json has an empty entries array, src/db/schema.ts is a placeholder whose navigation_type enum differs from the SQL enum, and the Lambda never reads the journal. Schema is applied only through the SQL files and migration_log.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle.config.ts",
+          "version": "repo-file-v1:sha256:a17d72447b60a031afda8a257b948f592f1cb7141cb3cdf1d9a7f6e7ef26b318"
+        },
+        {
+          "resource": "repo://drizzle/meta/_journal.json",
+          "version": "repo-file-v1:sha256:b52519952bdce9dfa93d698a12c2a65930c947be8dbca741e6d7295d0e0ebb38"
+        },
+        {
+          "resource": "repo://infra/database/schema/001-enums.sql",
+          "version": "repo-file-v1:sha256:d0b27baa1bacd0995af2de19b58df5c8e0385b24f8b8c2b0c36705f25e91fc9c"
+        },
+        {
+          "resource": "repo://src/db/schema.ts",
+          "version": "repo-file-v1:sha256:0e574d2941a7cfa55546776cc344021df287d1c5ce6a2922f642cc5b89cac884"
+        }
+      ]
+    },
+    {
+      "id": "claim_b567df3d9cde4948a22a21edb602b1dd",
+      "statement": "infra/database/lambda/db-init-handler.ts is a superseded draft (single 'initial-schema' marker, placeholder SQL helpers) that is not the deployed handler, and infra/database/README.md is outdated, listing only 001-005 and a future migrations directory.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/README.md",
+          "version": "repo-file-v1:sha256:eeddaeef6a3022b5964dbcc9e030ecce0a6ae5e6c05a711259962575f76c0184"
+        },
+        {
+          "resource": "repo://infra/database/lambda/db-init-handler.ts",
+          "version": "repo-file-v1:sha256:9ef9dc2a0ef57db03c75b1b79590b1cda1df2636baeefe47f3ea06edbc77f8c7"
+        },
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L107-L112",
+          "version": "repo-lines-v1:sha256:dfa8b769c7ae0d7a95cae233d5bc286c573160c258d82a360a0c23bb67f5f583:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFkNjYzMTQ5MWRmZWE0ZTE4MGNkMWRhMTg3YmQ5NTU4ODczYThhNjVmZmQxNTg2NDM0YmNhNjZkN2E5MmJjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiY2Y1NzJmZGY5M2I1NTNhOTM1NWY0MDEzNzllZGZkMTlhYjc1YTBjNWRlMTU5ZDU3ZmNhOWM1YWU4MTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgyOGU4OTgxNzBkMmEyNGIyZWQ5YTJkNTUxYmE5YjRhZjAzZDA0NjNiNzhiZWI3MWQzMGZiODQ0OGNjNTcyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZmMTJhOTEzMGMyYmRlZTg1NmQ4OGMzOGMwYTZkNmY0MDkxMDZhZmE3MjJhZmM1NzhkYzJiNzU2NjU3OGE0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_170e03121f07479c842d9d79867d5b29",
+      "statement": "Migrations 006-010 add the K-12 intervention tables, indexes and seed data, tool rows with role grants, and a navigation_items.tool_identifier column with extra navigation rows. 006 depends on the enums grade_level, intervention_type, intervention_status and student_status defined in 001, and 009 depends on roles seeded earlier.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/001-enums.sql",
+          "version": "repo-file-v1:sha256:d0b27baa1bacd0995af2de19b58df5c8e0385b24f8b8c2b0c36705f25e91fc9c"
+        },
+        {
+          "resource": "repo://infra/database/schema/006-intervention-tables.sql",
+          "version": "repo-file-v1:sha256:bc9b788cc4f0efedfa20ef9fdaa0b5897aee60539759c4f1bffec4b6c0f83abc"
+        },
+        {
+          "resource": "repo://infra/database/schema/009-intervention-tools.sql",
+          "version": "repo-file-v1:sha256:831732961487ffa33c7e53fd40c31a914cde75146dbc82ce0aee3310f13b0d93"
+        },
+        {
+          "resource": "repo://infra/database/schema/010-navigation-tool-link.sql",
+          "version": "repo-file-v1:sha256:f45df38fde8c2b0b1760818c72217a30e664c527d7c113874c4aa61e52f2cc80"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

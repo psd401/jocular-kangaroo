@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:69b92d9012fb518c74034bfede7628a38496756d98f6ab6bbaf39951b6ace42f",
+  "claims": [
+    {
+      "id": "claim_6cf442b56a3d436d98ba297767f82e06",
+      "statement": "infra/bin/infra.ts instantiates Database, Auth and Storage stacks for both dev and prod, plus an empty placeholder InfraStack; the two FrontendStacks are created only when the baseDomain CDK context is provided. All environment stacks get Environment/Project/Owner tags.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/infra.ts#L1-L154",
+          "version": "repo-lines-v1:sha256:565449b7f4b4c9a215f0c8c87551955b2fadec44d0237693c961c809ff403dce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTljNDc4NzJiNzFmMTI1ODk5NDI4OTI0NjRlNzY0YzBkYjM1MGMyMGI3MjIyODY0NTYxNWNjMzZlMGEwNzI1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyOTU3NmI1NGUyNTVlM2M5NDhlZWE1YjU5MDRmYTM4YjgxNjgyZmRkM2NiZDlhZTg0MWZmMGU3YmQ4MGQzOTRjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://infra/lib/infra-stack.ts",
+          "version": "repo-file-v1:sha256:0a29125f80923f040e9ddb192d2646968513621519f058403d3979539c85cb74"
+        }
+      ]
+    },
+    {
+      "id": "claim_928ade6e61054450a9cc9c646c5917b4",
+      "statement": "Stacks are decoupled: no construct props are passed between stacks; values are shared through CloudFormation outputs exported as JocularKangaroo-<env>-<Name>, and FrontendStack only emits instructions for manually setting Amplify env vars (AUTH_*, NEXT_PUBLIC_*, RDS_*) from Auth and Database outputs.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/auth-stack.ts#L81-L102",
+          "version": "repo-lines-v1:sha256:e21baf1b9e1189b82647386f4740f4043b4753eff08e662688c32f654c062515:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZWE1ZDI3ZDk1OWVjMzE0Y2I2ODBhOTI2NTY3MzFkODM3OWZiNzlhY2I3ZWQ0Y2I2NGUyYzJmMjFjNWM0YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkNDhjYjgyMGMxNDA1YzNmZmI0YTEwMzljZTBjYWQxZmVlODQ0ZGY3MmQwNDVhODgzMmEwYWFmYzA2N2Y4YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L192-L231",
+          "version": "repo-lines-v1:sha256:a5dd785d469372af87d632ec4e3da593bf4e6ba6397ea271cd98f3bcd1ae414d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYzNlMzZiNGM2MDM0N2NjMTNkNGJkMTJiMzBkM2UxYTUxY2JmNGY4ZjMwM2MxNjFlYTgyYTZmN2M0ZjRhZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlYWY5NWZhYzkxMGM0N2U4Nzg0ZjkyOGQ5MWRjZGY4M2RlNjgwZmIxZGJlZTgyOGM1ZGMyMzBjMzUzM2QwMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts#L224-L261",
+          "version": "repo-lines-v1:sha256:d01dbc066ae4fbc53a8e744784e6ceb102c54fe8bbfb05238f81247c8becedc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWVhYWMyZGRhNjg1Nzk4NTliODY1YjI4YTZhM2NmZjUyZjUxZTQxYzAwZjlmY2NiMWVmZDg5YjkwNDUyYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhM2M5M2M3NDkzYTVjZjUxMTcyYjA4ZjY2ZWVlZjkxYTMxYmY5YzU1NGI4NDVmMzFkOWMxNjkwYTQ3ZDA2NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://infra/lib/storage-stack.ts#L30-L36",
+          "version": "repo-lines-v1:sha256:590a456aec7bbb8cd6d7636cf7178ec7ce22f267f9fefea73011cf5c19198f93:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU3ODkwMTQ4ZGJhYjBjZjJjYTljZDg2NGJkYWE0N2NhYzRjNmNjOTMxYzUyMzVlYzBjNDcyNzBjZjZiNzhhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY5NDAxNzU4YWJmMTgxYmY2ZjA4NDRiOTY4ODQyNDc0YTIwODZlN2Y3YTc4YTAzY2FhNTU3OTY1NmM3NDhiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f13d95d736824ab58305fae70ce686e6",
+      "statement": "DatabaseStack provisions an Aurora PostgreSQL 15.3 Serverless v2 cluster in isolated subnets with Data API enabled, plus an RDS Proxy requiring TLS; prod differs from dev with 3 AZs, 2–8 ACU, a reader, 7-day backups, RETAIN and deletion protection, and VPC-only port 5432 ingress, while dev allows 5432 from any IPv4 with 0.5–2 ACU.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L18-L116",
+          "version": "repo-lines-v1:sha256:de2ee86467fbf1bdbd3f3ed5f2fd4e4bf7fb9b0b9bea8d7df1143de0c8f82d89:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMTRlZTBjYjdmMzQ1MzdkNDM2ZmEzZTA4OGEyNjdkZDRmOTdkY2Q0NTcxOTMzYWRiZGJkNzM3OTViMzZjM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzViYjQxZDUyYTc1M2NhOTc3YjJlMWU4NzAzMDk4MzE1Y2I3OTA2ZDhmMmQwNGY4ZjE2ZjczZDFkNWZhMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYjkyMzI1YzE0MGYyYzY3MGZjNzg1YzIxYmI3MDRmZmE3M2VmMjMwZjc4ZWQwZDlkMDNlNzQ2Y2M2NzgyODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZGEzYWJjZWE3N2I4NzQxMDRjNWRiZThkYTAxNjE3NzRmYWUwMDk2YjBiOTRmY2M4MDZmZGY1YzMzNjlmZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd0fb1494fce4c4c8632379872f6590a",
+      "statement": "Schema initialization runs through a DbInitLambda custom resource (bundled from infra/database/lambda with schema copied in, local bundling then Docker fallback) that uses the RDS Data API and Secrets Manager rather than VPC access; a Timestamp property and a ForceRun string cause it to re-run on deploy.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/database-stack.ts#L118-L190",
+          "version": "repo-lines-v1:sha256:9f120f08915210ca2d1736e53168d14a07819d52080b93dc632e901d60e3aa10:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljM2Q1ZGI4ZmJhYmE3ODM3ZTY2MWU0ODgzYTBmMWVkZjI1ZTZmMjIwOGIwZmI0OTkyNTU3NGZjZDBiMDAyNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNzQzMGNjZTI5ODM2MmJiOGE3NTJlY2M3YWMyY2JlZDExZmJiYWViYTEzN2NjNjJmOWNiNTlhNDlmNzkzNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzRiOTQxOWQxMTE4ODcyYWExOTU0OTMwOTk1MDJlMmU0YTExZGRkODQ2OTdkZjhjMDI2ZmFjNGRlOGIyYmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_edca2295b7c4492799b71b694ad3da20",
+      "statement": "AuthStack creates an email sign-in Cognito user pool with self sign-up disabled and a 12-character password policy, a Google identity provider (client ID via CfnParameter GoogleClientId, secret via prop), a hosted domain jocular-kangaroo-<env>, and a public authorization-code-only web client supporting only Google; the pool is RETAIN in prod and DESTROY in dev.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/auth-stack.ts#L1-L79",
+          "version": "repo-lines-v1:sha256:560ed283282af17511961d1ce726d5011e3d4e0eb6c2d43457236d0f41aeae4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzk1MDNiNjZjMzQxNjYwZDAzODFjZjk0YjIxMzNiYzc5YmFhMTQ0YzMyZWFmY2Y5OTk4ODdjYjlhMWE5ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MTNkOWQzZWZlZjBhYTdiNzZlNWE1MWMzMTM2M2U4NTQyMWRhYWUwNjgxZGU3MGNlOTgzODAyODQxZTM1YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZjllYmYxM2Y1NDhiOTc5N2IwZGE1OTk4NTRiMDNiYTAwMzExYWJhNGViZGE4MmRjZGQzYTBlMzgyNmM2NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91047b1cc69d4a458c25f74531bdc44f",
+      "statement": "The Google client secret is read from Secrets Manager (jocular-kangaroo-<env>-google-oauth, field clientSecret) normally, but when context ci=true a dummy plaintext secret is used; CI runs cdk synth and non-blocking cdk diff with baseDomain=example.com and ci=true and dummy account/region.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L84-L107",
+          "version": "repo-lines-v1:sha256:e3bdf4ec094a7688ca2503e0aa08c7b78ac92594bd965bd5416aeead1ed37675:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTk0ZTg2MTZhYjhiZjVmYzgyZjk2ZTdmNmFjZWY5MDUwNzliODlmOWE3NDM4NGYzM2MzMmQxOTQyMzNjNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMGVjZTc3YjZkODFlYWJiMjZhOGNhMmY5ZmJlZWRjNzVjOWY4ODA4N2EzOTU3ZTYxZGUxM2EyMjljZDQyMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts#L12-L13",
+          "version": "repo-lines-v1:sha256:89be7433d24e12f1e6095cad1b6454a51073f518954dd7d4fc1633d202e1f105:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFkMzUyNjQzZTM3NzAzZTQ5NGU3YmUxOWIzMWJhZjcwYTNmNTFiYTA1ZDYyMWJhZTViOWYzYzc3NzU1NDlmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UwZmEwZjhjZDk0MDE3YmQxMTY2NzRiNzk3Mzk1NjUwZDM2OGNiOTk2MGFkM2VjZWZkYzk5YjAwMTA2Mzg5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA4YjZmNDU1ZTA0NzJhNWM2YWEzM2M5ZDU1MGE5ODMyNWEwODczNDI4MTQ3ZWVlOWExNDJmMmJhN2Y3ZTMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDYxNzUxODA4YzVhZWE5ZWUyMTkzZmM1NGI4NDkwYTY5ZjQzZTVmOTMxOWUwZGQ3YTYxZTI4YjY1MjYwZWUwZSJ9"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts#L77-L87",
+          "version": "repo-lines-v1:sha256:de257b9e231da308f3b540f50fd8849f669cad8bceae0ea86bf5d687a364d80e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTg4N2JiNGUyMTY5NjBkODExZTA1YTU4NjFiYTcwNDJhYjEwMGMwMzQ0OGZhNmFjYjU2NGE1MDEwYTNmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MzliODc3YjQ4NjRkMmY5MmE3YTRlMzE2MzEzOTU3OGI3YjAxZTU0YjA4M2M3MTlhZDM5ZmM2ODAwNDE1YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjRkZTFhMDhhZWRkN2QyYTk1NmM1MjZlYjI2NzhkYmJmMzY0ZjM0MzQzZDU0NDFjMTNlZmZmMDUxMDk1M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNTMxZTFkOWRmYTM0MDljZjk4NjUyOGZhMTg1Y2E1NTljOGNlYzM4NGZhMDMxYTRiZDJmM2FiZDk5MTcxYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85d2f9d2d17640458c0d8e444b330c42",
+      "statement": "getCallbackAndLogoutUrls builds Cognito callback/logout URLs: dev includes localhost:3000/3001 plus https://dev-jocularkangaroo.<baseDomain with 'jocularkangaroo.' stripped> when baseDomain is set; prod uses https://prod.<baseDomain> (or a placeholder.example.com fallback), with /api/auth/callback/cognito as callback path and /oauth2/idpresponse for logout.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/infra.ts#L19-L58",
+          "version": "repo-lines-v1:sha256:cf64be632a2fadfcf638fc18dd23fc4f7c9d0fd816bfa61451521ce84581d4f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjc0YTc5NTJhNGY2MDFjZGJiN2RkMWZlYmRjYTYzZDk2NjQwYTA3ZGIxZjhkMTIwNGI4ZTdmNmE2MTFlNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYTAyYjc0NmM2YTA0MWUxY2ZmZDY1Y2ZjMDc2MWNiYmYyMjM5Yjc2OTVmNWI1OGU2NmYxNjliYzg4Y2EyNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNzBjOWE5MzIwNGEwMDZkMzNhYWQwMDg2YWQ2ZDA0ODY3YTk4YTZlZTYxMTE0MmY2N2IyNTJjY2Q2NjQ1YTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b72175c72724a53a7a594b8f53e1a55",
+      "statement": "StorageStack creates a private, versioned, S3-managed-encrypted documents bucket with 30-day expiration of current and noncurrent versions; prod is RETAIN, dev is DESTROY with autoDeleteObjects.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/storage-stack.ts#L12-L28",
+          "version": "repo-lines-v1:sha256:5403c1b3452734cb4ee54ee23a066b58ebf993016b020da0b57d62fbd538a29a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0M2RkZWQ0ZmI1ZWJjZTRhMDRhZGJjYTNhNTgxY2Y2Y2I5NjljNjcwNmVmOTI2NmY2ZTZhZWRhOGQwZDhmMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhNzU4OGZiNmM0NjEzMWE5MmM0NGM1OTJhNTQ5MjhkNTFjNzk3MWE5MmVhZDBjMmY5YmFmYTM2YzAxMWQ2MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c40aad88d7294d94a3d956669550fd6a",
+      "statement": "FrontendStack defines an Amplify WEB_COMPUTE app with an inline build spec using bun 1.4.5 that writes AUTH_/NEXT_PUBLIC_/RDS_/SQL_ env vars to .env; repository connection and domain association are manual, and the repo-level amplify.yml is a separate richer build spec adding S3_/NODE_ENV env vars and security/no-store headers.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml#L1-L78",
+          "version": "repo-lines-v1:sha256:d9aa3aa56666d28718522399665392a8f5c410dd7db81c365781ca009a7a4010:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YmZjYzZhMTRiODNlMjE5MmI4NjczNjc3NzI1Yzg0ODgzZWU5Y2QwYzcwZTQ1YzllYzA5ZGFhOGYyYjI4NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNjc5MmE0NTMyOTE2Mzc5Y2VjOTZmYjczZjQyNWQyYTMxYmRlYmIzNzRjZTczYmE1NWQ4NTVhMDRjYmE5N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts#L18-L72",
+          "version": "repo-lines-v1:sha256:f64266df28a4e6598227e94802daae8762d5fe32cd765fec664c84cdf42a232c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMjNjOTdhNThjM2FjNzNjNzRiMWM3Y2M0NGZkYjMzNGYxZmIzNDYzMDlhYmVmNWJiYjI3MjA1NzA3OWQ5ZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NzlhZTE5YWZmMmNmNmNjMTNjZjdlZjE3ODlmYWIwZjYyZjUxNzZjZjdhZDM1NmIwYmYwODZlOTRhMjg5NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZWU1OGZkM2ZlMmEzYzk3NmZkNzAyZWE1MjlmOTQ2ZDJjNjg1NDFiM2YxMWZjOWZiNzA3YTYxYThiMzc4YmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acffaf3a4fc843269e77f0a6b80aa284",
+      "statement": "FrontendStack creates an SSR compute role and an Amplify service role with RDS Data API and Secrets Manager permissions (resources '*'), attached to the Amplify app via an AwsCustomResource calling updateApp because the L2 construct can't set them; it also creates a CLOUDFRONT-scope WAF web ACL with a 2000-request rate limit whose ARN is exported but which is not associated with the Amplify distribution in CDK.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts#L74-L222",
+          "version": "repo-lines-v1:sha256:1dc34e888dfbf6ad0f05fdfc2a68983f52ce992610a4efe4d2b158a2f3ee4a56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2OWZjZTNmNGYyMzIwZDRmM2FiYjAwZGFmZmZhYjE5ZWQxNzE1NTRjZGNlMDg5OWIxMDgwMzczOTZmZTY2ZWJmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNDRiNjRhMzdkYWExZDQyNTRhNzA1Y2JhOTIyM2UzZTEwMWQyYWMyOWRjM2FkNGVhZDk1MDZjN2E2OTczODU0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3MGQ0YzBmMmZjMzQ2YTBkMjAwNWIzZjcxZGYzYzU4NjIyYzU3YTU3YWJiMzI4OGYxZjEyZTRiMjQwMjgxZWExIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0OGQ2MGU5YWM2ODRmYzJkZTAzYTEyNGFiZDQ2MTVlMjQyNjMwMGQ4OGVlNmQ3MjkwNzk1ZjI2MTkzNmI3NzJiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_78712364d4aa4841a73c0c4b971c86ef",
+      "statement": "infra/test/infra.test.ts is the unmodified cdk init stub with assertions commented out, so CI cdk synth/diff is the effective infrastructure validation.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L84-L107",
+          "version": "repo-lines-v1:sha256:e3bdf4ec094a7688ca2503e0aa08c7b78ac92594bd965bd5416aeead1ed37675:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTk0ZTg2MTZhYjhiZjVmYzgyZjk2ZTdmNmFjZWY5MDUwNzliODlmOWE3NDM4NGYzM2MzMmQxOTQyMzNjNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMGVjZTc3YjZkODFlYWJiMjZhOGNhMmY5ZmJlZWRjNzVjOWY4ODA4N2EzOTU3ZTYxZGUxM2EyMjljZDQyMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/test/infra.test.ts",
+          "version": "repo-file-v1:sha256:1c8f43aa2981a09024f0d760eb62becc2c401f166ef366944dee3ff64b843bb0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

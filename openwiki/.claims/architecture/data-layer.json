@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6159193c6e6ab4d526f013a8f47f3422e1d29cf20bf7651d55f62a79c3d54c1b",
+  "claims": [
+    {
+      "id": "claim_1636cd3f75d9443ca50e28c3898597d0",
+      "statement": "executeSQL sends parameterized ExecuteStatementCommand calls via a lazily created RDSDataClient using the Node credential provider chain, maps result fields by type, converts column names with snakeToCamel, and retries up to 3 attempts with exponential backoff (capped at 5s) only for InternalServerError, ServiceUnavailable, Throttling or HTTP 500/503.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L119-L209",
+          "version": "repo-lines-v1:sha256:837c501fe0717dc3e64090403457b9941349cce326da36aae0649f50b8066450:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1Njk2ZTEzMmE3YTcwZGI2OTljYzNhM2M1Y2UzYmQwMDI4N2ZiYWQxZjEwMDAxOTkxZTFiYmRkZjNkNWJlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NTVjNjExOTY2MGM2MTRkMjg1NTU0ZTUxNzY5MDY2ZTk0ZmNiNzVmZjIxNWNjYzJmYTZiNDgzOGIxODc1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NjIwZGY0Yzk0Y2JmODlkYjhiYzk2NTNhMzg2ODBlOWU3MjUyZjRhNWUwNTdiNmU2ZmY2MDFhNGMyZjI2YzQifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L30-L60",
+          "version": "repo-lines-v1:sha256:7ec8b47a893aced9d69f896a4c494868ef9a5922d2245e7cf1ad8109add55dc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNjgzMWM4MWY0MmIxYTVhNjIyNmNjYmY4NDM3NjZhODk5YmFjZTJiNjE4MmE4MjE0OTcyZjk3NmYzMWYxY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZDUxZmVlMDk1NjRkZjEyYzE1N2QzZDM2NTZmZWEzOGVlZTZkYWM0MDBkNTJjMTEzOWI0NmYxYjhkOGQ0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3NGFjNDZjNzcxYWQ0NmZlMjVmNmUxYzJiZjRhODhkOTA4NWVhZWNmN2ZjMTVlMjU4ZTBkNmUwYjEwNjE2ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ODUzOGM1YTIxNzk5OTgxYmZhN2QzYmExZDg4NjgxZDNiZDQzMWFhMTlmMzQzYjJlMzkyMGJkNTNhNTRhZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cfcd54b1afb4eddadbc210003b359bc",
+      "statement": "The adapter binds all values as named placeholders (:name) through SqlParameter objects built by createParameter or literals, with ::enum casts for Postgres enums and index-generated :paramN placeholders for dynamic updates; values are never concatenated into SQL.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/jobs-actions.ts#L22-L34",
+          "version": "repo-lines-v1:sha256:1e4dd58cfc9042db72a02e9437bd18a4e105da01b8853ab8aeb9c1220e186a5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTNlMTI5MDZhNjFmZDVjMDg5ZmVlOGZjYWZkOTUyZTU3YTU5MDlhMjQ5ZGQxMjUwOTQ5OGQyNzFhNzFjOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyM2RlMjVkZTA1NmJkZDdkNzIyMGNiNWYyMjIxYTY2ZWFjMzhiYTI1ZmRhODU3YmVkNzQzZDcwNzI2MmQxN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZTViYmYzNzQ2YTQwMzYyZWJlYTk1OWQyNWNjMjc5NDQ3MmU5OWE5OGQwYTg4YTViNWNhZDgxN2JkYzI3NGUifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L22-L35",
+          "version": "repo-lines-v1:sha256:bcbb037029678b5d9646d1dab3f01c62b93920e953dbcd0b2b221d952c98b071:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkODgyOTFjNTFiZjAzMzM0YTI4MWExOGUyNDNmNTg0MGI3MTM0ZmQ4MTkwZTM4NzQzN2M5ZWZhYTk4YTg3NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZDIwYjRjODVlOTE0YTRmZmQ2Y2NlOGNhOGZlNDcwNDNhNzBmNzY1ZjM2Y2FmZDE5MGNhYTE0Y2QzZDk2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NjU3NmYzMzFkYzRlYzA5MDY1ZGZkM2QzZjljYmIwZWFkNDEzN2FlN2U0ZjgwYTVmODI5MmQ5N2QzNDU5YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhOWIxOWQwZWVjOGJhY2IyYjUxYjE2MDEzZWFhOGUyYzA2NTk0ODY1ZjU1YWNiOWJhMmEzMzAzYWRhZmJiYTIifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L256-L330",
+          "version": "repo-lines-v1:sha256:e8232feac81035acf7bfff40c7449abf8c032b5b1f694c366e059a3d797f8ae1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMjdiNDllZTczZjZkNmM0MjQyYjZiNmYzN2Y0NzVkNWZhNTRlNDQxNTBmMzkyZWEwYWRjNzMyOWYwOTgwOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMzM0M2IzOGY5ZWRlYzVkNmUyMGNiYjRmMWRjMjM0ZDE4NmE4YjY3YzY4ZjhiOGE0MTM5OTFhNzc0YWI2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjg4NDkyNDg2NjljNDhhYzlmYjA5MTUwNzQ0NDU0OWY4YjY5NDU4ZGVkMmIzYzU5MGYwN2VlZmQ5OGQ1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlODFjOTA3OGQ3ZjY2MWFkMzk2YjI2OGI5OTlkYzFkYjA1MTBhOWYyODRiYTFmYzQzZjhhOWZiZTVkYmU5ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6931b135f06d4d7bac577045703cf94b",
+      "statement": "executeTransaction begins, commits and rolls back a Data API transaction, but executeSQL does not forward a transactionId, so statements run inside it are not actually bound to the transaction.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L168-L240",
+          "version": "repo-lines-v1:sha256:a282053048cbb06d59d642cf85661377476b9f91c80e299b57f1995861ff6604:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNmM4NGZkZGFjNzZjNjAwNDM5M2UwYmNkNzQyMzFiOWFkMjAwODVhMTYxMzZmMWZjNmE0NGJkNzJlNTYzZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NDQwYjE3NWQ0ODM4MzJlMjViMzgwY2VkNTY0NmM2OTU3MjJjZDc4N2UxMjc1Yzg5NjY0YzhhMDA4MDg5MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMjg4MjQ0MjZiNjA2ZDNmYTg5OGNkNTQxOTBhZWZlOWU2ZmFjYjkxMjY2YjNiMDk2YzEyM2U1MzA1YTczY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1376c2b475642719189de288f07138f",
+      "statement": "The adapter's getDataApiConfig requires RDS_RESOURCE_ARN, RDS_SECRET_ARN and an AWS region variable (not RDS_DATABASE_NAME), while the Drizzle client's config additionally requires RDS_DATABASE_NAME and validates ARN formats with a regex.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L66-L115",
+          "version": "repo-lines-v1:sha256:936de13f5b49b4b75fb8684e499f1dc203c9c0439514390fd108d87696d079cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNjk3YmMxZWU1YTI5YTM0OGVlYzU2MGU4OTBjODI2MDk0NzQxZTBlMmYyMjhlMDY1MjA5NTc5MWU0MzhlNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        },
+        {
+          "resource": "repo://lib/db/drizzle-client.ts#L32-L86",
+          "version": "repo-lines-v1:sha256:f54c8ee53a6d9d6714501f2ff9e91af32cd9ed7224c06ff220e2aff526c21d2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZDlmMTNhMGUzMWU4NmQ0OWNkZWU5NWUyMGQxOGYyOTZlOWI0ZmU2ZDE3MjQ5MGI0NjRkNWY3ZDRiZTMzOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NTVjNjExOTY2MGM2MTRkMjg1NTU0ZTUxNzY5MDY2ZTk0ZmNiNzVmZjIxNWNjYzJmYTZiNDgzOGIxODc1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YjdmNjk3ODIyNjNkODExYjZlNjNmOGZlZDYxZWMzM2JlYzNlNzI0MjNjOThiODQ4MzYzNDk1NzU0YjMyZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NWFiZjU3OTAyZWE0NDg0NWRkMTQ4YTAwOWM4ZTgzYTY0NTBmZGE4Y2UxZGQ4N2Q5ZGYzY2ZiM2QzZjY3OTgifQ"
+        },
+        {
+          "resource": "repo://lib/env-validation.ts#L23-L25",
+          "version": "repo-lines-v1:sha256:6ab42a0e4b6ad8e602c5e3606997ea3990806824f3de8afd0f2203d9c3f540b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I1ODZmNzc4MWJhYjY0N2FmZTg1MWQ4OTNlZWNhN2MwMWE0M2EwYmNkMzkxZjM0MDU1ZmIzNWI4YjE3ZTVjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmMWUyZjU2ZWJlMDI5MWYwZDRmMjJlZTZhMWEzODkxNjgxNjdkODM1YWJjM2RlZWFhYjBiNTBmMGJiOTMzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdlODljNThhNzRjYzkzZGU3NDZlYWFiYWE4MzY3ZDc4MTFmMWVjYjU2ODNmZTliMjRlYTNkOGFlZTc5ZmRjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA0ZWMyZmIxNGRjN2ZlYTI2MGI4ZmVhMDUyMThhM2QzODdjZDFlMDQ4YzNjZTBmYjhjNDUxYmQwNmU0YWFlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5defe118b00a4a85b7ef6248fa7a72cc",
+      "statement": "lib/db/drizzle-client.ts exposes a lazily initialized, memoized Drizzle instance over the Data API driver through a Proxy-based db export, so importing the module does not connect or validate env; it is created without a schema argument and logs queries only when DRIZZLE_LOG_LEVEL is debug.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/drizzle-client.ts#L88-L128",
+          "version": "repo-lines-v1:sha256:13b729f4263a0a393c8725f7706858861cc5831ae53892fa2e09ba35b56bebcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNDQ3MzVkYzIwOTAxNzE0ZWJiNTk3MmM0M2ZmNTBiMDgxZmU3MzZmZTA3ODBkM2ZiNTYxZTM0OGRhMGY4NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyM2JkY2U4NTllMDFiMTcxN2RlMTAxZDNlNjZlMmFhZjM4ZjhkYzNiODY0OTUzYTk3NGEyZWQwNjYxYjllOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MTI5YjdlZmZmYjc2M2Q3ZGY0NjcxMjc3ZmQ4MmIzYTI1ZjI0NTU0NTFlYThhNjNlNTY5OGNkNzNlMmVmYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98eaa2cc46ac4354b3e291065398a53b",
+      "statement": "testDrizzleConnection backs the authenticated GET /api/db/test-connection route (401 without a session, 500 on failure) and scripts/test-drizzle-connection.ts; Drizzle is not imported by application queries.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/db/test-connection/route.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:879df92365ad271e67cd84f466bd48162dea85d99ecdc165cce6e5edf06019a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/db/drizzle-client.ts#L130-L165",
+          "version": "repo-lines-v1:sha256:b8555e6e079d28fbc9c8957b7c59c6181ad405896b8da1ebfa0ba32a8b0201d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZWZiMjEzZmEyZTgxZDQxMjAzNDA0NTM2MDBkOWM0MjYyM2QzZjM3NmU1NjYwYmNkYTFjN2YwODRjM2IwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZmYzMGNhY2U3YTRjZWMwMjYxYTQxN2VjYzZhZGNlNDI1NWIyZjQ5ZTU4MWU5OTI4NTAxZTUwZjlmNzJhODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMWVhMTVhMGY3YjFkNzc0MWMwOTJkZTgwMmQzOWZkYTQ0MzRlY2YwNWY5NDM1OGM2ZjM2OWNhOTExNmUyMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/test-drizzle-connection.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:27ab5f7b9f17a02c51123c932ef95ff074dc98047aa8f5154c997922a3f3362d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTdjMWIzZmMxOTg5NWI4ODI5NjY3ZmQ0NzEyM2VlN2E4MDkzMDQ3NDdiNzI0MGFkZWY1Njg2NTcwNmRkMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZWM1NmM2MWVhYjE3Y2VlYmMyZDhiMWRmNGM2NGYxYTBmYzNiOWFlMTEyZGY2ODJjMDEwZWNhZTU3YmM2NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNmMwZjIxNWJiYmFkODgwZWNmZWFmZmE4MTJiMGQzYWQxNDg3YTE1ZDc4MDJkYzkyZTYyYmFmYWRkOGU5MGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0239861a81a4f53902ed477fd777219",
+      "statement": "Application actions, API routes and auth/role helpers still access the database through lib/db/data-api-adapter (executeSQL and domain helpers), so the repository is in a dual-access state with Drizzle only wired for connection testing.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/jobs-actions.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:2f45b0279e6683a8a7999056f4a3ac3df94f4417e02bc044dc7f200f916fc996:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MzBlNDYxYjU0Njk5MTVhYTZkZGM3NzUxZDA2MjFmMzhkZTBjZDNhZjkwYWQzODRiNjA2MzUzNmQ2ZTRhYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNjhmOGYyZDhiODUxYzJjMTNkMzE3MDZhYTNmZDMzNDMzNjc4M2U3Y2E1NTU4ZjViNjE1ODZjZjRlMDVmYTcifQ"
+        },
+        {
+          "resource": "repo://app/api/admin/users/route.ts#L1-L5",
+          "version": "repo-lines-v1:sha256:283fbb66c87739b3ec5374e85f6ee862afbb0a1ce24a71d9f23d94214e9dac75:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWEwOWRkMzkyNTAyZDllNTE3NTFjMWRiZGQ2NDIyNjRlZjM3NDhmMzk2NzI4NWU5ZDA3MGFiYWY1MzYzYjNlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg0YWFhMTdiOTJiNjY4MTY3ODc3OTQyMGNlYzJkNWRhN2YxMThjNmFjYjk2MTQyMDM5NmZkZWFiMGY0MTVhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQyNWFjNmY1YWIwMTk0YTg5MmVhN2Y1MjE3NGY0ZDUyNzU1MGI5MDI5MDY4MDU2OGQzOTA3YTRiZDRlMDQzYSJ9"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:26bcee9e91f1dfb4cdbe22e390a510fb243f7eb8880e1c4f063cf0ef55deb5d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc1ZWQzYmYzN2VlMjk3ZDRkOGE0NzNkZGVlODJhN2ZjYzUwODhlM2ZkOWFjMzMzYTViOTYyM2YxY2ZlMzEwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZjZTUyYWI3MzJkMzE3YjMyM2UzMzdiZjE5YzJkMDRmY2RiOTg3NDRhNjU3Y2E4ZjI0ZTI0ODgwMDc3MzRkYSJ9"
+        },
+        {
+          "resource": "repo://utils/roles.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:4ef1253daa175e4a1cacf1300b04405e83667f09da308ef6fd9fb8b5eee3e1b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1N2NiNmI5YjY1ZDUwNzkxZTY2MjlhZGJlN2U5NjVmYjU2MzViOGMyOGE1NDE5N2M0YTk4NDM0MjdmYzA0YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNzZmMDM5M2FhODg1M2NmNGY1MDY1OWU5YjQxZDk3Njg2ZjRhODJkNmIxODQ5Zjk1MmQzOGVkNmMwOTEzNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_766e602dfb3d4e99a0f17f2faec7f405",
+      "statement": "src/db/schema.ts is a placeholder defining only the navigation_type enum and a users table pending introspection via db:pull, and drizzle.config.ts targets postgresql with the aws-data-api driver, outputs to ./drizzle and tracks migrations in public.drizzle_migrations.",
+      "evidence": [
+        {
+          "resource": "repo://drizzle.config.ts#L1-L23",
+          "version": "repo-lines-v1:sha256:a17d72447b60a031afda8a257b948f592f1cb7141cb3cdf1d9a7f6e7ef26b318:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NDZmMDY5M2Q4MjkwZTc1MTk5NDUwYTEwNTVjYjk5N2M2OGQ4OTU2NzM5NzA2ZDM2YTg5ZWZmNzg5MTViYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTc2YjU0ZTI1NWUzYzk0OGVlYTViNTkwNGZhMzhiODE2ODJmZGQzY2JkOWFlODQxZmYwZTdiZDgwZDM5NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L15-L20",
+          "version": "repo-lines-v1:sha256:e3979ae456042b1648ba1797aa7cd00b9936df02ea6e50be9762c8172d6448aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ5OWI0MTljNTE1ZDY1MjViOGVlNzEwMDM4M2QzOTY2NDgyZjY4MjAyYzk4YzhiZjVhYjJmZDNhNDBiNDYzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjMzlkYTA2NTQzMjZkNmY1ZTFlOWRhYzY4ZjhjY2ExMjZhODM2YzA1NDg0NDYyZTI2ZWM5NTM0M2Q1YjFhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU5NjBkYzNlNzkxYjgyNjgxZDllMjdkOWZlMTMyOTMyN2ZlNmQ4ZGI5M2IwOTM1N2FjZmEwZGI1ZGQ2MTA2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2IwNzUyMGQwN2QwYzY2YmIwNGRlYTNlZGJkYTVlNTU3ZWQwMzFhZWFjZTQ1YTMxM2I4ZjJkODgyNjFhZWY2YiJ9"
+        },
+        {
+          "resource": "repo://src/db/schema.ts#L1-L22",
+          "version": "repo-lines-v1:sha256:0e574d2941a7cfa55546776cc344021df287d1c5ce6a2922f642cc5b89cac884:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMGIyZTEwNGQ5OTg1ZDFkZDk1YTAyZjdjZDY4YTY1ZDUxNTIxZDRjMWZhYjA5NzE2OWMwZjJlMTA3ZWViMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OWEyZWQzY2E0ZTcwNDVmMDQ0MDhhY2JmMjEyNDZlNmI4ZTkxMDJkYjdiYTZjNGQ3NTcyZDg1YmY1MTA5NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7050e42fa62b4d6889ce6ddb3bbda39c",
+      "statement": "field-mapper provides snakeToCamel/camelToSnake (unit tested), a shallow transformSnakeToCamel and a static fieldMap; only snakeToCamel is used at runtime, by the adapter's result formatter.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/field-mapper.test.ts#L1-L37",
+          "version": "repo-lines-v1:sha256:1039c84c4b00a88de23ab4d01b7b86b5553a07b3dd1400126f36fdf3d9af6000:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOWFkOWM1ZjdiMjMzMmNkMDlmZTc4ZDVlY2EwNTFhMTBmYjg0MTRjMjkwZjUzZGI1ODU0ODIxMmNjODc2NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTc2YjU0ZTI1NWUzYzk0OGVlYTViNTkwNGZhMzhiODE2ODJmZGQzY2JkOWFlODQxZmYwZTdiZDgwZDM5NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L119-L152",
+          "version": "repo-lines-v1:sha256:7e3116035ed7a6028d989806a4f321175f14e2c59d4510cdc6e2bedbdbddd3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1Njk2ZTEzMmE3YTcwZGI2OTljYzNhM2M1Y2UzYmQwMDI4N2ZiYWQxZjEwMDAxOTkxZTFiYmRkZjNkNWJlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczMzRhNzFlODVkOWE4YjBmNDJkMWFjMjJlYjMxNGUyNDQyMzE3MDg4NTExZjJlOGIzNzBhNzA2MWViMjM0MWQifQ"
+        },
+        {
+          "resource": "repo://lib/db/field-mapper.ts#L1-L99",
+          "version": "repo-lines-v1:sha256:f3818c1e34c4ed227e313c8d7a21e6c0e09ba670eea16554dcf137238c2ba513:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhOTgwMWQyMmUwYTRjODUwYTYxOTdiNGE0MTI3ZmQwMmJmNGQ5ZTdjMTBmOWQzMWQ3OTc2MDVhNTQwYzEwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc6d7ed6ca3e4838b4bf5c9f08b3b6b5",
+      "statement": "column-validation.ts defines an allow-list (ALLOWED_UPDATE_COLUMNS) and sanitizeUpdateData that filters unlisted columns, but nothing imports it; the adapter's dynamic updateUser and updateNavigationItem build SET column names from object keys without allow-list validation.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/column-validation.ts#L1-L119",
+          "version": "repo-lines-v1:sha256:5a43fb01385844f87b76f9210360cb8235cf2fda9649aff6c9873db3eab93b67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTBiMzZhYTc0YTU5YmNmNGE4ODE4NTgzN2Y2NThhZmFmMzY0NmVmZjJiYjE2YzM5MjhkMGU5MzM1ZTk0NWQyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L256-L300",
+          "version": "repo-lines-v1:sha256:bf938b9e9ed157313eed7c18e0eb39efaa00321254f1d2dcc3f3da95ad470654:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMjdiNDllZTczZjZkNmM0MjQyYjZiNmYzN2Y0NzVkNWZhNTRlNDQxNTBmMzkyZWEwYWRjNzMyOWYwOTgwOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OGRjMDYzNzc4NTdhOWViMmYyZjBiNWY0OTljZjE3YmNkYTY0MDQ5NTE5MTZhNmUzODRkYmJmOWE4MTgxMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjg4NDkyNDg2NjljNDhhYzlmYjA5MTUwNzQ0NDU0OWY4YjY5NDU4ZGVkMmIzYzU5MGYwN2VlZmQ5OGQ1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YjY0NDBlNjAzMzVkMTMxOTUyOGY5NmE5OWNjYzAzZGFjMDdhNjc3YWI3ZjQ1MTUzNWU2MzZhNzQ5YTBmY2YifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L430-L460",
+          "version": "repo-lines-v1:sha256:7f8d28db37bc05d110e6a305684486cf81ca39f5a2b35ce2bca62cac58d8d139:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjN2RjZDdlNzFjN2Y1ZTUzNzNlMGZlZmE2MmZiODg0YmQzOWM1Y2M2NzY5ZTY3ZmI0YzgyMTJlNDFlNjg5MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTAyN2UwZWY5ZDQwN2U0Mjk1Yzc1OWYxN2Y0OTc5MzAxMmUwNzQ0OWM0NDQ4NTg5NmM2OTRiN2QwZTFkN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZmEwOTFjNjM0ZjI0OWYxOTc2Y2RkZjUwZTY1NTRkMTA3YmRmMGIyYTVlNzA1NjE0YTg4ZWRiNzdhMjcxOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YzdiMWI0OGM2NDE3ZmE2NTdkOTlmNzRiYTBlNDEwM2FiNmY0NWNjMDQzNTlmMGRlNjljMDdlYWVmZGMwYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63e3e20991754dcaae8c57d1484f0a95",
+      "statement": "updateRole and deleteRole restrict operations to non-system roles via is_system = false in the WHERE clause and throw when no row matches.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L640-L710",
+          "version": "repo-lines-v1:sha256:3463c19186e2590b70289b41f16e6702d650466994191cc8592f109e0ad7f088:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMDRhOTM2MThiZDdiYjEwNzg3ZDY4NTg5ZGRiNDBiMWRiN2E3MzY5OGE2ODBkMTQ0MzViMDRmM2NlMTAyZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YWI2YWQ0ZDM0ZmViMjM0MjdhOWM3NDgyNzJhMzY1Y2VhZThhMmQ3MzA1MDE0Y2JlM2ZmMTQzYWZhNTE4NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0MDE3ZGRhNDJjMTg5NzQ4ZTg4NGNjZmY5ZmE4NGIyNzgwYmNkNDRjYjU5ZjkyOGFlNGU0OGE2NmQ2MDMzN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2cb80dee6594c85ad1b39f2b0cf0cda",
+      "statement": "The Drizzle migration PRD targets replacing all executeSQL calls with Drizzle's query builder, transactions and Drizzle Kit migrations, keeping the RDS Data API transport and parameterized queries, with data-api-adapter.ts as the primary target and field-mapper possibly obsolete.",
+      "evidence": [
+        {
+          "resource": "repo://docs/PRD-drizzle-migration.md#L1-L30",
+          "version": "repo-lines-v1:sha256:19f29f26ded3caf28e5447b600a60d747aeb3fc2a42ae96888114bf2366237f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZTViZTdhNWE3M2E5ZDBkZTJjYmU0N2Y5ZjZhM2I5OWM3YmFlOTBlNWY1NGU4MzE2NGIyZmE5MTUxMDBmNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZGRlMjdiYzBkN2M1MjY4MjdlNjY0NWI0YmRmZDhmYjRlYWQ2NDYyMDRjMTczZGJkZmFhYTYwMmRkNWY3N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YmY3ZWU5ZjBjODAyYmJmYTZhMjEyYzI3NjIwY2QzNTg0N2ZkY2RlZmM3NzM2NjRkM2MzZDE2OGJjMDc0YWEifQ"
+        },
+        {
+          "resource": "repo://docs/PRD-drizzle-migration.md#L295-L322",
+          "version": "repo-lines-v1:sha256:d02f0b87a92ba1209ed7d07aebdd2ffd95ef62da797c44fcfbee4f7ccb9e91c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1OGE4Nzc3ZGI1N2JkZTMyYTI3ZjE2OTBjMmFjMTFhYjQ3ZjRjYzJhNzYyNTc5ODk4MTIyZTgxMjI5ZWYzYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MTNlZDk2NjkwOTg5ZWU2Y2ExMzk3NWU3NTAyNWRiYzFmMDI5OTc2ZmI4MjYxYjlmYmExZmQ4NWIzN2RhZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcb85c40600b4c18b4685be907c855f7",
+      "statement": "Hand-written Select/Insert types in types/db-types.ts and types/schema-types.ts are manual contracts not derived from the Drizzle schema, and lib/db/queries/index.ts is an empty placeholder.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/queries/index.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:ab5fd910ec5cfb50a280de015defd7fcfccccc581522a9cfc3d4854c8ebb6e3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1ZmQ5MTBlYzVjZmI1MGEyODBkZTAxNWRlZmQ3ZmNmY2NjY2M1ODE1MjJhOWNmYzNkNDg1NGM4ZWJiNmUzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1ZmQ5MTBlYzVjZmI1MGEyODBkZTAxNWRlZmQ3ZmNmY2NjY2M1ODE1MjJhOWNmYzNkNDg1NGM4ZWJiNmUzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://types/db-types.ts#L1-L105",
+          "version": "repo-lines-v1:sha256:832631ac07a2f26511719cd0413e2ec4a096019c72e34734b7e0f0dea50e72d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxM2VjOGIyZGVjZWFlMDYxZDMwY2ZkMmM2Y2Y0YTg1MDNjMzFjNTBjYjMwMmI5MDNlZjdhYzZjNjhmMmY3NTc0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://types/schema-types.ts#L1-L26",
+          "version": "repo-lines-v1:sha256:bcd69566ec3889a5ddaae24d728a01a756d426a6497cfde003216786bdc7814c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNTlmM2VlYmZhYzg1ZDg3M2RjZWU1NmM3N2QxNWVmZTQ2ZDQ3YzBiNDAxYmQwNWU0ZjI2OTBjNDEwNDE3YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

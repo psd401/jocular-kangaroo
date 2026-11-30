@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:923b045455c1e5838152500c5462766c29b97e94279fa3a49652518ba01f9f36",
+  "claims": [
+    {
+      "id": "claim_e94dba0b8c9b4bce8b267ef17203b8ea",
+      "statement": "Middleware wraps NextAuth auth(): public paths (/, /signout, /api/auth, /api/public, /api/health, /api/ping, /auth/error) and static assets pass; any other request without a session whose user.id is a non-empty string is redirected to /api/auth/signin?callbackUrl=<encoded pathname>, failing closed on malformed auth objects and dropping the query string.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts",
+          "version": "repo-file-v1:sha256:f929d78986b26441710380ca9b7c579046296c9d50e5823b68121045fdb022dd"
+        },
+        {
+          "resource": "repo://middleware.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:dda98913783e7c8c946876355a07da214ea4c0bd21a02570d8c08a883c912a40:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8475bf2f4997435a8cc15bdfad759ebe",
+      "statement": "The Cognito provider uses authorization code flow with PKCE and nonce checks, a public client (token_endpoint_auth_method none), scope openid email profile, prompt login and a redirect_uri derived from AUTH_URL; the redirect callback allows relative and same-origin URLs and otherwise falls back to /dashboard.",
+      "evidence": [
+        {
+          "resource": "repo://auth.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:f7112ef799bbf0e38b3bdfa6c3baf0a2f2426841019b49ae8fbd4fd2397d84e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZDlhODBhNDM4N2VmMWY0NzRmYzIyYTRmMjI4OGE4MDc1YTRmYjIyMjVhNTMyMTNlMTliNjBhNjRlYmFiYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwNTEyODcyOTJiYzlkZGQ3MDliYzdmODUyODI0OTdkOWUwOGMwYmVkMTAzYzMwMmRmZDBkNTc3ZTc3OGYzMDkifQ"
+        },
+        {
+          "resource": "repo://auth.ts#L100-L110",
+          "version": "repo-lines-v1:sha256:eb3d00528d9cc0e2f2ae69afe7717abef5115a6ebce83af86e1fa2341fff571c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4N2IwYTgyZGFjMjNiNmJmYjE0Y2RkYzU2Y2Y4N2FjOGY0MzM3M2ZkNDIyODEwNTczNjBjZWZkM2Y3MDJkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlY2QzM2YwYWRjN2YxMThmZDUwMjE5MGM5OTc4MmZjMGZlN2UwMTY1YjQ4OTdiMWYwYjIyNjI5Mzg2ZTM2MGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_449ff93f10134959b32b641b439a4836",
+      "statement": "On sign-in the jwt callback manually decodes the id_token payload (no signature verification in the callback, Edge compatible) and builds a token with identity claims, access/refresh/id tokens and expiresAt in milliseconds (defaulting to one hour); the session callback exposes user id (sub), email, a display name and the tokens, with a stateless JWT session cookie of 24-hour maxAge.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts",
+          "version": "repo-file-v1:sha256:c9d72ac1ef69cc6467e4573dbfea5d207e068ed06bd2dea2d8f0b17ed7815b22"
+        },
+        {
+          "resource": "repo://auth.ts#L30-L135",
+          "version": "repo-lines-v1:sha256:d31f26b2034258fe402217508d46988651a063461e66da9eb9c33c49fbb81381:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNmIwNDQ5MTQ2OTcyMmU4MzYzYTk0ZTQwNDQ1MzhlMDEzYTJhMjE3ZTM2YjFlNTY4YmE2MGFjYjdiNGM4ZjJlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NDZmZGEyNjY0M2I4YzhmNTQ3MzE1ZGNkZDYzOGViNjIxNDM2OGFjMmRjYjY0N2QzMzJmNmMwN2QwMzczZjM3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMDdmM2I0ZjVkMDE5MjFmNWFhNTZkY2RjODM2ZjZjMzAyOWVmMDY5ZTMwNDI0YzkxNTQ2NDJjZjQ5NjQxZTQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0ZmQ0MzhjMzBjY2RmN2YyMzAzYjNkMDJlMTMwZDE3MmUzOGY0YTNmZGRiZGViZjQzMzY3OGEwZWIwNWRkZWUyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aac51386cb64b0fa5ecf0d279ae3952",
+      "statement": "Token expiry is enforced on the Cognito expiresAt: the jwt callback returns null for an expired token and the session callback returns a session without user fields, so getServerSession returns null, /api/auth/me returns 401 and middleware redirects to sign-in; refreshToken is stored but never used to renew the session.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts",
+          "version": "repo-file-v1:sha256:c9d72ac1ef69cc6467e4573dbfea5d207e068ed06bd2dea2d8f0b17ed7815b22"
+        },
+        {
+          "resource": "repo://app/api/auth/me/route.ts",
+          "version": "repo-file-v1:sha256:590a39f8806ffd8b0b2e82cd756a7eaadfe1b8b559253a5cbb294f5036f572bc"
+        },
+        {
+          "resource": "repo://auth.ts#L50-L75",
+          "version": "repo-lines-v1:sha256:a2d7753ed414c0077408edbf8227a52602fb0625554c4999e7a5d9f0d97d5809:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NGZhY2ZiMzczMjM5YTRhNDhhM2ZjYmZiZDE2N2Y4OWZkNDU3MWUxMDNkMjAzNzhlZTk1Mzc0YWUwMGQyZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZmY5MDMzZDM5NDk0YzBiOGU5M2RiZGQ3ODUwOTljNTk4MWQ5NmNmMjM4ZGE1NzAyNGNkMTY5OTViYzZmNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYjNmNDc2NDY1MDFiMTEzMDZjYmJkNjY1YmMxNzk4YjJlYjY3OGQxZjg1OGQ0NzEzMDdlN2RjOTc5ODY0NjUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server-session.ts",
+          "version": "repo-file-v1:sha256:d62f3695f320e87fe8ab49f7eff991252534f36e66fff037690fd6f8a37051b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_512ee7a004dc47c79e3e717e676d0805",
+      "statement": "getCurrentUserAction resolves the application user from the session: lookup by cognito_sub, else by email (re-linking cognito_sub on the existing row), else creating a user with the default student role; it updates last_sign_in_at on every call, loads role records, and returns No session or DB error failures.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts",
+          "version": "repo-file-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc"
+        }
+      ]
+    },
+    {
+      "id": "claim_4377d4671f4541f3af4b320a93b29cce",
+      "statement": "UserProvider calls getCurrentUserAction once on mount and exposes user and roles; on failure it only stops loading, leaving user null.",
+      "evidence": [
+        {
+          "resource": "repo://components/auth/user-provider.tsx",
+          "version": "repo-file-v1:sha256:a50162bc9bc29d0a718901aefc1da4b9451bd915d9a94bd279fd1ca30399fcd4"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9d353ccc9144a078498faa9ae0cf9c7",
+      "statement": "The UI sign-out path is the Sign out button pushing /signout, whose page redirects to /api/auth/federated-signout; that route builds the Cognito /logout URL from NEXT_PUBLIC_COGNITO_DOMAIN, NEXT_PUBLIC_COGNITO_CLIENT_ID and AUTH_URL, expires auth-related cookies in the response, and falls back to redirecting to / when configuration is missing or an error occurs.",
+      "evidence": [
+        {
+          "resource": "repo://app/(public)/signout/page.tsx",
+          "version": "repo-file-v1:sha256:0cbd1df6e8655d8e46cf3186ef31d8c0e00fd16a6599ebe6929d51e7799c52e0"
+        },
+        {
+          "resource": "repo://app/api/auth/federated-signout/route.ts",
+          "version": "repo-file-v1:sha256:f9fb3a30796e702d234f9b53ed3c169325e9d5fdf351f3e4e3413310490af6f2"
+        },
+        {
+          "resource": "repo://components/user/user-button.tsx#L50-L60",
+          "version": "repo-lines-v1:sha256:03b7913d1cdf15a2c30847fff7b7d15bb544ccdf5d673c9c6bc95445cf20a918:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MjQ5Njc4ZmIwMjg4Y2QxYzcxZGYzNTNiYThiMjIwNmNiMmI5MDJlNWU1YzJlZmU0MWEwYzY4NjMwZjFhZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhMzU1MGJkOTI2MDlkZTRmNDRkYjYzMGE5NDE2NDEwZTE5MTQxZGEwYWNkNDEyMTU2MjBhZGMzMDA4ZTJlMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b06ecd307b641899a03f09a5f1b4509",
+      "statement": "/api/auth/signout is an alternative server route that reads the session, calls NextAuth signOut without awaiting it, and redirects to the Cognito logout URL (or to / with no session or on error); it does not clear cookies itself and no UI code links to it.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/auth/signout/route.ts",
+          "version": "repo-file-v1:sha256:5f761833191a1b3e3b3c5f71ea998a779a4b72aa6cbcd679861bacb617d141a7"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b4cd5a781cc400fbbabb119b05d6502",
+      "statement": "The public landing page builds a sign-in link to /api/auth/signin with a callbackUrl (default /dashboard) and, when useSession reports authenticated, pushes the user to callbackUrl after a 100 ms delay.",
+      "evidence": [
+        {
+          "resource": "repo://app/(public)/page.tsx",
+          "version": "repo-file-v1:sha256:108ee1f422621d949463aa8350317b1429f868ae0d4172e8a8e516d1d4d962ad"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

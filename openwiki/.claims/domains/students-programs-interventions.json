@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9ffb983a573dbaca41b91e1446343dd2030c1deaafad019d0d4b3817891b525d",
+  "claims": [
+    {
+      "id": "claim_51d87e3a22e240f89bb97f139a4bbadb",
+      "statement": "Student, program and intervention server actions require a signed-in user for reads, and mutations additionally require hasToolAccess for tool students, programs or interventions respectively; inputs are Zod-validated and failures return ActionState with the first issue message. getSchoolsAction is a read-only, login-only action with no tool check.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/intervention-programs-actions.ts#L112-L135",
+          "version": "repo-lines-v1:sha256:bb0f5803dcd0e524b4bbdcdbb5680176d82d19fa085cc7e181ad6a28be590752:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliN2VkYTcyN2Y2MmJiOTQ5OWQwMDg3MDg1YTg4NmJlOGQ3YmRjZmNkNDZjMjJlNTgyMDgwZDk0MGNiYzUwYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MDk3MGQxNmRhZjg3NTRlNzBkZjBmYjQyOTc5ZmU5YTQ5YTgzMzliNmFjMjMyNDRiZDBhNjBlNjFkMjIyMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ODUyNzcyZDM5NTJkNmU1ZDkyNGNjODY0MjMzZGE0MjAxZjYzYjI1OWM4ZjI5YzAzNWFlNDM5ZDIyYzUzNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViOWEzYjE1NTY0MGQ3NTNmZmZiOTJlMTA3YjViYWFiNTEzYzgzMDI0MDExMjg0MjQzMzk2MzQ2MTQxY2M0YWUifQ"
+        },
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L263-L290",
+          "version": "repo-lines-v1:sha256:12f31a58a36ce6742f32ae15d3ac2fcf3624878b86e5abd93365209b9f9c8588:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTNlMTI5MDZhNjFmZDVjMDg5ZmVlOGZjYWZkOTUyZTU3YTU5MDlhMjQ5ZGQxMjUwOTQ5OGQyNzFhNzFjOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NzNmNDdmNjQ3NGUxNTFjMmE0M2FjMzJiMWFjYzViZmRmZTBiZDNkNjU4NDk1ZGI4ZTkyZTVkZDhjYjZmZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMThiYThiMDc3OGU0Zjk0ZmM5MmYzMjJhMWU5YmFlMThmMjBjZWQ4MWEyZDc2YjY2OWM3ODEzNDQwMTI2NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxZjU5MzdlMTk0MWIxOTgxZjJlYjg0Y2M0YmMzOWZiNzllOTUxNTJkMWFhZjM4ZTMzZDlhOTgzMDRhMmQwNTgifQ"
+        },
+        {
+          "resource": "repo://actions/db/schools-actions.ts#L10-L20",
+          "version": "repo-lines-v1:sha256:1eb01386cbae63ccfd46eee9641d89d229d15da8ceae16593a572ee11dffa671:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNmU2NDg4YmVmMTRiZDExMjJiMGVlNmFhMjlkZDYzNjBhZGUyZGNhNGM1ZTlkNmFkNDc0ZDVhMzE5YzM2NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YzdlNDE0ZjkxMWI3N2E3ZDA3NTc4MWNhYmZhYjFmY2ExOWNiNWNjNWRhOThjNzNmZmQ4ODc1NzUzNGJkMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmYzY1YmEwNWEwYmJkNWE0NDg1ZDM3ZWE5YTcxNWVmMzkzZDRlNDZlMTBkMjE5NjgyYjBiNDkxNjZkYmYzM2UifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L152-L175",
+          "version": "repo-lines-v1:sha256:a0ce550bceb60c0f09dbaf072ab0c11ccf050c633a0a69d47452060ffd3e927e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTNlMTI5MDZhNjFmZDVjMDg5ZmVlOGZjYWZkOTUyZTU3YTU5MDlhMjQ5ZGQxMjUwOTQ5OGQyNzFhNzFjOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NDkwZTAyNTE3NWVhMWVmNTg0OTY1Mjk0Njk1ZWI2OWI4MjQ0ZGM0NzJjNDAyYjg4ZmNjNTcyZGFhNzI5ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZWZlZjRlNTNlOTAxOWRjODc4YzM1MGQ1MGI2MDY4NjljMGViNjgyZDE1MWNhMjJiMTk2YzliMTQ5ZTkzMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMjk3OGFhOTgyZjdkNDMxNDVjOTlkZjA3MzVhNDNjY2ZkMzRlYjZjYTRlNjJkMzgyOGE0NDZmYjBlNmM3MmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57fe6ad90ebd4e83b18398f17256799a",
+      "statement": "deleteStudentAction is a soft delete: it is blocked while the student has planned or in_progress interventions, otherwise sets status to inactive. deleteInterventionProgramAction is likewise a soft delete (is_active=false) blocked by active planned/in_progress interventions that reference the program.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/intervention-programs-actions.ts#L260-L300",
+          "version": "repo-lines-v1:sha256:5951ffda9a1449b2f6509cccd312e49b75107d6e1c04e15ea71802bd5bcdcce7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmYmY1NjI5OTMyNDllMzIzMzE3NDRlNmY0YzkzMGY1NzdkN2ViM2MwZGU3MjU3MDEzZGNjNzk3MjczNGI2ZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczOGNjYmIzODAzMDM1NTY5MmM0NGRlOTFiMzBmNTc2M2QwMzdjMTVhMDVkMzZkMjBjYTFjMDY1OTZiNjM0NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ODBlNzllMTE2YzkyZjlhYTFkMjZjODQzZmY0ZTFlMzdmMTAzMWE5MWNmNjU1N2NjZjhhOGIyNjBmYzRlOGIifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L360-L410",
+          "version": "repo-lines-v1:sha256:c8f2f2ac23c5a8a3d8cdf0683be1170e3e9abf8099b7566b6d61a7f542ea0ced:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZDE0OTQ1NmRhMzJlOWEwMTk5Y2UzNjIxYWQxNTE1NWU3Mzc3MGQ5MjQyM2ZkNWQyMTdjYzllMzY5MjhmMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YWY1NTgzMGRkMDRiMzQyYTI2NDU2MzRlMzJmMDZhMDcxMTVkMTQ1YmJkMTlhMmNiYWRkOGQ3MDI2NDZlODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZmM2MzYyZTJlNTJkMzU1NWI3MmQxOTdkYWJlNjgzZmU4ZDA0YzYxOTgyODVlZjFhNDA3NzEyZTA1ZTkyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTZmNzZmNTkyYWMxYTg3MDRkNTE3NzIwZGNlMTFiOWZiYTM4Njc3NGQyZWI0MGM5N2ZiOTlhZDc1NGRiOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_235c4fe0cef248adb66c94191d9af2da",
+      "statement": "deleteInterventionAction is a hard delete performed at application level without a transaction: it deletes intervention_sessions, intervention_goals, intervention_team and intervention_attachments rows then the intervention, and does not remove S3 objects.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L535-L584",
+          "version": "repo-lines-v1:sha256:ef2d118b80131e60dbd1eac74376c9027d03c4b893d23c99a76cc00e4f86c397:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NjJjNTZmMWRmOGJkMjg5YWM2ODE2NDE4YzFmODIyMmU2NGUwNDc3YWU3NDBmZDFhYTkxY2I1ZDFhNGY0NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4992cfaf0b14acc956c06ba728be74d",
+      "statement": "updateInterventionAction stamps completed_at when status is set to completed, builds a dynamic UPDATE from supplied fields, and imposes no status state machine; createInterventionAction defaults status to planned, records created_by, and revalidates /interventions and the student page.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L250-L330",
+          "version": "repo-lines-v1:sha256:668b4b05d9e8f5eba1a0da85483f3cf2557a2b8f9438779755cdae71ecef9d4f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1M2U4MWNjZThmODU3MzFiMjcwYWFlZWQ4ZTI1MzRhMjlhMzM3M2Y1ODczNDM1OWZlZjY4MDY3NDE2M2NkMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzN2JjMzY5YjNlYWNjM2Y3MmQ5ZTAwMTJkOTg0ZDllNGEyYzRkNzdjZjJmZWVlYzU4OGM1MGRkOTAzMWFlZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOGQ5MzdkYWU5NWEyNDg3Zjk1NDUxMTE0NTk4ZjE3MzVjZGU0YmVhZmM5N2M3ZWI4YjgxNTZmZjA0NTYyN2YifQ"
+        },
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L430-L500",
+          "version": "repo-lines-v1:sha256:d38ef99bb4d10ec4c58fe3c1687cba690a25e1a242607337ee9c36bd2a6c1600:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWQ4ZTg1MzQ5ZmUxMTgxOTg4NTk3NmVmOTZjYmUzZjZmNjVjMjg4YjI5MDcxM2FjYWRiZGY5YTkyODAzODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4OGM3NzA1ZTRlYmFkOTBkYzEzYTlhNGQwYTMyNDliOTlhNzg1MDk3OWJkYTdlNWYwOGE3YjQwZjhmZmMyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGZiMGIzMGNkMmZmMmRhYzFkN2RjNDVhMTVkN2U0MjUyOWY0Yzg4YjM5MjY5ZGFlNTMzNzkxM2YyNjFmMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57217ab38711429599cdb7bc7427f82e",
+      "statement": "getInterventionByIdAction loads team members, the 10 most recent sessions and goals with follow-up queries; joined student/program summaries are partly synthesized (placeholder status, timestamps, program type taken from the intervention, recorded_by 0).",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L141-L260",
+          "version": "repo-lines-v1:sha256:229710116d9970616c1069604390cae73889232c5a8e9a8bbb8db16a6fc147b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiMGFiMmU5N2JkZmFmZTdlMmNhNGNmOWY0ZWY5M2NlNThjYmQ0NGQ5MWRhMjZhMTQzYTY4MmU5ZWRmYmQ3Y2FhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2M2FkOGU4NTM0OWZlMTE4MTk4ODU5NzZlZjk2Y2JlM2Y2ZjY1YzI4OGIyOTA3MTNhY2FkYmRmOWE5MjgwMzg4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5N2RjMTgwMWU5YjAxZTBkZTdmMDM2Njg3ZmMyNzNmZTM0MDBkOWQzN2QwN2IyNWQzMjhmYzRhYzlhYmU2Y2VlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhNjAxOGMzZmM1NWNlNzkyZDI2ZDIxMjdiNmJlMGE1MWE2YTdhYjliOWY1YmRiZTdkYTgyOTAxNTgwNzI3NjZiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ca119ca25034c0bb853ce1c10d3def1",
+      "statement": "executeSQL returns only result records, so UPDATE/DELETE statements without RETURNING produce an empty array; deleteStudentAction and deleteInterventionAction check for an empty result to report not found, so they can report failure after the write was applied.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L555-L580",
+          "version": "repo-lines-v1:sha256:5aa3fcd49fa2b00ed6efa0188a62312aae98c5e7700f8fb2be058e7234f4d1e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWQ4ZTg1MzQ5ZmUxMTgxOTg4NTk3NmVmOTZjYmUzZjZmNjVjMjg4YjI5MDcxM2FjYWRiZGY5YTkyODAzODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGJmODM4NzUzNjg5NjZmMzEzYWU2Mzk1MzljNDAzNzAwNDViYTUzZTJlMmNlZTkzYmI2N2Q1ZGExN2I5ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmYzMxODQyMjAzY2E2YTA3ZjFhNWUyZTdjMDU5YWJlYThjZDlhMDAxMjQ3YmUyOTRjZjM5OTU2ZWRkZjU4ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1Yzg4ZWJlNWI2NjY1ZWI4NDYwZTBlNjZhMzk3Mzc0MmQ4NmJmY2VmNTlkM2U3MmYwOTA4N2JlZWQ0NDA2NjUifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L385-L410",
+          "version": "repo-lines-v1:sha256:aec7d14bcf0e2f4d0677d055a8bb5313fcb0906c1c487f28635e48a377b44ed8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YTM3MmIwMWQ3ZGUzODk2NGUxZWFjZGM4NzAyNjczYmZhODBhODc2MDYzOWU3ZmM0MTJjYWNlNGQ2NTRkYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YWY1NTgzMGRkMDRiMzQyYTI2NDU2MzRlMzJmMDZhMDcxMTVkMTQ1YmJkMTlhMmNiYWRkOGQ3MDI2NDZlODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MjQwMzg3Mjg3ODgyMzFiMTQ0NmNiMTAzZmVmYTk5ODI2MDg3N2E2MDMwMTliOTQyOTcxMThhMmE1YTFjMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTZmNzZmNTkyYWMxYTg3MDRkNTE3NzIwZGNlMTFiOWZiYTM4Njc3NGQyZWI0MGM5N2ZiOTlhZDc1NGRiOWMifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L162-L190",
+          "version": "repo-lines-v1:sha256:14ff75a1fbbae6d4b43c833d6bfafe886c70b2a4223e52daf88b48e51a575689:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNDJmMzc4NDA4OGQ2MmNlZmU5YjdhMGQwM2I1MDk0YTFjMWU3MGVlMzRhYjdlMjAwZGYxYmM4YWNhMTdmMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MTE1YjlhMjYxYWE0NzQ1YWVlMjBhNTk1N2Q0YWQwYmYyMWEzMWM5YWZkOTQ0YzIyYTlkMDYzOWFlYTE5YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViODhhOWNlYzFmYWYzOTkwNzRkNTM0ZGNkNDYwYzYyNjU1MmViZWUwN2U0ODYzMDMzMGZkNzM0ZjdkYzcwNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNjJmYWNjNGM2ODJjNzk3ODc3M2QyN2RmOTgwYTI4MjdiYmFjMjczYTkyYjdkYWMyZGY2NDgxNzFmMTkxNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe6b1bb9b68844c38e6088b41ef88f34",
+      "statement": "The data model centers on interventions, which reference students (required), intervention_programs (optional), and users, with child tables intervention_sessions, intervention_goals, intervention_team and intervention_attachments; students reference schools and have guardians and a communication_log. Types and enums are mirrored in types/intervention-types.ts.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/006-intervention-tables.sql",
+          "version": "repo-file-v1:sha256:bc9b788cc4f0efedfa20ef9fdaa0b5897aee60539759c4f1bffec4b6c0f83abc"
+        },
+        {
+          "resource": "repo://types/intervention-types.ts",
+          "version": "repo-file-v1:sha256:344444a4bd97e19afe75eaa3b140fe85329c27085e5775ea7795f3d4e16da256"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c808c5c3cd4494b893a33569199703f",
+      "statement": "createStudentAction enforces uniqueness of district student_id through a pre-check and the UNIQUE constraint, defaults status to active, and records the creating user as both created_by and updated_by; updateStudentAction stamps updated_by and updated_at.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/students-actions.ts#L205-L260",
+          "version": "repo-lines-v1:sha256:378da0d11f851e759a820b53da28b10dc7c0cae3c6378b73eec15da0faa13b30:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTY1NDYxMTA1Mjk2NzQ0OWIxNTgzNWNkNTM5YjdmNTIxZmQ0ODU2ZDBhODcwODU2NDc3MzY4NDg3NzAyYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MGFhZDlkZDUxZWYwYTU3NjgxNmNjNGJmMzQyMGVjOTVmYWM2ZmMyYWM3ZTMxYWQ2ZmQ0MGVjOGRjNTZhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZjdkYTc5MDMwN2QyZDI4NzEzYzc3NzFhZTVhM2UwMjA0YzhkZTJhNzZjNjhkZTk4MWE4YWE1NTliMmE4NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMDQ4MGQ5NWVjNmZjYmJjZWE0MzMyOWE5YjVkODRkNTY5ZWVmNmI0YTI4OTIxOGIxYTJhNzdhOTk3YmNhMzcifQ"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L300-L330",
+          "version": "repo-lines-v1:sha256:2a8f4c7392b462eb29619413845533de12fc201b9abeeeb3dade27d5b4ddc250:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZTc3MTBiZDlhZGYzMDg1ZTAwZjVmYjE4MzhkZDk5YTdiZTQwYzE2Y2FhMDZhNjRkMTk3YWZiZWFlMGU1ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNGUyZGM3ZDk1Yzc1YzA5MjQ0OTAzYmQyYWE1YmE3NDFmNDkyMjIxYTUyZTU5N2ZiZTU5Yjg5YTljMWRkZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGNhMzZhNTNlMDI2NDNjZTk4MjY5OTIzYmU5ODRlZjk0ZWVhODdhZDhmNGZlMWFkNzE1OWM0MjI4ZmNhZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NzY4NTM5MmY0MGQ0YjE5NTQ3NzAwY2NhOTRhYzQ0N2NmMTQ1ZWRkMzVhODY0ZWQyMDc5ZmMxODc0YmEwMDgifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/006-intervention-tables.sql#L17-L37",
+          "version": "repo-lines-v1:sha256:f05b6d6202a6ea7a43696d674819490b75b50607fe09bfdb113e89fbdf7de31d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYmIzODYyYzJmYTQ5ZGU5ODNjMjIzN2I2MmY4MGVjYTA4ODU1YThlNjU1NzdjYzE2Njg0MTc2ZDMyZGYxOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhM2IxNWFiYmZkYTkwOWU4MWRiMTIwZjlhNjFiZGY5MWYwZTA3YThjOGFjODllNmE0OTI2OTFjMTExODI4ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZThmMmYxNTg3ZWIwNTdhM2E0MDEwY2RmNTRjOWE4OWUzYTE2ODA1NDI2OTc2ZGM2YjkzZTJkNzY3ZjMzYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMDk5NGZmN2Y1Y2ZhZDIwMjE2MzRmNGFhM2MzNWU3Y2I0NzMwY2YyNTJhMGVmOTFmNDkyOGY4MzhlYTdkOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59a6d27c7f1b42e3b64a684e1454266a",
+      "statement": "The students list page loads students and schools and StudentsTable filters and paginates client-side; the interventions list fetches by status and type server-side and applies search and pagination in memory; the programs list includes inactive programs while intervention forms load only active programs and filter them by chosen type.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/_components/intervention-form.tsx#L136-L142",
+          "version": "repo-lines-v1:sha256:4ae81316b8025161666c55a722f241919e490974ad2d619790847f77a785047e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA1MGU4ZjljMjM3YWY1NThlY2RkZmE5ZTRhODZlNjY4YjI3YzMzMzUyNDgxN2I1MWU0YzE0ZTZmZDMyMzgzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM5N2I3MTliODQzMGIwYmY1MzY5MGUzN2VhMjZkM2FkY2Y4ZWRlMTRjMDIwNWJjM2EyNmE4ZDNjM2U0MmE2YSJ9"
+        },
+        {
+          "resource": "repo://app/(protected)/interventions/page.tsx",
+          "version": "repo-file-v1:sha256:20d2f8edd26c06c1f64e3207bedd640edd00773d1df050e811c143656310d3e9"
+        },
+        {
+          "resource": "repo://app/(protected)/programs/page.tsx",
+          "version": "repo-file-v1:sha256:69f54a4781669fe84181b8ff48280684aaa20e8197729ffd5b2ad2deb6f3a92e"
+        },
+        {
+          "resource": "repo://app/(protected)/students/_components/students-table.tsx#L49-L90",
+          "version": "repo-lines-v1:sha256:01569aa205ac577c739d6c66717416ca0875b54918f9598fc886310386f7ad7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MGVmODAzYzM3MDllMzdmY2VhZjY0OTBkY2UwOWY0ODIyMWVkZmMwNWVmM2I3MDhkOTIxM2VkNmMwMjc1NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwM2U4ZmJkODFhNTc1YTUzYWZlMGQ3Mjk2YTRmNWIwYzViZTM3MTg4NDRlMTFjNGYyZmQxOWM4MTUzNzg1MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmYTdmNDA4MWRlMzU1YzM5MmIwYzFkOTZjMTdiYzQ0MTg3ZDllOTlmZTMzMWFiN2FlYWI3NmNhZTc1Njg5ZmMifQ"
+        },
+        {
+          "resource": "repo://app/(protected)/students/page.tsx",
+          "version": "repo-file-v1:sha256:6c3f1ee0279848c25a8bd2486644b139f2d5c3dcdffd8f09c31ad5164dd92647"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec664881ebaa4cb990a4b6b9e65a3617",
+      "statement": "Several UI surfaces are placeholders: the student detail interventions tab shows static empty text and its Add Intervention link passes a student query param the new-intervention page ignores; intervention detail Goals shows only free-text goals, the Team tab is static, and Add Session/Goal/Team buttons have no handlers; no actions exist for sessions, goals, team members or guardians; intervention delete and program delete actions have no UI callers.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/%5Bid%5D/page.tsx#L268-L371",
+          "version": "repo-lines-v1:sha256:ad016fb5923460c5f637b62198cf0e84c220a9d2d6ff63c9b86f61e1ea4df964:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlODIwYTE0YmEwYmI5ODdhMmJhNzg4YzY0YWZlYmY3MWI4MjQyYzllZmIyMTg3YmUyNWE5ZGFkYTBhZmYxZGM3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTBiMzZhYTc0YTU5YmNmNGE4ODE4NTgzN2Y2NThhZmFmMzY0NmVmZjJiYjE2YzM5MjhkMGU5MzM1ZTk0NWQyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNzdjNDdhOThlMjA1ZjYwYjI1Y2U1YzdiZDlmYzNhNzg0YTZmMWUzNmU5NTRhNGVjMjQ3ZjY5NmJiMGQ5MjI4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://app/(protected)/interventions/new/page.tsx",
+          "version": "repo-file-v1:sha256:7a58a9999c64b8fd65de33dca76c4b967d4c5f2670863f28912e736aee9dd0ec"
+        },
+        {
+          "resource": "repo://app/(protected)/students/%5Bid%5D/page.tsx#L175-L205",
+          "version": "repo-lines-v1:sha256:d5f6dbd7b8fe229f089dae176b931235b322c8eb604d08ef4207ae0bcfe3bb91:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTEwYmEzYzI5MWM3ZjBhY2UxNzkwNDdlYmU4MWNkNWVkZjQ4NDY2YzI0YTlkOWFkZTZhODAwYzBlY2E1MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNDcxN2Q2NjZiNTgyNjE0NjRmNjAxMWQ1MzZkZGJhMDAxYjQ0ZDRlMmZhZmU2M2ZkZjQ4NGZiNTc5ZDVjNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3YzEzNTdkOWE1MjBjMmVjMjUxMmUzMDdlYzQyNTZjZDg1OWFiZDJiNDRiNGZiNTBkOTYxZmJlNDU5YzZhNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMjc3M2RlNzBlYTYwZmQxZjgxYTRmMjJjNDhjMzEyZTQ5NzQzMWEyNTlmNDMyNWRhYWFkZTljZGViNTgyMzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44afa76e9aa3463f85b955ad552725a8",
+      "statement": "The intervention Documents tab uses the /api/interventions/[id]/documents route (POST, GET, DELETE) which requires a session and the interventions tool, caps uploads at 10MB, stores files in S3 and a row in intervention_attachments, and only lets the uploader or an Administrator delete.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/_components/documents-tab.tsx#L50-L125",
+          "version": "repo-lines-v1:sha256:86229230f4fb08a02d2d00777d759b5fb11d8728afbf3c86767099f43811aedd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMjdhNDk1OTRkYWI3NWUzODc5ODhkZTkxMDU4YWE1ZTc3ZDBhYmNlMWNiOTEyNGNkZjgwZDljZmMxZGVkYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZjQ0NzhiODFmYTJiNWE0MGRjMTFiZmQ5NTUzMzFlYTBjZmMzMmY5ZjVlODNmMzBmZGU4OTBjMDBhMWQ3NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkNDYzOGNkMTU2Y2Y3MGE1ZTAxMjdhNjdkYzJkNzEwNTAyNTNmYTIxMGMwYjRjZjNjNGVmOWIxZjdhOTk0NzEifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L11-L150",
+          "version": "repo-lines-v1:sha256:1a379070200c1ec80b56f87b70be2b0abffa1ed45e50391252984fb1d8f778b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiY2MzZGQ3NmE3NTM2NjdjZDRmNDUxNjYzOThmMTFlZjU5NWI4Mjg1ZGQwZmFkOTZhZWU3ZGYxMWI0YTMzMTI4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlMjU0OGY2NWExMGE4M2QxZmUzZTg3NWQ0Y2I1YjVhZjFiYzIxYzFmMjczZTc1OTZjNTAwOTliMWQ3ZGY1MmUzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhODJhOGU5MjdmODlmMWNmODA2ZGU4YmM0NWJmNTQ0NzE4N2JjYzExYTJiNzUzZjZjZDQyYWVhNTYxZTRjZDRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2OTRmZGMwYjkwZTIzNWEyMDYxZTExOGM3ZGNjYWE2NWZjZjdkNWFmODQwNzk2NGIzOGMwY2M5NDUwNmQ0NDdmIn0"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L300-L380",
+          "version": "repo-lines-v1:sha256:b48d35d899158e3d52c3f27bd1bb8777f998b10e0a8a3c3cdad04428d4f86586:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNTc1Y2VhMjEwYjhjNWQ5Y2U1YTBiMGRlYzVjNzIwZDJhZmIwNTk0MTFiNTkzNmI4MjUwNDc5N2IwNGFhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGJmODM4NzUzNjg5NjZmMzEzYWU2Mzk1MzljNDAzNzAwNDViYTUzZTJlMmNlZTkzYmI2N2Q1ZGExN2I5ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNzAzNTY4ODRiMGY1NWMxYjhiZWZhNTcwYWFjNDgxMzkxOWJhYTY0MDk3Zjk3ZjllNTVkMTVmYzUwYjM3NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNzViOTM3ZDNlYzEwNTc1ODEwOTFiMWU4NjNmZjljMjk4MjdjZGQ2ZGQ2NWM4MDRjNmVhMzcwN2Y2YWUxMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37a3e84dfe7a4e1a8b51ad9a63d5628c",
+      "statement": "The checked-in SQL for intervention_attachments (document_id, created_by) does not match the columns the upload route and detail page use (file_name, file_key, file_size, content_type, uploaded_by, uploaded_at); no checked-in SQL adds those columns.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/interventions/%5Bid%5D/page.tsx#L50-L62",
+          "version": "repo-lines-v1:sha256:28fbc03b01a4661c888915a36720153f92553a24a522d91eacabe7b6717f8039:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MzVlYTI3NTdmMTBjZjg5MjAzZjFhZGU4MjQyZGQ3ZTg2YTBiY2M0MTMwMzMyY2JiNzYzMjBmODMzNWQ1OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzNzc2ODVmMTUyM2I4NThhOTY2OGViZDZjY2NhOGU1YTZmZjYxNDcyZjc0MWRmZmNlNDg2NmQxOTRkODdhOTkifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L108-L118",
+          "version": "repo-lines-v1:sha256:3eb7fa81079d98dc4963a26461d4ff419cfbb5bb5a9e4f8a9fa6e6144b14eacb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MTU4YzVhNjg3YTAzMDdlN2ZmNmU3OWVhMGUzNTc4MTBkMzg0MDc5ZjY3YjA0NzY1ZDA5MmUwMGQ0ODBlMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZDgwZWNjOWQ0MmYzMTU5ODMwNDVhNjgwMGYxYzBmYzYwZmU0MWM1NWYzMDlkOTRkMzNjYTI3NDQ4NDVhNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMGM3MmIyNGM4MjM5MTU4MmI0OTc2ZmY3MDM5ZGJhYWE0YmM3ZjNkNjRmN2YwNzFlNThkZDdjZTIyM2VlYmYifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/006-intervention-tables.sql#L115-L125",
+          "version": "repo-lines-v1:sha256:d029c29e46710431addbc14e6a56814986eac66e53de3b5612d0b3a732f9db0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNWI3MjUzMmYwYWMyZmY3OTE0ZDU5NjM0MTY4MDcwNDdjMmU4Njc1NDIzNmIxYjcyMzA4YmY3ZmIyZWEwNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZThmMmYxNTg3ZWIwNTdhM2E0MDEwY2RmNTRjOWE4OWUzYTE2ODA1NDI2OTc2ZGM2YjkzZTJkNzY3ZjMzYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNjVmMjc0YzNkOWRhNDM2YTI1YTZkZTBhY2IyZTdmYTY0NmY3ZDE4NDc2YThmMmQzZmMyZjA4MTcxYzkyMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbcedfc77faa4451b9fd2db47f5b73da",
+      "statement": "Migrations seed the students, interventions, programs, schools tools and role grants (Administrator all; Teacher and Nurse students and interventions; Counselor and Specialist also programs), ten default programs, sample schools and navigation items; no action uses the schools tool.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/008-intervention-data.sql",
+          "version": "repo-file-v1:sha256:f384b73899dcffc6d252f14e2054e9a68bcc875373985c3980fb76fa1416e104"
+        },
+        {
+          "resource": "repo://infra/database/schema/009-intervention-tools.sql",
+          "version": "repo-file-v1:sha256:831732961487ffa33c7e53fd40c31a914cde75146dbc82ce0aee3310f13b0d93"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:297901047546f0997ab1f983237e0b58351c14a93712365eccf6c655f15b0a99",
+  "claims": [
+    {
+      "id": "claim_3c7378425f174b9284443983c0157142",
+      "statement": "amplify.yml installs Bun 1.4.5 via npm under Node 20, runs bun install --frozen-lockfile, writes variables matching ^AUTH_|^NEXT_PUBLIC_|^RDS_|^SQL_|^S3_|^NODE_ENV into .env before bun run build, and publishes .next with security headers (X-Frame-Options, X-Content-Type-Options) and no-store caching on /api/*.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml",
+          "version": "repo-file-v1:sha256:d9aa3aa56666d28718522399665392a8f5c410dd7db81c365781ca009a7a4010"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee385024ba9543859e1ccb9dad0450c3",
+      "statement": "FrontendStack embeds its own inline Amplify buildSpec that writes only AUTH_, NEXT_PUBLIC_, RDS_ and SQL_ variables to .env and omits S3_/NODE_ENV, Node selection and custom headers, so it differs from the repo-level amplify.yml and the two must be kept aligned.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml",
+          "version": "repo-file-v1:sha256:d9aa3aa56666d28718522399665392a8f5c410dd7db81c365781ca009a7a4010"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts#L20-L60",
+          "version": "repo-lines-v1:sha256:bd04408e65eb645106c8e422aa531aaff3e5e3f3d95df951988d37f36daa4b06:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiODZlMWIzMjAzYmVjYTU2MWQxYWM5YjNkZWE1YmYxZjk5NTUzMzc5YzhiM2EzMWUwYzBhN2FiYmI2Mjg0OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlODEyYzkwOTVkMzQzM2UzNzhlMjNkNTcwZjA4YTM5YWNlYzEzYzM2Y2FlOWQyOTNiYWViNGI3MWRmOWFiYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMTU1ZTZlOTZlMmVmYWIzMzMyMDJlYjZiMDJhNGE3NjNjMDc2ZmViNTM4MzUwNzJlMzI5MDRhN2U4ZTQwM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWRhYjAzNjI1MjA1MGE3YWU3MmQwZGEyNWZmNTEwYjBmNjQxMWUwOTgyZmQ4ZmNiMjhkZDBmYjZjMTA3MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2a22e1ee06c4fa698906617c243033d",
+      "statement": "FrontendStack creates an Amplify WEB_COMPUTE app plus an SSR compute role and a service role, both with rds-data and Secrets Manager permissions, attaches them via an AwsCustomResource calling Amplify updateApp, creates a WAF web ACL that is not associated with CloudFront in CDK, and leaves GitHub repo connection and domain association to manual Amplify console steps. It is only instantiated when the baseDomain context is provided.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/infra.ts#L84-L108",
+          "version": "repo-lines-v1:sha256:3eaa8ddeee59e090d74ec33004459f1b9e91094ffafa21b17d72d42b9dbde360:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTg4N2JiNGUyMTY5NjBkODExZTA1YTU4NjFiYTcwNDJhYjEwMGMwMzQ0OGZhNmFjYjU2NGE1MDEwYTNmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNWU5ODkwNDY1Y2M1MTcxMTkwZDE0ZmFiMzVhOWM2OTQyNzdiZmYzMjA3ZDE2OWM2NDU4Yjg2YWNmMTg3YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNDFmMWY2NDIyNjgwNGRhMzc2OGI0YmM2NjU2Mjg3ZWViZjQxZjJhM2I2Mzg3MzBkNmJjZmMyZmM0Y2U2YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkM2EzMGFjNDJmNWYxOGE3NWFkZGIxNTE3OWM2MzJkZjU5YzNjOGJlZjMyOWU2OTBhNzBkY2JkNzFiZjNkNTYifQ"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts",
+          "version": "repo-file-v1:sha256:52366d27c8c704aefe2502ffd3d5a5959e332ae170e7c0373d656c8dc69df4f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_abcab4092b8a45d6a3f0f099d2c8831b",
+      "statement": "The app obtains AWS credentials through the SDK provider chain (fromNodeProviderChain) and resolves region as AWS_REGION, then AWS_DEFAULT_REGION, then NEXT_PUBLIC_AWS_REGION, with the RDS clients falling back to us-east-1; on Amplify the runtime credentials come from the SSR compute role.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts#L78-L105",
+          "version": "repo-lines-v1:sha256:dcc46bf454fcba8ddcc75b5aeb687222a000b998c9622b3fac7f3539088730a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNTcwZGUzZjJiNGFkNjk0NzljMjc3MzIwNGNmYzBjNThkNjFlNjI4NDJiOWY5ZmVlMTVlZjQwNzQ1NDJiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwOWEzMDc5YzQxMmY0YWYwNDM3ZDI3M2ZiMjUzMzBlYzhjZDNkZTlkYzMyYTg3MmMxZmMwNGFhNzA5YWE3YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNjA1ODI0ZjQ3YzJkZDUzODExMDNjOTUwY2JjYWNiNGZjNWRiNjAyZmNlNmJmZDQ1MmQxNGQwMzk3OTJkOTYifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L40-L62",
+          "version": "repo-lines-v1:sha256:ea894cd26ac9658a8a5d3c6cf192f8f4293faa13d4c0f085fd9271c7ecdbd7ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMWVhNTNiNzBkMGFmYzQ0MDJiYTQ4MmRkMzk0ZmE1YzliNWQ3N2UwZTg4ZmMyYWZkOWUzZGJjYzVmNGVlNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzODU4YmYyMWY2MzA3YTkzMTZmODI0NTJlNTY2ZmNjN2Y1OTkyNGQyODFkYmVjMzRmMzQyMjE5M2VkMmY2MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNjk3YmMxZWU1YTI5YTM0OGVlYzU2MGU4OTBjODI2MDk0NzQxZTBlMmYyMjhlMDY1MjA5NTc5MWU0MzhlNWUifQ"
+        },
+        {
+          "resource": "repo://lib/db/drizzle-client.ts#L9-L35",
+          "version": "repo-lines-v1:sha256:733ff433b8ac6c99c271687bfb94c76e11af0fce4a260d28540c52e2e77f9937:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MGYxM2Q1N2RlNjI3NzZiNTY5NGYyMjgwMzVhYmY1Y2U2ODBiMDE2ZjY5ZjQxMWZjOGUwMDRiMjM1OGY5YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyY2JjNDVmNzBjMjg1YTMyOGVhYWZiZmViMWM2NzFkNzNmZmZmMjM2NjcyYTJkYTlmMzlmMTVhZDJlNWVmNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNjBjNjlkMTQyZWZiN2E3YWFlZGNjMzM4NDU2YWE3ZmY3OWFlYzM4YjFiZmI1MTU3YzUzMGNjYTQ2ODY5NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZTNmYmU1YWE2NTZmOGRiNjA2M2MzMjE5NmRhODZlMGY2ZmVmZTdkNTc1YWE2YmI2ODBiZmJjN2I2YWIzZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cfe348a18be482789f17cc04e216dd6",
+      "statement": "getDb() in the Drizzle client requires RDS_RESOURCE_ARN, RDS_SECRET_ARN (validated against an ARN pattern) and RDS_DATABASE_NAME, while /api/health's required-variable list omits RDS_DATABASE_NAME and the older Data API adapter tolerates it being unset, so health can report healthy while Drizzle paths and /api/db/test-connection fail.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.ts#L82-L100",
+          "version": "repo-lines-v1:sha256:b0d2ca75be01b42376399fcd097bf311f80270353d32c1dd3e390d4e0d28a76b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhY2ZkYWU1NGQzYzdkM2YwYmFlYmZiYzUxMWFmZDdhMmEzMGFmMTE3ZDdhOGQzY2ZhN2YwMmU2NDg3ZGQxODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YjZlYjkzZTA1ZjY2YzMxMzE0Y2QxYzEwYmE0OThlYjA1OWM3Njk2MWFhYTVmNzlmYWJhNzQ0Yzk5NTE4YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiN2Q2MWRjYjBhYWZhZmQ2OGU3YTMyMzYxODQ0YTMzNjY4NTQ2OTU5YTdkOWQ0ZGZhYTk0M2YwZjdlZjczYzYifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L66-L116",
+          "version": "repo-lines-v1:sha256:75bda006fb11eebe980dfbd5549726961be3ccd7edba1d35fc148c17ed0271ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNjk3YmMxZWU1YTI5YTM0OGVlYzU2MGU4OTBjODI2MDk0NzQxZTBlMmYyMjhlMDY1MjA5NTc5MWU0MzhlNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MjNmMmFmNjY4NjM5NTFjNWEzNGI1NzAxNzMzMWY1ZWNhZmRjMGE5OTg1NWRjMWVjYWJmMTUxYWNlNzA1ZmIifQ"
+        },
+        {
+          "resource": "repo://lib/db/drizzle-client.ts#L38-L100",
+          "version": "repo-lines-v1:sha256:71538fcce95d5ee39d20eaf8d3eb6f2835d731616c65c1f1111125687ec07163:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYzNlNzU3NGY1OWY0ZDg5MGUxMGFlYjVjYmFmNTA3MGJhM2ZiY2MyOWYyNzk5MmMzNmRjOTQ3MmJjMjFkZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMzQ1YjI2MDhkZDFiNzQ4ZTc3ZDhkYjllMDViZTE2YWI5MDMyYzAxNzYyNzE2MDYyZDMwYjc0YzE0ZDBiMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExZDQyMmVmZTViMWU4YTIxYmNmMTRiNzUxZDM3YTcwMmE0ZmQyYTdmZTYwMjJkNjkzNjc2ZDY4ZGY1NGJlMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90a66af330554146b85391a234fdf330",
+      "statement": "lib/env-validation.ts defines the app's list of required and optional environment variables (including RDS_DATABASE_NAME and S3_BUCKET_NAME) but requireValidEnv is not called by other code, so missing variables surface lazily at the first failing auth or database call rather than at startup.",
+      "evidence": [
+        {
+          "resource": "repo://lib/env-validation.ts",
+          "version": "repo-file-v1:sha256:02f84c2b8b7e8c502e5ef6c838d8a6ad29b843ca26406a0c82f308a019d2d810"
+        }
+      ]
+    },
+    {
+      "id": "claim_01436f30ea2b4fbf89ed00877b0510af",
+      "statement": "The Cognito web client's callback and logout URLs are fixed at CDK time by getCallbackAndLogoutUrls (localhost plus dev-jocularkangaroo.<domain> for dev, prod.<baseDomain> for prod, placeholder.example.com without baseDomain), and the app's AUTH_URL must match them: auth.ts builds redirect_uri as ${AUTH_URL}/api/auth/callback/cognito.",
+      "evidence": [
+        {
+          "resource": "repo://auth.ts#L5-L25",
+          "version": "repo-lines-v1:sha256:e666bafd3c0645953381d1f48dc78626c1e81b29cbf921d8bc61038e89bd8128:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTNiNTllNjE0Y2Y3OGIyOTA0ODhiYjAxOTA4YzNjMDA3Y2E2ZTIxZjc1N2FjNmFlMWY5MTNmNmQ5MmE3MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZTFmMTQ2NzI3MGJhMGU2YWVkMjI2MTI5OWQ2NmIyZWU5ZDE0ZWFjZjBiNWZmZjgxYWMwNGFjN2Q0NzljNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1MWZmZGFlMjNhZWMwYzkxZWJkMWQ3OGRkNGZiOGQ3MWY3NDU1OGNmZTRkNjJkNzNkYzQ1NDJkMGQ5MTYzMGYifQ"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts#L19-L60",
+          "version": "repo-lines-v1:sha256:297af85a9e473238cc1d4fc20de9077b0bfe4e68403d86c1b61487e616d44245:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjc0YTc5NTJhNGY2MDFjZGJiN2RkMWZlYmRjYTYzZDk2NjQwYTA3ZGIxZjhkMTIwNGI4ZTdmNmE2MTFlNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYTAyYjc0NmM2YTA0MWUxY2ZmZDY1Y2ZjMDc2MWNiYmYyMjM5Yjc2OTVmNWI1OGU2NmYxNjliYzg4Y2EyNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmM2JjZjFiYjhlMmUxMTljYzA4YTIzZWJiMTRlMWFlNWJhYjM4NDg5YzY4OGJkM2ZmNmZhODYxYjk1NGYzYTUifQ"
+        },
+        {
+          "resource": "repo://infra/lib/auth-stack.ts#L58-L74",
+          "version": "repo-lines-v1:sha256:0962262e6808b4d2de7b385f1cf5925488f806b5246a0328a752c5bfb4650e9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MWNiNTljOWFlY2Y4YWE4NzI1Y2U2NWUwYzM4YTM3MDJjZTg1MjEzMDA4ZmYyYmRlYjUzMWI2NzEwMDk1YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhN2I3ODRlYjM0NGJmYWE0NTVmYmRhYmNiYjdkNjE2NjQxNjVhM2I3ZmM5YTlkMTViZDdjOThkMzczNzVlODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MWQ0ZDVlNWFhZDhjMzhiODcwNDBmZjY3OTcxNzljMGFjMjQ3OTBhZDQ4ZGMwMTg0NWVhY2YzZTQzMTFkYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYWUwMTllYzEyOWZlOWYyMWM1ODRhMDg4OGVhODEzODRhMDMzN2Y3OTE4NDRlNGQ4NTQyNTUyODRmYzAxMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2048fbdce064986b526113ebb7cf229",
+      "statement": "The federated sign-out route redirects to https://${NEXT_PUBLIC_COGNITO_DOMAIN}/logout with logout_uri set to AUTH_URL plus a trailing slash (matching the CDK-registered logout URL), treating NEXT_PUBLIC_COGNITO_DOMAIN as a hostname without scheme; if the domain or client id is missing it just redirects to the base URL.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/auth/federated-signout/route.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:47170da148c1eb8f1e8184470fb0b8cf26934e51904481307185cfb4f15d1b69:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzZhNTk0Nzk5MWMxYzc4OTI4MTQxMjZiMGNjNjBjMGNhN2ExYThiYjYwZTI1MmQ2NmNjNTcwYWY2OGEyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjg1MzQ1Mjg3YTg2YWQ2N2MzMmRkOWUzOGFjNDM1NTRlN2Q4ZDgwN2E1ZTM0ZDE0MzFjZDBjNDg0ODMzMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMTJjM2RlNjRiODM4NDRkMjhlMTZmMGRjODhlODllZWUxYTlmNmM4N2NjYzAxYjhmYTgwNzQ4ZWJkMWFhZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c28cbb7123e244c7813b07441a2b8df6",
+      "statement": "GET /api/ping returns 200 'pong' with no dependency checks, and both /api/ping and /api/health are in the middleware PUBLIC_PATHS so they are reachable without a session.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts#L64-L71",
+          "version": "repo-lines-v1:sha256:3e82d56ca7fb228d1cf54ca0113b365e143cd20d04056e1707919b6bb65099ca:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJhOGYzYzQ1YjU5ZDA4YWQxMTk2MDM4MDA2M2NkOWYyZWY3ODBhNmQ1NmQwZGE2NzY0NTcxOGZjN2FkMDg2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/api/ping/route.ts",
+          "version": "repo-file-v1:sha256:400dce27ac135d0ddaa130cd6e389dc2caa2e8b74f4d821afce6deaf48f4c6c8"
+        },
+        {
+          "resource": "repo://middleware.ts#L5-L16",
+          "version": "repo-lines-v1:sha256:511cacb750b83039b33347aaa58e2f7c732c9ef7b06b99ebc643e67ab101171e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MGZmMGQ3ZmIwNDFhNzQxZTlmNTEwMDZjOTJmZjhkZGYxODlkNTMyNzZlNTlhZDlhYzg5NTdhN2VjMzU0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNWQ1MzhlODk3YTRkNWM0NjljODBhODVhMTk2ZTJlODQ3NDgxYWYyMTlkM2M4ZGU2OTU0ZDA3MDU2YzMyMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhZDU2MmNhODhhNGQyMmJlNDQ2MTVlMDgwMzM0N2YwZTg4Y2ZlZmU0OTQwNWQxYWQ3NjE3MzI3YTBhMTg0N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjY2E0MDAzMTRiNTQwMTgwMzc3Y2EwOGFjMjk1YmMwZWZhYWE4ZGYwOTNhNzMxODg4YTIzYTUzNmU2ZjdkMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfa5854c39fb4360ae5a8c5bc6b6915f",
+      "statement": "GET /api/health runs environment, authentication and database checks, returns 200 only if all are healthy and otherwise 503 with diagnostics hints and a deployment checklist, sets no-store caching, and only includes stack traces in database errors outside production.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.ts",
+          "version": "repo-file-v1:sha256:35d9aafa2ba8689f295744508d226a0d3b5e666bccab8b8f60a9534ee9d545a6"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L871-L926",
+          "version": "repo-lines-v1:sha256:4a671af91e5bda7480e865a299a8cac517b10e594479a420e3c386fb0d16fb1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NzIxYWVhOTQ1YTMzN2RkZjk5ZmU5YWQwZTNjNjRlZTlkNWQ5NjczYWE4NmY0NTEwNWY4NWE2Nzk5MDQ0YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25a618d7a2234299a123f4d53c8e1f2d",
+      "statement": "GET /api/db/test-connection requires a session (401 otherwise), runs testDrizzleConnection (SELECT 1, NOW() via the Drizzle Data API client) and returns 200 with the result or 500 with the error message; it is not in the public paths list.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/db/test-connection/route.ts",
+          "version": "repo-file-v1:sha256:879df92365ad271e67cd84f466bd48162dea85d99ecdc165cce6e5edf06019a3"
+        },
+        {
+          "resource": "repo://lib/db/drizzle-client.ts#L124-L158",
+          "version": "repo-lines-v1:sha256:35ba8b21b2e5c9daa6814576ba917837a8f1fecb364cb29b2004c99ea2dac6ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMWNlYTMxNjhmOTIwZWU4NjI4YWE2ODRiOTg2MmYyMzRmMjliNjE5YWJjZDAyNTEyMWFmYTBkMWI1OWFkYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYjViOTExNzhkNDdiODk4M2NjMDY3MzBlNmRkNWY5MzgwODlmNGZjODk2MTM5NTI0ZjMzMjRiNjJiZDlhMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3MDIzOWM4Y2NmYmM1OGJlODQxNDcxN2FiYzJiM2Q4MTRjNjY1NTUxMDQ5MmE3Y2U0ZmQ4NTQxMzUyYmYwZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MjA2NTg1NmQ2ZjkzY2JjNTY3MmEzNDExYzM1MDRlM2EyNDdmOGEwYmRkNDY0Yzk3NDJlYmJjYzk2NjA3Y2IifQ"
+        },
+        {
+          "resource": "repo://middleware.ts#L5-L16",
+          "version": "repo-lines-v1:sha256:511cacb750b83039b33347aaa58e2f7c732c9ef7b06b99ebc643e67ab101171e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MGZmMGQ3ZmIwNDFhNzQxZTlmNTEwMDZjOTJmZjhkZGYxODlkNTMyNzZlNTlhZDlhYzg5NTdhN2VjMzU0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNWQ1MzhlODk3YTRkNWM0NjljODBhODVhMTk2ZTJlODQ3NDgxYWYyMTlkM2M4ZGU2OTU0ZDA3MDU2YzMyMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhZDU2MmNhODhhNGQyMmJlNDQ2MTVlMDgwMzM0N2YwZTg4Y2ZlZmU0OTQwNWQxYWQ3NjE3MzI3YTBhMTg0N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjY2E0MDAzMTRiNTQwMTgwMzc3Y2EwOGFjMjk1YmMwZWZhYWE4ZGYwOTNhNzMxODg4YTIzYTUzNmU2ZjdkMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_251a69575ef84a27ba94d6249f1d2ced",
+      "statement": "The docs/DEPLOYMENT.md, docs/JOCKULAR_DEPLOYMENT.md and infra/README.md guides have drifted from the code: they use the JockularKangaroo spelling for stack ids, reference VPC/Amplify stacks, NEXTAUTH_* variables and a db:migrate:prod script that do not exist, whereas the CDK app defines JocularKangaroo-Database/Auth/Storage/Frontend stacks and package.json only has Drizzle db scripts.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DEPLOYMENT.md",
+          "version": "repo-file-v1:sha256:6d86f54f8e2a9e9e5551bfcce5692891ca10f959d653789e2f8073439dac59c5"
+        },
+        {
+          "resource": "repo://docs/JOCKULAR_DEPLOYMENT.md",
+          "version": "repo-file-v1:sha256:a5c3520d3c13872430d52cfe86bcf93d470db72fb51c3cde317b57df0bc67169"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts",
+          "version": "repo-file-v1:sha256:565449b7f4b4c9a215f0c8c87551955b2fadec44d0237693c961c809ff403dce"
+        },
+        {
+          "resource": "repo://package.json#L5-L22",
+          "version": "repo-lines-v1:sha256:61392c33d045df646cbec66be5f3ae3714c86ceae7ba21e76d95e46db08ba69d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZmE2YjdjN2FkYzExY2UwOThhNGE5Y2Y3NTJlYmQ4NWRkM2U1OGFjMGY4ZTgwNGQ5MzI5Y2FmOWI0YWJmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YTYyNjkzZmU5NTdjZWQyMWNlNWFiOGM3NWU4ZDMwOGZiNmMwMjRhNDI4ZGUzZWQyNzQ2ZDg4YWYyMWFjMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4ZjdlMWVkZGQxOGY2OGMxZDA0Mjk1YjIyMWMwZGQ4OWEyYjQwMzZjNTQxMzYyNDRmY2M3NjYzNzRjMzJjMTQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}
