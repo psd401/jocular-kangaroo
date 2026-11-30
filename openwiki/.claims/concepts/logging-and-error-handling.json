@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c0d2e5469340dd9db14013194cbe308831f4475a626ef8bcf082bd7145c20492",
+  "claims": [
+    {
+      "id": "claim_0d585e84d8ef4b97b84b42133d3eb538",
+      "statement": "lib/logger.ts exports a single Winston logger writing to Console; format and level depend on NODE_ENV: production emits JSON lines at info (with environment, APP_VERSION, AWS_REGION, stack), development emits colorized pretty logs at debug, and test only logs errors.",
+      "evidence": [
+        {
+          "resource": "repo://lib/logger.ts#L72-L150",
+          "version": "repo-lines-v1:sha256:7fb5bc0ea2c717514f22bba3f86abf47a6da8798d6bc0db1829dbefe78c0154b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZTE3ZWNlNWMzOGRhNzFjMjQyMzhkMzJmOGIzZDE4OWY0ZTQzMWQxNzcwZjQ5NmZjZGYwZTNiMDJhOGE0MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YmEwMzFmZjE2MmIyMjZhYjUwYTJjMzhkODc5NTNiZTE4NDczNzEwMzlkMmFiZWRmMDdlZmU4MThjNGJmNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0M2ViN2Y0Y2Y0NTlmOWZlZDk1YzgzYjJhMTgwODk5NTk1MTQ3Mzg2MWY4OGMwY2M0ZGZlYWM4NDJkZDdjMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwY2RlMTBkMjRkNzdmNjk1NTE4NDFkNmRiNDU1NWI2ODI3ZGJjZjAyMjBmMzdhODMzODJhODcwOGNmNDQ1NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06b5d56608364a55a6b190d16f7a8d0f",
+      "statement": "Request context is propagated through AsyncLocalStorage (withLogContext, setLogContext, getLogContext) and merged automatically into every log line; createLogger(context) returns a logger whose info/warn/error/debug merge ambient context, bound context and per-call meta.",
+      "evidence": [
+        {
+          "resource": "repo://lib/logger.ts#L150-L205",
+          "version": "repo-lines-v1:sha256:f6c060107497ab197a0158fbecab2371664d354028655b8ab21367122539bb5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YmEwMzFmZjE2MmIyMjZhYjUwYTJjMzhkODc5NTNiZTE4NDczNzEwMzlkMmFiZWRmMDdlZmU4MThjNGJmNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMjZmOTNjNGFiMTllM2YzZDcyYTQzY2UyYTJhZGIwMDc3N2NkM2Y4OGYxYmNjODA2MDYyMmI4YTgxZWEyOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlOGUwOGFlNjljNTBjZDY0ZGYxOTc5MjczYTlhMDdmYTNhYzA5ZmNhMDM1OGFhOGNkNWFlMWY0YjMxNzU3NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNjYzNGZiNDVhYzIzYmZmZWUwZWUzYTE2YWNkYWZmYjAwNzZhNTZiNTlkZTNmMjkzZWI4MzM0M2QyNmJmZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_605200d30bd04eac8c0f247354c5def5",
+      "statement": "Sensitive-data filtering (filterSensitiveData, exposed as sanitizeForLogging) runs on all log output: regex-redacts password/token/api key/secret/bearer/cognito sub text, masks emails to ***@domain, and replaces values of keys containing password/token/secret/apikey with [REDACTED]. It is pattern-based.",
+      "evidence": [
+        {
+          "resource": "repo://lib/logger.ts#L205-L215",
+          "version": "repo-lines-v1:sha256:ba4ce039ec8d356e2fee2bd5289a8a9d8832ba3c710d89154cce4148d1d21d45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMjZmOTNjNGFiMTllM2YzZDcyYTQzY2UyYTJhZGIwMDc3N2NkM2Y4OGYxYmNjODA2MDYyMmI4YTgxZWEyOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNzM2MmEwZGM0MDM0NWJiMjczNDIzN2RiYWMzY2FlYTg5Y2JlYzk2ZThiNzY5MzhlODBkMzdkYzcwNzYxYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNjgyNjhjYTNiYzVlMjYxYmY5MGRiN2EwZDQ2ZWEzNGFjMzk0ZTYwY2VkNjQ3NGQwNjM5NmQ2NDMwMDVhMmIifQ"
+        },
+        {
+          "resource": "repo://lib/logger.ts#L33-L90",
+          "version": "repo-lines-v1:sha256:008a955b1e5146ae3ff9ba91fca69da48a82801be8a8e991cd96ff249a3c7d26:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MWI4MzY1ZGUwMTgyMDZiNWNiNmY3NjhhMzcwY2FmYWMyNDQ5OGMzYzViMDA5Y2FmODM5MzZkNDQwYTBhY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOTAwYTA3MGM1MGU5ODQ1YTA1ZWM1YmM4Y2FhZjY3MmMwZGNkNjBlMjFkYTBiNDQ4OGQ4YmIzNWZhNDRjMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYTBiNDE4MjUxOGU4MjQxOTkxMjc3YzQ1NWM0NmVjNTY4OTg1OTJmYzEwZTBlYmE4ZDdkZGQ0NWY4YTI1NzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0210b23a76df4905995168ca6e0a3464",
+      "statement": "generateRequestId returns a 10-char nanoid and startTimer(operation) returns a function that logs 'Performance: <operation>' with elapsed duration in ms when called.",
+      "evidence": [
+        {
+          "resource": "repo://lib/logger.ts#L150-L160",
+          "version": "repo-lines-v1:sha256:71543c16365b466759ccfef256b72c384b93d37d12caee6697911bc93e51dd9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YmEwMzFmZjE2MmIyMjZhYjUwYTJjMzhkODc5NTNiZTE4NDczNzEwMzlkMmFiZWRmMDdlZmU4MThjNGJmNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlOGUwOGFlNjljNTBjZDY0ZGYxOTc5MjczYTlhMDdmYTNhYzA5ZmNhMDM1OGFhOGNkNWFlMWY0YjMxNzU3NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZjA1OTFlMTg0NzJjMDk5NmU0YzUwNWFjNDZmMjMyMWI3NDY4ZDYzMWI5NDhkZjBkZDRiZjIxY2Q0ZTVkMGIifQ"
+        },
+        {
+          "resource": "repo://lib/logger.ts#L215-L245",
+          "version": "repo-lines-v1:sha256:012c2a11044683cfbf2a91e0d3fc3ba651c28ed8e170d55399a54ca0ff6c508e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NWFlZDQ0OWUxZmFkYTEwNGI0ZmE1NDFkMzU5MzgwYzQ3Y2VkMWJhNzZhY2EzNTFkZWI4ZWI1OGIyZjBkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5MTVjNjU1OWFlYmEyYzEwYWYyYzE3ZTAzMjJmODhhNzFlNDkxNDczNzgzZTcwMDNkM2Y2ZGJhYTY3NDA2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlY2FlOTI3MmNiMTBlOWYwNGM3ZmZjNjNkNWFhNWE0YjJkNzBhNzAzOWRmZDBiYmNhNjhhMTZjYzQwZmMwNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_771c1a6987ac4f98b7673ff2c86642a5",
+      "statement": "handleError in lib/error-utils.ts logs according to error type (AppError by ErrorLevel, with FATAL logged via logger.error with a FATAL: prefix; plain Error and unknown values via logger.error) and always returns an ActionState failure with the generic user message, attaching the raw error only when includeErrorInResponse is set; createError builds AppError with code, level, details and cause.",
+      "evidence": [
+        {
+          "resource": "repo://lib/error-utils.ts",
+          "version": "repo-file-v1:sha256:eb970ace5ebf6dfb74db82ba15c0019d24b611101af8f4d87a4a194cd5584e52"
+        },
+        {
+          "resource": "repo://types/actions-types.ts",
+          "version": "repo-file-v1:sha256:1aa5f0eacab2ff9842374360660246da5fa2bbeffc58a02648786b74a41ed912"
+        }
+      ]
+    },
+    {
+      "id": "claim_c050e27f69844ee393cbe69d5086fe43",
+      "statement": "withErrorHandling in lib/api-utils.ts reuses handleError for API routes, includes the raw error only in development, and maps error.code (UNAUTHORIZED, FORBIDDEN, NOT_FOUND, VALIDATION, CONFLICT) to HTTP 401/403/404/400/409, defaulting to 500, by checking the code property rather than instanceof.",
+      "evidence": [
+        {
+          "resource": "repo://lib/api-utils.ts#L1-L55",
+          "version": "repo-lines-v1:sha256:891807ad46c9345d279f796a83b833262cfffa1b758da9f3333f06a5be53b8a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1OTQzYjdiYWZiNjY0ODY4YjQ1YTY2MWMxYjc2OGFiYTQ4NWU2Yjk1NDc2ZjQwN2RhZmJlOTcyMmQxNmUxMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e05a9a4dd43a45cb8769a8ece03df7aa",
+      "statement": "eslint.config.mjs registers the local logging plugin and applies path-scoped rules: no-console everywhere, logging/* rules (no-console-in-server, require-request-id, require-timer, require-logger-in-server-actions, no-generic-error-messages as errors; use-error-factories as warn) on actions/ and app/api/, console.error allowed in components/ and lib/hooks/, and no-console off for lib/env-validation.ts and middleware.ts for Edge Runtime.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L26-L94",
+          "version": "repo-lines-v1:sha256:a1b50513f4c3044467302f53cc305ca831b392c8031cfa430cc446ae51434599:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNzk5OGE4MWRjZmQwOThjYTdkMWI0Y2ZmNTlhYmFkNDA1ZjMxZmFkMTViOTlhMmJkYzFmNmE1ZTJlNWMxOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDQ1YmE2NmI5MjU5MDExYzZlNzNlZWM3YjlhOWE5NWNhZmFhOTgyMjYxNjMzNGU2MGNhMzk1NzkwODYxMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNDllNDVkNjEyNTAwZWY2NmI0NTNjNzY2Mjc1MzliNmZlMmI4ZTgwYTUxMTVkMTAxZjIxMDEyZmU4OGUwMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee21157167e24b468e0980e73500ada8",
+      "statement": "The plugin's require-request-id rule requires server actions and API route files to import and call generateRequestId, exempting files that use withErrorHandling or createAuthHandlers and NextAuth routes; require-timer flags imported-but-uncalled startTimer or an uncalled timer; require-logger-in-server-actions requires importing and calling createLogger.",
+      "evidence": [
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L370-L430",
+          "version": "repo-lines-v1:sha256:036f663dd3f752f55e319d3d914c75bd87573114ef7300eb73213a17a7da9853:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNzgyOThlNWMzZWQxYjU0MWJiMjc0MDUwODY3ZjczYjA0NTI0MmZiMWExNTUyYmI2ZjBkYTE4ZDA1ZmQ1YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3Mzg0ZmVkNjM0ZGM3ZDcyZTBiYzRjNjNjNjk3Zjg4NTBhOTI1ZTBlMWRmMmExNTk1NWM3MDMwNzMxODRiYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ODg3NjFkNjhmNTQzODljMDBkYjc3OWUyMmU2ZWMxNGIxODVjYjcyNTBiMGQxMGQyMzlhYjA1ODY4NWNhZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwM2Q4YWQ0OTczY2FmZDJkMDY4NTc3ZDk1N2I5NjM4OWFmNDU1N2RjYmNmMjJmNTAyMWIxNTRhNWM5YWU0YmEifQ"
+        },
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L70-L215",
+          "version": "repo-lines-v1:sha256:44f9a169ff859e86c3a207be580560909ec3c7c4a0d2a235834c0a1b6d300c85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NTIyYzQyY2QxOWM2ZDAzZDgwOGM0NTI3MjA1NTI4MjViN2VhMWM1YjQ5MWIyMTg1MTFjYWM3NDE1Y2Y5ZDliIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZTEyZDJhZDI5NmU0ZmIxOGM5MDA5NDA1Yjc5NjkxYTZhNGRiNzM2NDk2NGNjYjBlYTIxZWY5MjY0NWIxYTAyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYTUxMmQ0MzJlZjhlYmU3YWJmOWJiYTdiYmNiZmIxZmQyNjY5MTEzMGZmZDJiYTY1NWRiMTk2ZmM3OTgyMzA0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_589620fbc5684ceaba2ba410c54931e3",
+      "statement": "no-console-in-server applies only under /actions/, /app/api/, /lib/db/ and /lib/auth/, skipping tests and env-validation.ts; no-generic-error-messages flags generic literals only when used as a message property or handleError argument.",
+      "evidence": [
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L18-L60",
+          "version": "repo-lines-v1:sha256:be7b813487bdefe2170928386ce73d0af5182e06ec8bdce1f28e10a3e6fdcea1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZTU0NGFhMzUzOGJlMTgzNDUzODdmNmZiMzE3YTlkMTBjZDllNTUyYzgyNmJmMzRhNmE0ZGYzZWU0ZmE5NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzEwZGY2YjY3ODRkYTYzMzk2OTdjNmNjNzI1Mzk4NWFkMTA2NGE3ZmUwNzc1NDU0NThjOTllMGQwMWM5MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNDhhNDhmOWMwMzgzMjMwYzNkMWVmMjUwZWJmYzgzYWViMzQzYjc2Mjk5YTNjNzhhNjYwZjM5YmU4ZjA1YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNWVlMzM2NWY5MzU4ZTEwNjFlYjE2ZjZlMDllZTQ4NGU1NzEyN2RkNzY5MGNlOWM5MzQxYjllNTY1YjBhNzMifQ"
+        },
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L252-L315",
+          "version": "repo-lines-v1:sha256:cc868cc0008b39f33f2fc63469c2f615eaa8ab5b00144a1f52c034e80a9fe3aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMzBmMjVjMzNlY2NmZGIyMWU1NzRmYTczY2NkNjdkYjFkY2RhODc5ZWUwOWU4MzllZGU0NTY5MzBhZjVhNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYjIzNDQ3OTg3NmRmNWFmYWQ4YjRmOTJkOGJhYWI0OTJlZGUzYTg5ZjdkZWM0MzU0NTRiNjgxOTY3OGEyY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmYjIzNDQ3OTg3NmRmNWFmYWQ4YjRmOTJkOGJhYWI0OTJlZGUzYTg5ZjdkZWM0MzU0NTRiNjgxOTY3OGEyY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff565010ea3b4e83a39246cbc994fb14",
+      "statement": "The use-error-factories rule suggests ErrorFactories from @/lib/error-utils, but no ErrorFactories export exists in the repository (lib/error-utils.ts provides createError); the eslint.config.mjs header also mentions rules the plugin does not define.",
+      "evidence": [
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L317-L370",
+          "version": "repo-lines-v1:sha256:d32849594bb16df2c37e83ff4e01a53dcec5ce972da1de669e12b9bf5a61f58f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNzgyOThlNWMzZWQxYjU0MWJiMjc0MDUwODY3ZjczYjA0NTI0MmZiMWExNTUyYmI2ZjBkYTE4ZDA1ZmQ1YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMTJkMmFkMjk2ZTRmYjE4YzkwMDk0MDViNzk2OTFhNmE0ZGI3MzY0OTY0Y2NiMGVhMjFlZjkyNjQ1YjFhMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGE4Y2E5NDA2ZDI3ZGM3ZWVlYWNkNDI1YmMwMjVlY2NhZjFiYzgxNzI2MzhkYjVjMDE5YTNiMDRjYjk3MWIifQ"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L1-L22",
+          "version": "repo-lines-v1:sha256:541d1be0ae9d8c08ad67ee7a6a080a86eae08b2557f1f56d5c986651371c77e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NjNjZmUyZWRhMjViZTAyZDQ2MDZiYzBkNmFhZjZkZTc3NTU1MTNhYzE3NjhkMWNkYzNjODAyNjFkZmJhNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNjg1N2MyMTRiMjljNTQ2MzVlMmRmZmYyZTBhNDhhM2E4MmFlNTQ4ZmJiMmU5MjA2YzQ2Yzc5YjE4NzNmNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNDllNDVkNjEyNTAwZWY2NmI0NTNjNzY2Mjc1MzliNmZlMmI4ZTgwYTUxMTVkMTAxZjIxMDEyZmU4OGUwMjUifQ"
+        },
+        {
+          "resource": "repo://lib/error-utils.ts",
+          "version": "repo-file-v1:sha256:eb970ace5ebf6dfb74db82ba15c0019d24b611101af8f4d87a4a194cd5584e52"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fd2428606bf4716a45ad1181af707ea",
+      "statement": "ErrorBoundary (components/error-boundary.tsx) catches render errors, logs them via @/lib/logger, calls an optional onError, and renders a default fallback with reset (stack details only in development) or a custom fallback; useErrorHandler.captureError rethrows during an effect so event/async errors reach the boundary.",
+      "evidence": [
+        {
+          "resource": "repo://components/error-boundary.tsx",
+          "version": "repo-file-v1:sha256:db97956c94d98fd4168518b927fc6dadfce289ef9f8da6515ad08f252945dfca"
+        }
+      ]
+    },
+    {
+      "id": "claim_540a67c421a648d28678f5c6619ce61e",
+      "statement": "lib/rate-limit.ts implements fixed-window, in-memory per-process rate limiting keyed by user:<session.sub> or ip:<first x-forwarded-for>, returning 429 with Retry-After and X-RateLimit-* headers and RATE_LIMIT_EXCEEDED body; withRateLimit adds rate-limit headers to NextResponse results, with presets standard 100, ai 20, auth 10 (skipAuth), upload 5 per minute; expired entries are pruned every 60s.",
+      "evidence": [
+        {
+          "resource": "repo://lib/rate-limit.ts",
+          "version": "repo-file-v1:sha256:6f6d1ed8c55024a2b0f477abe49f6dacdb10b289ae75471195a404d5cb38a1ac"
+        }
+      ]
+    },
+    {
+      "id": "claim_95ffac1326d14e5aa66d76fe74a188a7",
+      "statement": "No source file in the repository currently imports @/lib/rate-limit, so the limiter is defined but not wired into any route.",
+      "evidence": [
+        {
+          "resource": "repo://lib/rate-limit.ts",
+          "version": "repo-file-v1:sha256:6f6d1ed8c55024a2b0f477abe49f6dacdb10b289ae75471195a404d5cb38a1ac"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

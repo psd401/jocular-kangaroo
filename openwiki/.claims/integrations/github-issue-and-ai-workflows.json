@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b28c25687a3e8e91e329dab3cc27364e6b95c5989c0e38ced9996bd68ad040df",
+  "claims": [
+    {
+      "id": "claim_0ce63e23812d4b9793b611abe3e10025",
+      "statement": "createGithubIssueAction is a server action that reads GITHUB_ISSUE_TOKEN via Settings.getGitHub(), and if absent returns a failure ActionState without calling GitHub; otherwise it POSTs to the hardcoded repo psd401/jocular-kangaroo with the label 'user-submitted' and returns the issue html_url, mapping non-2xx and exceptions to isSuccess:false messages.",
+      "evidence": [
+        {
+          "resource": "repo://actions/create-github-issue-action.ts#L11-L38",
+          "version": "repo-lines-v1:sha256:6adfad46bd2f3cced90f0644241dfaba9169d5b3a404a7b3b92c3b8624d5f69e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YTQ3ZWEyN2MzODc3MmM3MTk1ZjJhOGRiZDRhZjNiNzljM2MyZGRjMjNkM2M4MzQwNTg0ODkwNTlmNGRmNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNzkwMWMyODc2ZmI5MzgxZTQ3ODg1ODYzMDVmNzRiODBjNzk2YzU0MzEzMDFlMjQ2ZGFjOTA5NTdmYzA3MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIifQ"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L131-L134",
+          "version": "repo-lines-v1:sha256:5ccc1da0ec763ff112c6c97dda2719eada26801291b69b91ea3c10f3aee8cff1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc3YjNhMTEyYTA5YmYxYTNhOTBhMDAxMjhiNTRmODgxODNhZjkwNzBhMTA1MTVkYTMyYjE3MjNmNjBkN2JhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE4YjAyNDM3OWI5Y2EzMzg0YWVlZTU3ZWEyNDI3YjQyZDY1OTkzYzUwNWY5NTU5NWRiZjJmMzFjYmE0YWU5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEwYjM2YWE3NGE1OWJjZjRhODgxODU4MzdmNjU4YWZhZjM2NDZlZmYyYmIxNmMzOTI4ZDBlOTMzNWU5NDVkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4051c25f8a7247b6bbf6222ca899633d",
+      "statement": "The global header bug-button popover is the UI entrypoint: it appends debug metadata (page, user agent, platform, screen, timestamp, locale, referrer) to the description before calling createGithubIssueAction and shows a link to the created issue.",
+      "evidence": [
+        {
+          "resource": "repo://components/layout/global-header.tsx#L85-L120",
+          "version": "repo-lines-v1:sha256:5932b44d2879aef151948cb868145041b87be18b939cacc41990a28a7045f989:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYmM1ZTkwNDc2MWVkYTJlNmJiZTQxZTBjODJlMjg3YWY1NGQ4ZjIzYzgzMDQ5ZWM5OTk3MDNmMzM1YWM3MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYTc3Yjg2MGVmNzcyZTdjMDI5NjUyODc0ZDhhZDczMDQ2NWNhOTU2MzZhNzM3NzA1NjUyYzQ1YzQ0MzQwMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2ZDhhMjg2ZDUxY2RjMTE0ODAwNzRmMDE5MWVlM2M5MjYwOWM3ZGUyZWU0Mzg1ZWM2ZThiOTZlYjYwZjhkYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f58d78d4dd84b08a27ed59df6e43982",
+      "statement": "GITHUB_ISSUE_TOKEN is resolved through getSetting, which checks a 5-minute in-memory cache, then the database setting, then falls back to the process environment variable.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/005-initial-data.sql#L31-L31",
+          "version": "repo-lines-v1:sha256:bf8ba5655c357cb921314cc1347904f5f8f95fee06e5bd78879606d655071bf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY4YmE1NjU1YzM1N2NiOTIxMzE0Y2MxMzQ3OTA0ZjVmOGY5NWZlZTA2ZTViZDc4ODc5NjA2ZDY1NTA3MWJmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY4YmE1NjU1YzM1N2NiOTIxMzE0Y2MxMzQ3OTA0ZjVmOGY5NWZlZTA2ZTViZDc4ODc5NjA2ZDY1NTA3MWJmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDllMThhYTc3M2UwMzM1YmU2NDhlM2VlZjUwZmYxZTE2ZjYwOGZlYjQ4ZTAyZTkzZmMyMmQ1M2U0N2EwMjI4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAwMjMwYzgxNTNiODNjMDNkYWUxNmE2NzcwNmM3MWIxMzVmOTIxYTYxYmVlZmUxZjVhNmQyMmNjNTMxOTE1MCJ9"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:08046da94037ffb93072b9e7582e51b5850885267667fc9a294eeac991ceb16d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MzYzYmU2ZGFkZGY4NTE1MzUyMTE5OTgyZGYyN2JiMzJjZTg2YmVjOTMxMzBlODdiZmIwYTlmZThjZGI3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTMwNGZjZDdhOGRkNDUxMWU1YjNlZjYzZTVmMzc4NTZkOTVjMGQzOWM2MWZlZWUxMTg1NjRiOTQyOWI3YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxY2U0N2Y2ZGRmZTkxZDViZGFkYzk4ZjE4NGFkYzgzNTRkNmU4N2E2OTg3NzlkYTI3NjA2OTlmZTRlNTJmMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bc4741d711643f382ead895e9042f37",
+      "statement": "claude-review.yml skips the main claude-review job for dependabot[bot] (which cannot grant id-token: write to the reusable) and instead runs a same-named no-op claude-review-dependabot job so the required 'claude-review / claude-review' check still passes; non-Dependabot reviews pass only BEDROCK_API_KEY to a pinned PSD401/.github reusable.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:a1a8fea504204bf676eec34eeca31f97eee0d47ad40ed642c68d7f1c3b7a20af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTA5OTQ5MTdmMDEyMzc5ODExOGExYWU5MzMwYWIwMGFkZmVjNTdiOTFlN2Q0YjkyZGI4MmE0MzUyYmMwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2de7570f18e400e92c265f4b4ccbec0",
+      "statement": "claude.yml runs anthropics/claude-code-action directly (not via a reusable), authenticated with CLAUDE_CODE_OAUTH_TOKEN, only when an issue comment, PR review comment, PR review, or newly opened/assigned issue title or body contains '@claude'.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude.yml#L1-L51",
+          "version": "repo-lines-v1:sha256:79d59df1b3bb2d4a2cdd78515f1f666935309eaaf2275634615136e521875dc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5b9f336d0d94be2904e88c08da25bfd",
+      "statement": "security-scan.yml delegates to the shared reusable-security-scan.yml with read-only contents permission and runs on pull requests, pushes to main, a Monday 09:00 cron, and manual dispatch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDdmYTJlMzYwYWNjZTBiOWE2YTg3MGE1ODIxNjMwMGNhMzAwZDc0NTUxMzhhNDMzNTI0MjExMDY5MzQ2NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37349ab751ac401393b036663e79933e",
+      "statement": "dependabot-auto-merge.yml enables squash auto-merge only for Dependabot PRs that the shared reusable deems eligible (patch updates to dev dependencies, or patch/minor bumps of PSD401/.github reusable workflows); all other PRs wait for a person and GitHub merges after required checks pass.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L62",
+          "version": "repo-lines-v1:sha256:dc12e4540dc98614287df7f23ec2af046d4b52604284ba9244c5077ff2764b72:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmExMWRlMDExNTc5N2RhYjBmMWY2ZWFiMDExMWE4ZWMzYzIzNDhlZTc1NTM4ZmNlMGE5OGM3M2M1MWVlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzlmYTNjM2RkZGNjN2I1ODE0YTZhZThhZWJmNjBmZDk5ZDE5ZDE3YjJmNTI1MGJhN2JmN2NlODVmMmExYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57b824fc4a6a432197336ccee491539e",
+      "statement": "openwiki.yml rebuilds the wiki via the shared reusable-openwiki.yml on manual dispatch and a Monday 08:00 cron with no push trigger; the caller has only read permissions while writes use the psd-automation GitHub App key, with BEDROCK_API_KEY as model credential and main as base branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:01fc594763ba96544cea98e0afb5fd0cd5572bf8bb66512a3de612dea7ce927f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

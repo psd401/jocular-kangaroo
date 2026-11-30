@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b2b595251f7a880fbc04cf3a22ca845b8e24edc2c395ad7894dbe55eeb5079a3",
+  "claims": [
+    {
+      "id": "claim_a344c9c25f6345bc86df856126d96832",
+      "statement": "Tool access is derived transitively: hasToolAccess/getUserTools join users → user_roles → role_tools → tools on tools.identifier, return false/[] on DB error (fail closed), and do not consult tools.is_active; nothing is cached so grant changes apply on the next request.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L8-L58",
+          "version": "repo-lines-v1:sha256:819f0fd85edb85431d86fb27978f1790599044bdd56ad0d894a016d9d77e599d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NmU1NDI4YzczNWU1OWY0NzBkMGUwYTMzMDVhMjEwZjdiNDEzN2NlMzQwNmIyMmM1MWZlZjk0YjQwYTEyMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwOTQyNzZiYzhhMGUyNDAxMjExOTc4NWVjYjMzM2ZmZmNkYjQ3NDAzNmRiYTJjMTgwYjJiOTlmZWU4NWU1MDUifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L581-L617",
+          "version": "repo-lines-v1:sha256:ee7e76ee9d0c7a8655d9a2763579a9b719b2156bfce7e6494364a2aee84cee99:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMjFiNjVmYzhlZTQ4ODIwMDI1N2E4NTFjOGFmMGM2ZjhkNDc0MzI4N2U4YTY1MjA3NjMzYWY3YWVlODUzMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMWE3ZjFiODIyYmE4NmEyOGUzODBhOTRlZGQxMWRlNmMwNjgwMWY0NTJlNTI3NTg3ZmEzZWJiM2MxMDkyMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYmY3ODJkOTdkNTNmMGM4YWUwNzZiMTMxNmRmZDU2ZThkYWM3OGI1NWYzMDcyNTQ1MjM1N2U4MWM4YjFlNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0ace02aa7af43f388c03c8896c9b862",
+      "statement": "requireToolAccess redirects to / when there is no current user and to /dashboard when none of the listed tools is held (any-of semantics), but it has no call sites; feature code uses inline hasToolAccess(currentUser.data.user.id, '<tool>') checks instead.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/intervention-programs-actions.ts#L128-L128",
+          "version": "repo-lines-v1:sha256:e0445078cf214189a032409e56aa7c9cc2045fdd7d82c55a3c21d673f35758ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA0NDUwNzhjZjIxNDE4OWEwMzI0MDllNTZhYTdjOWNjMjA0NWZkZDdkODJjNTVhM2MyMWQ2NzNmMzU3NThjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA0NDUwNzhjZjIxNDE4OWEwMzI0MDllNTZhYTdjOWNjMjA0NWZkZDdkODJjNTVhM2MyMWQ2NzNmMzU3NThjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMxZmRkZmIzNjkxZjM4YTUzODQ0YjJkNTVhZmU4YjkzZmVjYjRkZGJlNzRmNjNmODUzNjU2MjIxOThkYTI1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzgyZWFmNWU5ZDA3MDVjYjFiN2U3OWZjZjBiNjdhNGMxYTA0ODhkMjllOGY5ZWYyZmQ3MDFiZDNhMDU3ODhkMSJ9"
+        },
+        {
+          "resource": "repo://actions/db/interventions-actions.ts#L350-L350",
+          "version": "repo-lines-v1:sha256:9107bbcec90b1371b4bbdf573718fe657a0701bd2249fa5725a2bf58831ee358:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEwN2JiY2VjOTBiMTM3MWI0YmJkZjU3MzcxOGZlNjU3YTA3MDFiZDIyNDlmYTU3MjVhMmJmNTg4MzFlZTM1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEwN2JiY2VjOTBiMTM3MWI0YmJkZjU3MzcxOGZlNjU3YTA3MDFiZDIyNDlmYTU3MjVhMmJmNTg4MzFlZTM1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMxZmRkZmIzNjkxZjM4YTUzODQ0YjJkNTVhZmU4YjkzZmVjYjRkZGJlNzRmNjNmODUzNjU2MjIxOThkYTI1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc5MTllOGI3OWVmOGExNGI0NmJiMjM2MTk3NjhjZWNiMWRlNzY0ODllYjFhMThmNjI5NTU1ZmE3Y2UzZTVjMSJ9"
+        },
+        {
+          "resource": "repo://actions/db/students-actions.ts#L234-L234",
+          "version": "repo-lines-v1:sha256:be1f82f4df998e2afc76f73c1f3dd2bdf57fcb618319f5c1291bff0a99d3dcdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUxZjgyZjRkZjk5OGUyYWZjNzZmNzNjMWYzZGQyYmRmNTdmY2I2MTgzMTlmNWMxMjkxYmZmMGE5OWQzZGNkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUxZjgyZjRkZjk5OGUyYWZjNzZmNzNjMWYzZGQyYmRmNTdmY2I2MTgzMTlmNWMxMjkxYmZmMGE5OWQzZGNkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDE5MmMyNmUyYzk4MDgyYzU2YTk4MDIxNzJhMGZmODQ2ZDY4ZTNkNjBiMTZmMjMyNGU1OTc1YTAyNDkxZjIxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBmNzhkNzFhMjM3MjM2YTIzZDI0MjFjNWJmYzA5MmNjMjJmYmI4MWIzNjgyNmQ1YzcyZjAxM2NjZDdmZGVmZCJ9"
+        },
+        {
+          "resource": "repo://app/(protected)/schools/page.tsx#L24-L38",
+          "version": "repo-lines-v1:sha256:a3c33700d3abf04afe33ca30b32804336a25c73224797c3612018ad9abc57516:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiYTFjMDg1NjYxMDc5YzY3ZDIwMjk5OTgwNWY5ZTRmNjY2NWQ4NDIxZTJiZTBlMGYwOWI5MzFlZDZkZTUwYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5N2MyNGFiZTMxNDE5MjEzZmUzNTA4NGQ0MjEyN2NjZTgxMmU3NDc1ZTQwZDVhODA0NTBjMDYzNTE1N2E3NjQifQ"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L60-L82",
+          "version": "repo-lines-v1:sha256:ffe9e7d2de41fa17d0208225a0521384db39c2e74b1532615fc8365fcffc3ecb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01a178132e8547839f9e469c72475cdd",
+      "statement": "Admin API routes call requireAdmin() first, which returns 401 without a session, 403 when the user lacks the administrator role, 500 on unexpected error, and null when allowed; withAdminAuth wraps handlers with the same check. Every handler under app/api/admin/roles uses it.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/route.ts",
+          "version": "repo-file-v1:sha256:c29766810af6c0d5f3e7c9dbf6c217e8b039bad6a1012b08a6dac529d3573e65"
+        },
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/tools/%5BtoolId%5D/route.ts",
+          "version": "repo-file-v1:sha256:2bbf4c921e127374002ce45f13d764f9fff1ff3dca67e2798f0495d50db2c41d"
+        },
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/tools/route.ts",
+          "version": "repo-file-v1:sha256:d4082d8586bea8b4ef49a7c6933f120d810686e044d208aa0712619c1774d37f"
+        },
+        {
+          "resource": "repo://app/api/admin/roles/route.ts",
+          "version": "repo-file-v1:sha256:cbae5551b898f95c104e7ddc1b4d0fb7c08de6e5cb4620a3a787f0b159475a23"
+        },
+        {
+          "resource": "repo://lib/auth/admin-check.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:965ec7335bdac8466e62168338281862bd192efcc79143d45262b18de9d7ca46:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e54876754a724b218f262284e1949023",
+      "statement": "Admin pages (roles, users, settings) enforce access with requireRole(\"administrator\"), which redirects to / without a user and to /dashboard without the role; the admin layout itself performs no authorization and middleware.ts only checks for a session user.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/layout.tsx",
+          "version": "repo-file-v1:sha256:f1849dc01dacf1a68c0142186ec8fceea220dd367a45add3da1883893d65ddc6"
+        },
+        {
+          "resource": "repo://app/(protected)/admin/roles/page.tsx#L23-L25",
+          "version": "repo-lines-v1:sha256:1be69619a3d43312dca1bcf4d2a5ca43f4ff768fac9e90cbb11affd1b3c04fe5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg4ZjFkMmM2ZmE2MDI1MzllYWI4YjY4MjgxYTk5OGNjMTc5MzI3M2Q0MTk0Y2I5YTQxODUzM2RiNjkzZWExYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODg1NWM2MTE5NjYwYzYxNGQyODU1NTRlNTE3NjkwNjZlOTRmY2I3NWZmMjE1Y2NjMmZhNmI0ODM4YjE4NzU2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RhNzc4ODk2NWMyZGVmMzhmY2UxYzdkMDA1NzY1ODBlNTBjYTM3NjE4NDQxZWYwNzUwMWQzNjRjNDY4Y2M3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU2MGZmYzMyNGRjZmNjZTZhNmUyOGVkOGVjZWRhNTFkMzQwZDI4ZDRjYzQ3MTFkOWEzOGQyYWMyYjFhZWM0MCJ9"
+        },
+        {
+          "resource": "repo://lib/auth/role-helpers.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:661c5c5a41dee09d489ca5339af93a6b424b0005b4a0356e43547380578493ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjOTc2MjU1NmYyNDYxMjFkYjc4M2I0OGFjNmJhMDdmNWNjYzNlYjI1MGI0YzAxMWQ0NTg4NGNlYWJmM2UwZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIifQ"
+        },
+        {
+          "resource": "repo://middleware.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:c960a59781007f6a01905788c427440cdb8f210aa04514ef551f93f486433fc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGU5M2Q5YzE1MDA4ZGM1YzNkMzM2ZWZlZjc1ZTYyNjI1MGQ5YjI0NDA4MTU0MGI1ZDZlNTMzOGZkYWM4NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2IwOTM0YTZmMmFhNWE0MGQ2YmU1ZDY0NzkyZjA0NDc0ZTY2OWI2NzA5OTMyYTdjMTdlMTZjOGJmYmZmZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7d9fd132fb845318b3ff89c52fff1a1",
+      "statement": "Role-name spelling is inconsistent: seed SQL creates 'Administrator' and role lookups compare r.name with case-sensitive equality, yet requireAdmin, admin pages, settings actions and users routes check lowercase 'administrator' while roles-actions.ts and the settings page check 'Administrator'.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/roles-actions.ts#L36-L36",
+          "version": "repo-lines-v1:sha256:332b633043bcb81081fed9393ae19871a81b246bd95b1139eb0f0c9acf14fd61:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMyYjYzMzA0M2JjYjgxMDgxZmVkOTM5M2FlMTk4NzFhODFiMjQ2YmQ5NWIxMTM5ZWIwZjBjOWFjZjE0ZmQ2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMyYjYzMzA0M2JjYjgxMDgxZmVkOTM5M2FlMTk4NzFhODFiMjQ2YmQ5NWIxMTM5ZWIwZjBjOWFjZjE0ZmQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUyMDM4NDg3ZDAzNzQ0Y2RlM2NmMjhlNDIwODBlYjE2YmEyMGE1MWIyY2YwMWY1ZDUzYjk5MDIwMWEzZjllOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIxZWZiODkyNzIzYTY4MjQyNjJiM2VhNjUyMTFhMGNlMDNiNGY4MzI0YTExZDZmNTJiNDA5MDYyYjc2Yjc0ZiJ9"
+        },
+        {
+          "resource": "repo://app/(protected)/admin/roles/page.tsx#L24-L24",
+          "version": "repo-lines-v1:sha256:24b20b8ce58df3511dfdb1a86187d1b40061e666c30d655f8765e9d7c1da95b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiMjBiOGNlNThkZjM1MTFkZmRiMWE4NjE4N2QxYjQwMDYxZTY2NmMzMGQ2NTVmODc2NWU5ZDdjMWRhOTViNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiMjBiOGNlNThkZjM1MTFkZmRiMWE4NjE4N2QxYjQwMDYxZTY2NmMzMGQ2NTVmODc2NWU5ZDdjMWRhOTViNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk5NDJkMGJjNGZiNDU4ZTk2MTZlNmYyMGI5ZjRlMjEzNWVmMDM1NDFkNjhlOTY3YWJmM2I0Y2ZlODY0ZGJhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIyZDA5ODk5NzRmMThmZjA5OTAyNDM2ZjgxN2E4OTg5M2ZlYThmMWFhNGU1Y2M5YmNhOWEyYmE4YTlmZDJlNCJ9"
+        },
+        {
+          "resource": "repo://infra/database/schema/005-initial-data.sql#L3-L10",
+          "version": "repo-lines-v1:sha256:bed194503ee4311168710ce3091fc1660a1ba9039f9ff385d5baf63fa3e05196:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhlMmIyMzc4ZjE3OWQ3Y2UzYmFhZmVkZDI5ZTY2MTgzNDZmYWZlYmM0ZWYyOTVlMTU0NDQyNGFiY2UwYmNiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNhNjUwMTM0NmRmNGJkOWQzOWU5OGZhY2I4MDQ0NmJjNWRjOGE4MjkxYzlhNzJmNDczMDI3YTIwMzIzODk0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM0MzBmYTg5OThjYzVjNWE0ZGFjODhjNTUyMzE2N2Q1MTkzMWJjOGVhZTRlY2VhY2JhNmQ3MTUyNmU0Y2NhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRmNGQ4ZmM3MWM5N2ZkOGUxNDkxM2Q5ZTlkZDliOTE0MDgxZmJhZTJkYzMwMmNkZGI0ZjM2M2JhZDFiMjVhZiJ9"
+        },
+        {
+          "resource": "repo://lib/auth/admin-check.ts#L22-L23",
+          "version": "repo-lines-v1:sha256:adbf9a19af603c4998135d09cc81880641c7eda79376c3f28cb336667dba5ab9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4NWQ3OTdiZTg5NjYzMzA3Zjg5ZWY5Njc4ZDM4NTBlY2IyOGJjYzJhYjZmYjhkNGQwNTVmZGY5YWNiOWZiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdhYTJhZmIwMDVmNmJiYWIzYjI2MzUwNzdmYjNkZjU3MDM3MzVkOTMwNTM2ZjFkMWNkYzBiNzViZGQ0OWJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZhN2Y0MDgxZGUzNTVjMzkyYjBjMWQ5NmMxN2JjNDQxODdkOWU5OWZlMzMxYWI3YWVhYjc2Y2FlNzU2ODlmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE0YTJjNjEyNjRlODkxMzA3MGM2YjM2NDQxYzMzYTc0NGUyNmVkZDEzOWZkNTgxZjJmOTA3MjJlZjU4NDM4OSJ9"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L510-L525",
+          "version": "repo-lines-v1:sha256:ed649b322c22819b74ed8c4535be71e7dd7455c964797ddec6e6cf359422cfa7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYjUxNzIyNTJhODc3ZTk4ZmFhMDU3MTFjNjc1ZjRhODcxNzcyMWRjYzFhZjQxZGMwYjRkNGQwYWIzZDJmOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYmNjNDkwMWYzYmU2MzMyODU5NTkwNjIxYjVkODU3YTg0MGUxNGQ1ZDk0YmU4OWJhYzRkMDJhMzI3ZjVmZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNzcxMmVjZjc3OGIxMGYwZDhjNzk3N2Y2MmE2Y2I0Y2Q0OTQ0ZDMxMWE2ZjVkZjAxNzIxMDg5ODQ5MDViYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d87974f1a244443b8ab2bbb5c9dfacf",
+      "statement": "The role/tool seed (009) creates eight tools and grants Administrator all tools while Teacher, Counselor, Specialist and Nurse receive subsets; Principal receives none.",
+      "evidence": [
+        {
+          "resource": "repo://infra/database/schema/005-initial-data.sql#L3-L10",
+          "version": "repo-lines-v1:sha256:bed194503ee4311168710ce3091fc1660a1ba9039f9ff385d5baf63fa3e05196:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhlMmIyMzc4ZjE3OWQ3Y2UzYmFhZmVkZDI5ZTY2MTgzNDZmYWZlYmM0ZWYyOTVlMTU0NDQyNGFiY2UwYmNiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNhNjUwMTM0NmRmNGJkOWQzOWU5OGZhY2I4MDQ0NmJjNWRjOGE4MjkxYzlhNzJmNDczMDI3YTIwMzIzODk0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM0MzBmYTg5OThjYzVjNWE0ZGFjODhjNTUyMzE2N2Q1MTkzMWJjOGVhZTRlY2VhY2JhNmQ3MTUyNmU0Y2NhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRmNGQ4ZmM3MWM5N2ZkOGUxNDkxM2Q5ZTlkZDliOTE0MDgxZmJhZTJkYzMwMmNkZGI0ZjM2M2JhZDFiMjVhZiJ9"
+        },
+        {
+          "resource": "repo://infra/database/schema/009-intervention-tools.sql",
+          "version": "repo-file-v1:sha256:831732961487ffa33c7e53fd40c31a914cde75146dbc82ce0aee3310f13b0d93"
+        }
+      ]
+    },
+    {
+      "id": "claim_7aa649687cbc450489dac89dd1a4c498",
+      "statement": "System roles are protected in the data layer: updateRole and deleteRole filter on is_system = false and throw 'Role not found or is a system role', and assignToolToRole is idempotent while removeToolFromRole deletes the role_tools row.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/route.ts",
+          "version": "repo-file-v1:sha256:c29766810af6c0d5f3e7c9dbf6c217e8b039bad6a1012b08a6dac529d3573e65"
+        },
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/tools/%5BtoolId%5D/route.ts",
+          "version": "repo-file-v1:sha256:2bbf4c921e127374002ce45f13d764f9fff1ff3dca67e2798f0495d50db2c41d"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L725-L810",
+          "version": "repo-lines-v1:sha256:9be21a37ea5d603311c8ca4f20b8805405a6d08388fea0f05ec6efdb6f43d6b6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDE5MGEzMDU4ZDliMWU3NmIzYzU1MzdlNzI3YjViYzM2ZGIwNTU0Yjg3MWU1MGRiYjhkYzk1Yjg2OTgyNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDE5MGEzMDU4ZDliMWU3NmIzYzU1MzdlNzI3YjViYzM2ZGIwNTU0Yjg3MWU1MGRiYjhkYzk1Yjg2OTgyNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNWU3OGJhNDE5NTkwOGI4ODMxMzhiZmU1ODA4ZTVkZmQ5YTlmZTNmYzRhY2I3YzQ0YmZjMmM1MGIyOWVmMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZDVlYzhhZTQyODE4NDMzYzgyZWNjN2ViMzY1NjliN2VkNjIxNGY5Mzc1YmQwZTk0MDYzOWVhZDRjOTlkZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc21a720896649869ccb4993b15ef0b6",
+      "statement": "updateUserRolesAction requires a current user and admin role, blocks an admin from removing their own Administrator role, and replaces user_roles inside a BEGIN/COMMIT transaction with ROLLBACK on failure, returning ActionState results instead of throwing.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/roles-actions.ts#L125-L199",
+          "version": "repo-lines-v1:sha256:9fed0def547755731159e2a78c3ba6709fabca169f665efcef3ad35024ca6c0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGJmODM4NzUzNjg5NjZmMzEzYWU2Mzk1MzljNDAzNzAwNDViYTUzZTJlMmNlZTkzYmI2N2Q1ZGExN2I5ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkYjViNWNhOGVjODM2MTQwYjRlYzRiODNhZWE4ZmRkMTM1ZmFhYjUwNWM5YTJhMzFlNGJkZjA1MjQ1NDllMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf8188d0b6ff43e79d0d8a8943067037",
+      "statement": "GET /api/navigation filters menu items by the numeric navigation_items.tool_id mapped to a tool identifier against the user's tools; items without tool_id are visible to everyone, and the tool_identifier column added by migration 010 and requires_role are not used by the filter.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/navigation/route.ts#L97-L130",
+          "version": "repo-lines-v1:sha256:27bcff6878cd0d071df44f579c4f50d986331c5f51972253eddeb3d9c7b5ec56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNzFmODcyMTlhOWNhZmVkMjI0ZmY2NDgwZmQzODJkYmYwYTc0ODJlYTc1NWFlMjhiMmY5ZTc0YjM2NThjNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YTE1ZTAwZmZjYTg1ZTBlYjgxZWQxMzcxNzQzN2MwYzRhOTJiODdlZDhiYmM3MjNiZTBiMmMwY2JmODU5YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MzM2ZmYzNTM3MzFmODdiMDVmMjliN2Y2NzE4ZGYwNTk5ZDRmMDRkMTQxNzhhY2NkNzUyNmI2MGU3NDJiNDYifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/002-tables.sql#L58-L72",
+          "version": "repo-lines-v1:sha256:032e347321b7b0e4abc66aae6b25d0b81c3c0d96583b7c398a6d2432322a7e5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNjUxMmJiZDNlYjc3OGQ0NTA1MDczMWRmNDgxYzZkZmU1NTg2ZjYyOWI2MTE0MmU2NThjZWEwOWM1NmMxNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ODcyZjFmMmUyM2E2MmUxYmY4YzY1NTI4MThjNDI1NDc2YTYwNTE4NGZkYzdjY2I5ZjE1OTYwNTdkM2NiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MzFjYWE5OGZlMzBiZGJkYjM2ZjJmYTE1NDE1NjkyMjZhZGE4YmI3NDdiODMzZDIyMmM3ZWRmYWJmNThhMzQifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/010-navigation-tool-link.sql",
+          "version": "repo-file-v1:sha256:f45df38fde8c2b0b1760818c72217a30e664c527d7c113874c4aa61e52f2cc80"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cee7098b8e54cc1adb5436f047cdfac",
+      "statement": "New users created by getCurrentUserAction are assigned the default 'student' role if a role by that name exists; user lookup falls back to email and relinks cognito_sub.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts#L45-L80",
+          "version": "repo-lines-v1:sha256:5d08766553867dc21abaade344e37fd3114379a6762651b8bba06d5c13ca2858:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDYwMmRjYTU0OWI1ODFkOWQ5OTNjNDk0OTAxMWVkMTJiMjE4N2ExMWMxMzcwYjM1ZDMwMzdiMDBkYmE3NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OTYxNjUzMjJmZWU3MWIzZTI0NWQ3YTZiN2Y3MWU1NjU2NzVhY2Y4OTQ4MDY4M2EzYTM2MzZlMDliYTA2ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTE2ZDU2ZjhiOWE1YjkzZDY0MGFjMTRmZWMwZmU0ZGRjNWQ5YWYyZTk1ODQ3MGM4ZDNiYmFhZDJjNzY4NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZGUzOGZlMjBiYmJjZGQ0NGY4NmM2ZWZhYWZhNjgxMjMwOWM5MTZiNWMzNGYyZDVjNGMyMGE0YzM5ZWQzN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cab52de0a52d44aa879cad7e0045a4b3",
+      "statement": "utils/roles.ts provides session-based wrappers (hasRole, hasToolAccess, getUserTools) that resolve the Cognito sub and delegate to the data-API adapter, and its syncUserRole is deprecated and throws; role-hierarchy ordering is student < staff < administrator.",
+      "evidence": [
+        {
+          "resource": "repo://utils/roles.ts",
+          "version": "repo-file-v1:sha256:5fd54649e0bbfa33a09c1e51d5f475f4dae844c5f04a7163c15aa1950d36a413"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

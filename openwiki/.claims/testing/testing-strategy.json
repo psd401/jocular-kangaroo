@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:db577c976e465aa32148d7d710340a4b006e408ef80a89142682745d39c9a14a",
+  "claims": [
+    {
+      "id": "claim_41d19bb18d364944acc55b1a2d669322",
+      "statement": "Jest is configured through next/jest with the jsdom environment, an `@/` alias mapped to the repo root, mocks for lucide-react and nanoid (both transformed despite living in node_modules), and setup files that include `.jest/setEnvVars.js`, `jest.setup.js` and `tests/setup.ts`.",
+      "evidence": [
+        {
+          "resource": "repo://jest.config.js#L1-L24",
+          "version": "repo-lines-v1:sha256:64b8b059b91dd02da620512af35ee8120e56c5896813eb892317003f3650dd3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNDIyMzE3MjJlNmQyM2I4MmEyNjUzZjEzYzcyZDMwZTVlNjUwNDNkNDY4YjNjNDcyZDM2Yzg2MDE1Y2NhNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MDY4MjdmZThiNjQ1N2I0ZmJhYWVmMGUyNTA0MzcyNzFhNDhkYThmNmJmZGE0ZGU1ZDc0MWFiODM5ZmViMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/mocks/lucide-react.js",
+          "version": "repo-file-v1:sha256:87724275a8d2c6b69131dba81e2f24aaa5e2a32131c17bfaa848e1864a7d0621"
+        },
+        {
+          "resource": "repo://tests/mocks/nanoid.js",
+          "version": "repo-file-v1:sha256:b832ee9bd25cc561f700a67395b66dad8a8bb2229baec2d14346ff5e52b65c63"
+        }
+      ]
+    },
+    {
+      "id": "claim_43ff8027da6945189c1828b6876b6cf4",
+      "statement": "`.jest/setEnvVars.js` sets dummy NEXTAUTH, RDS, AWS region, Cognito user pool, S3 bucket and NODE_ENV variables before modules load, so config-reading modules import in tests without real AWS settings.",
+      "evidence": [
+        {
+          "resource": "repo://.jest/setEnvVars.js#L1-L11",
+          "version": "repo-lines-v1:sha256:eb63e5cfd8088243313b059d886c78ca5ccd7b1dcd4d6d8dfe929d90a676399f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMThkOWE5NzQ5NmExOGNkZmEzNTY1ZTRhMDgwMWNkNTYwYTk1ZTYzNGZkMmQzNjFlNTcxOWVmZTk5ZWVkMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOWQwODMxMjg1ZmVlMmY1MmE0YzE5NzIzZDViMDJjOGIzZDAwN2Y4MDc4ZjYxZTljNmNlZjQwM2FmMjQxYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d11b59f55fec4925aaece60f098bc27d",
+      "statement": "`jest.setup.js` globally mocks next/navigation, next/cache, `@/lib/auth/server-session` (always resolving to a fixed authenticated test user), aws-amplify, and ResizeObserver, and adds jest-dom and TextEncoder/TextDecoder polyfills; tests of the real session wrapper must `jest.unmock` it.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/server-session.test.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:f98e934a946bd5a775ebaf46be68135dcca6beae31a39f0073ea653f7595ede8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MmI5YzYwODQzYmQ2ZTNhOGJhMTY5YTc3ZWUyZmEyZmZiNTA5N2UxNDFlNDA2YTFiNGE0N2MzNzczYzMzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNDczM2E3MzExZGViNmJlN2Q4ZjRlMmEzYmM5OTEyMThmMWNiYjE0MDY3YWQ3ZDMwMjRjOWRmM2QxYzQxNTAifQ"
+        },
+        {
+          "resource": "repo://jest.setup.js#L1-L47",
+          "version": "repo-lines-v1:sha256:a8462b4e51655e245b962667947708b1f12e19b0c41fd3f2627ef55227e8ea1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NmQ2Njg1MWFmMmMwNTZlODA1ZmRkNTc0YmY1ZWMzYWRiMTE4MWM0M2M1ZTQxZjBhMWM1OTJlMzM4YWZlNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Zjg3MTY5NjRkY2RkMjZmZDViNjFmZGUyMGQ5ZDNhOTRmZjQxMDY1Nzk5ZDQzYTY5ZTNmOGQ3MjNlYzJlNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_502b35a402bc42e9b20ca976b7069ae2",
+      "statement": "Tests live in three places: root `__tests__/` for library and auth unit tests, co-located `*.test.tsx` beside components (settings-client), and `infra/test/infra.test.ts`, whose CDK assertions are fully commented out so it passes trivially; `infra/` has no Jest config of its own.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/settings/_components/settings-client.test.tsx",
+          "version": "repo-file-v1:sha256:4c4a10fd2e27ee59fcacf13839a1a5b32b91f3aad09ec0cb7217d3ad500a34e5"
+        },
+        {
+          "resource": "repo://infra/package.json#L1-L27",
+          "version": "repo-lines-v1:sha256:f381601b70a8e07e8b80f5f31456cad879a2a09f5ed687d7ea59bb8859c95200:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://infra/test/infra.test.ts#L1-L17",
+          "version": "repo-lines-v1:sha256:1c8f43aa2981a09024f0d760eb62becc2c401f166ef366944dee3ff64b843bb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYjkyODNmZmVlYzdhZmIzZmMyNzAwYzVhZmY0MTBjYWI5MWU5MzZiYzhmNGVmMTFhNDY5YjBmOTlhMWQ0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_708b4c7bad7645db86a68784cd8abc18",
+      "statement": "`__tests__/auth-config.test.ts` mocks next-auth and the Cognito provider and invokes the `authConfig` jwt, session and redirect callbacks directly, verifying token mapping from the Cognito id_token (with ms expiry), null for expired JWTs, no identity or accessToken projected for missing/expired tokens, and redirect fallback to `/dashboard` for off-origin URLs.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/auth-config.test.ts#L1-L150",
+          "version": "repo-lines-v1:sha256:c9d72ac1ef69cc6467e4573dbfea5d207e068ed06bd2dea2d8f0b17ed7815b22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2NTA4YzdkOTBiOWVhODQ1ZTZmOWQyYTg1ODJhNWRlZmE5MDdiYzAxMjQyMWJjZWFjYTgwNGExZGMwOTVlMzMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d092adb58a84d3da023776e71d81d2d",
+      "statement": "The middleware tests exercise the exported `handleAuthRequest` with mocked `@/auth` and `next/server`, verifying it fails closed (redirects to `/api/auth/signin?callbackUrl=...`) for no session, an auth error without a user, and a missing or empty user id, while allowing sessions with a user id and public paths.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts#L1-L71",
+          "version": "repo-lines-v1:sha256:f929d78986b26441710380ca9b7c579046296c9d50e5823b68121045fdb022dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMjRiMTQ5OTdhNjI1OGRkODQ4ODRkYmI1ZDNkOTYzNmFiNmI1YmQ0NzkwNjQ2ZmM1N2RkNDYwNDVlYWI4OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://middleware.ts#L24-L67",
+          "version": "repo-lines-v1:sha256:12439bfd76c73b91f6cc856c1a3922053cb89629f98bb2c2835cad8d16ed8610:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOGRmMGIzYjFiMTZkZGNjZDUwYmYwNTQ5MWE1ZDU3ZmUxNGQ5MzlmMjNhZDkzZjIzZWUyODEwNGVkMTZkYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0Y2IyNjQwMjQ3NTRkYWZlYTc4N2Y2ODViMzk1Nzc5ZTlkNzJmNWI4ZWZmYjdiNzM0ZWI1OTRhZmEwYjdhY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYTg2OTljZTNlMGYxNWZjMzA4MjA3OTZjMGYxOWZmYTFjNzBhZWZiOGNkNWI2NjVkOWI2MTZiMzU2MjNlODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6515d4cee1649e3b94aaa20f5a5981d",
+      "statement": "The server-session test verifies `getServerSession` maps an Auth.js session to a Cognito-shaped object with `sub`, returns null when the user id is missing, and returns null while logging `Session retrieval failed:` if `auth()` rejects.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/server-session.test.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:60a4000587055444154829f5ddbc8c3a06c62097c92c8da1d005ab95b734c1cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MmI5YzYwODQzYmQ2ZTNhOGJhMTY5YTc3ZWUyZmEyZmZiNTA5N2UxNDFlNDA2YTFiNGE0N2MzNzczYzMzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/auth/server-session.ts#L15-L34",
+          "version": "repo-lines-v1:sha256:3b269de9ce11dcb4cd40fcade2140b90579ea2895ee891de4b98fb7349dc2ea5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MzEwOTFkOTE0MjhlNzA1ZjM2YTM1MmFkNmY0YWMwYWYxZmZiMmM1MTA0YjQxNDJlMTBhMmZkMzEyNTRkM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7d30ed00c574a629ac53214678adad0",
+      "statement": "The settings client test mocks useToast, the settings server actions module (to avoid the server-only AWS SDK graph) and global fetch; it verifies a successful create posts to `/api/admin/settings` and closes the dialog, while an `isSuccess: false` response keeps the dialog open.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/settings/_components/settings-client.test.tsx#L1-L140",
+          "version": "repo-lines-v1:sha256:4c4a10fd2e27ee59fcacf13839a1a5b32b91f3aad09ec0cb7217d3ad500a34e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2NmIxNDE1ZTRkYTAzNjFiNzBmNTM2N2Y4ZWJkYTVhYmI2NDQyMzI3ZmIxNjA0N2RmZmMzYzAxOGYyM2E1M2ZhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c4b67cf4fd94cd59881f52d8a41f834",
+      "statement": "The field-mapper tests cover `snakeToCamel` and `camelToSnake` from `@/lib/db/field-mapper` for multi-word, single-word and empty-string inputs.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/field-mapper.test.ts#L1-L37",
+          "version": "repo-lines-v1:sha256:1039c84c4b00a88de23ab4d01b7b86b5553a07b3dd1400126f36fdf3d9af6000:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOWFkOWM1ZjdiMjMzMmNkMDlmZTc4ZDVlY2EwNTFhMTBmYjg0MTRjMjkwZjUzZGI1ODU0ODIxMmNjODc2NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTc2YjU0ZTI1NWUzYzk0OGVlYTViNTkwNGZhMzhiODE2ODJmZGQzY2JkOWFlODQxZmYwZTdiZDgwZDM5NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c71d53b6f75d4415bb82e225d8efef94",
+      "statement": "Tests run via `bun run test` (`jest`) or `test:watch`, and the CI workflow runs `bun run test` on pull requests; the `__tests__/README.md` coverage-area list for actions, API routes and forms describes planned areas rather than existing tests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L55",
+          "version": "repo-lines-v1:sha256:99fcb262460a23398f5501615fc0ad3c28b4cc6b7efe487db3a705de5d5466b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwN2IzNmMzMGFlMTBiMDQ5NWRhMzk5MTU5ODY1Yjk2NjRiNzkwZjM2NjFiZTViYjgxMDg1NDExYjc0MzU1OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOTQxZmU1ODllMWI4NGIzYTdhYjBiYTcwZmI2ZmNjZGVlMDY3NDViMWIxYWI4MDgyZmY0NDYxZDUwZmMyNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNjgyMDU4NDA0M2QyYzJmN2NiMzljNTdiNGUwZmNlZDVmZDZlYmIzMmY4MDAwNjYyNjUzYThlNWNjZDE1M2UifQ"
+        },
+        {
+          "resource": "repo://__tests__/README.md#L66-L100",
+          "version": "repo-lines-v1:sha256:0e25869b45523ec45e6cb55cd046d628281ec46231f11d862471cd166c853cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMjQ3OWI0ZTNhMWY5MGVmM2MwZTA0MGVjYmQyMzBjYjliNTAwZDU3MmVmMzMzYTIyZGE4ZGYxZDVhNDljMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlYmUyM2E5ODJhYTE0Zjg5NjQ4ZGQzYzY0OTBiMTNlYzhkY2UyYTEyMmU1YTlhMGMyZGQ5MDQ1ZTliNGQ5OTgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

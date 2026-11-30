@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:668cfd240f85c57aae51b427429fd7d7a6c694cfa27bc9cf3af55bccaa16ead1",
+  "claims": [
+    {
+      "id": "claim_2da1c7bfdd584581a302f1c827ef345f",
+      "statement": "Admin access is enforced in two independent layers: admin pages call requireRole(\"administrator\") (redirecting to / when unauthenticated and /dashboard when not an admin), while every handler under app/api/admin calls requireAdmin() first, returning 401 without a session, 403 for non-admins and 500 on an unexpected error.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/users/page.tsx",
+          "version": "repo-file-v1:sha256:be15924a332aa1c351d031ee548c25261e3de96f2621d96f7ab22799137d8e42"
+        },
+        {
+          "resource": "repo://app/api/admin/roles/route.ts",
+          "version": "repo-file-v1:sha256:cbae5551b898f95c104e7ddc1b4d0fb7c08de6e5cb4620a3a787f0b159475a23"
+        },
+        {
+          "resource": "repo://lib/auth/admin-check.ts",
+          "version": "repo-file-v1:sha256:965ec7335bdac8466e62168338281862bd192efcc79143d45262b18de9d7ca46"
+        },
+        {
+          "resource": "repo://lib/auth/role-helpers.ts",
+          "version": "repo-file-v1:sha256:fff593174815f88e0b4421ee413bf1272932ef8dc3d4521c8eb9844f44d7035a"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a839404bff54c63982f5d72468c8c7d",
+      "statement": "The admin navigation page (admin/navigation/page.tsx) renders NavigationManager without any requireRole call, so only the /api/admin/navigation routes' requireAdmin guard rejects non-admins.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/navigation/page.tsx",
+          "version": "repo-file-v1:sha256:a7feb06f32235e959cdcb50839d3171895bd917d80f78ea9262ccb9b3e3dca58"
+        },
+        {
+          "resource": "repo://app/api/admin/navigation/route.ts",
+          "version": "repo-file-v1:sha256:337e80c3c059a694c5080555bad3e19797462f87241bd0c08b25998301b9f21f"
+        }
+      ]
+    },
+    {
+      "id": "claim_264e1554b68d43bb917a4b6b288fc48c",
+      "statement": "Administrator role-name spelling is inconsistent across guards: requireAdmin, the admin pages and the settings actions check lowercase 'administrator', while roles-actions.ts (used by the /users page) checks 'Administrator'; the comparison is case-sensitive.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/roles-actions.ts",
+          "version": "repo-file-v1:sha256:9da6b74a5ea25599496d3412bbcd54de607e6839409e45f73a753e3d026ec347"
+        },
+        {
+          "resource": "repo://actions/db/settings-actions.ts",
+          "version": "repo-file-v1:sha256:67e46bc170bea9ce4ca3a471dce361e2e1e08357fe07e1be5dfdb5d11d0de948"
+        },
+        {
+          "resource": "repo://lib/auth/admin-check.ts",
+          "version": "repo-file-v1:sha256:965ec7335bdac8466e62168338281862bd192efcc79143d45262b18de9d7ca46"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L509-L525",
+          "version": "repo-lines-v1:sha256:7d33b94266c1081012d6f31e5a17a43789b9fd11e59e16d42ea6fe6fa2e88c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNWEwNWYxZDZiMjE5NWYxNjAwOGZlNGI5Y2MzZjAwMzliOWNiZDBlYjgyNGZlNDUyOGQzZjJkN2ExNTExYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2Yzk3M2Y3NjhkZmY3OTg5NGY4OWM0YmUyNmYzMDMyMzFhOWE3NDIyOTk4OWJiN2ViOWE4MzhmOGRiNDEyOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNzcxMmVjZjc3OGIxMGYwZDhjNzk3N2Y2MmE2Y2I0Y2Q0OTQ0ZDMxMWE2ZjVkZjAxNzIxMDg5ODQ5MDViYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0bba4de66194714a5204673a6783d6d",
+      "statement": "The /admin/users flow lists users via GET /api/admin/users (users joined with grouped role names, exposing the first role as `role`), and changes a role via PUT /api/admin/users/[userId]/role, which validates the body and calls updateUserRole; updateUserRole looks the role up by name and, in one transaction, deletes all of the user's user_roles rows and inserts one, so the user ends with exactly one role.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/users/%5BuserId%5D/role/route.ts",
+          "version": "repo-file-v1:sha256:90bd1eeedc6f27164b65c6a29ea1f4a4f9df321b5638ec467e5180876dec4560"
+        },
+        {
+          "resource": "repo://app/api/admin/users/route.ts",
+          "version": "repo-file-v1:sha256:a9402837c6b3eacbfaa5f3fe50c8fd8302e468a298b7babca2f28e9e62483c43"
+        },
+        {
+          "resource": "repo://components/features/users-client.tsx",
+          "version": "repo-file-v1:sha256:00c92fd6bf69eb1d9a8bc8bb859855c550c2a816d2c0f13613fd0fe43552898f"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L641-L664",
+          "version": "repo-lines-v1:sha256:93aaee6cb33a31767caf343deed81ed4e0267add1d3b54612f6d539dbd921452:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzN2VlMzc2N2M3YzFlZTkxYmFmYTlhNDY1YjljYmRmYjkyOTU5MzY5N2YzMWMxOGFlMTQ2NzMwMTk3OTc4ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1OTNlZmI3ODA4MTI4YzNjODMxYzcwNTgxOWJhN2QwYzFjNWUwYzk4ZTczYTM1ZTc1MzFjMmEyZDMwMTQ2MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NzIzNzhkMzlmNzhiZGNhMTAyMTI2MjcwN2FkNGY0MTJkYjVhMWJlYzI2MDE3MTk3MTM4MTYxYmQ5ZmI4ZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d261cf1dd234a068185d7c692537bb4",
+      "statement": "DELETE /api/admin/users/[userId] performs a hard DELETE FROM users via deleteUser, returns 404 when no row is found, and does not remove the Cognito account (noted by a TODO).",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/users/%5BuserId%5D/route.ts",
+          "version": "repo-file-v1:sha256:b45e557968935542a6f41b7a37b25b70da4a5fbf1d313294e8389096c4f43601"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L475-L491",
+          "version": "repo-lines-v1:sha256:4f68132dc8b07f452bff4d4f1b19a35bc8f65abdd1967bd7455a9f2dfad6b527:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZTI1YjUxNDViNTQ5MmFjMDFlZmRmMzQ3YWIwOThjYzBjODZjZjM4ZjgwZWE0OGNhNjQ2ZmExMDM4OGU0OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NTRlOGYxMTQ5NmQ2NjA0ZWIwOWNjNDM0Y2E1NmRiNGZkMGQ5ZjBjOGIwZjk1ZmIyZDIyMjYxNTY2ODM4ZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2Yzk3M2Y3NjhkZmY3OTg5NGY4OWM0YmUyNmYzMDMyMzFhOWE3NDIyOTk4OWJiN2ViOWE4MzhmOGRiNDEyOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMDJkN2Q3NTUwYWJlMzNkMjVhMDJiMzljNmI4M2JiNmYwNjdjNzBkZjBlOTJlODljOTdjNWY5ZTAzNzc3MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e25787ad7edd446283ac72d7398fbaab",
+      "statement": "The /users page has no requireRole guard; it calls getUsersWithRolesAction and getRolesAction and renders an inline Access Denied card if either fails. RoleEditDialog calls updateUserRolesAction, which supports multiple roles per user, replaces them in a BEGIN/DELETE/INSERT/COMMIT transaction with ROLLBACK on error, and refuses to let an admin remove their own Administrator role.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/roles-actions.ts",
+          "version": "repo-file-v1:sha256:9da6b74a5ea25599496d3412bbcd54de607e6839409e45f73a753e3d026ec347"
+        },
+        {
+          "resource": "repo://app/(protected)/users/_components/role-edit-dialog.tsx",
+          "version": "repo-file-v1:sha256:91eb090c7d6bc56905675ab0f390ffe2a4cfcdb4f583e898e71dbdb8340a2934"
+        },
+        {
+          "resource": "repo://app/(protected)/users/page.tsx",
+          "version": "repo-file-v1:sha256:ef6dec52be2a0352597cf6d247879c2fdf617b1065ee0c4c5539df37e04a5d9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f33d657e7d514301968af7c59c62ccaa",
+      "statement": "The roles admin page loads roles and active tools on the server and passes them to RolesTable; ToolAssignments toggles grants through POST/DELETE /api/admin/roles/[roleId]/tools/[toolId]; updateRole and deleteRole only affect non-system roles (is_system = false) and throw otherwise, which routes return as 500; assignToolToRole is idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/roles/_components/tool-assignments.tsx",
+          "version": "repo-file-v1:sha256:645ac0acd437fdd60d89ad6537719e330e0d40e2b1effbb67569f4ecf9281fb3"
+        },
+        {
+          "resource": "repo://app/(protected)/admin/roles/page.tsx",
+          "version": "repo-file-v1:sha256:317de3ae67859d5abeb2782be50a8331b06b2cea9de6270b1962309947183f70"
+        },
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/tools/%5BtoolId%5D/route.ts",
+          "version": "repo-file-v1:sha256:2bbf4c921e127374002ce45f13d764f9fff1ff3dca67e2798f0495d50db2c41d"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L734-L860",
+          "version": "repo-lines-v1:sha256:4161cd5c3a8c004bb24250096bb7271e67a7a43f7e7e0e411ef87be3fb120003:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOTAyNGE3YTQwYjIyYWU1YzlhMThmODgxNjQzYjM2YjM4Y2NiZTg1NDRhMDg3YzFhYTU5NDI2ZmEwOTU1NDY3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3YzFhMTM0OGMyYjNmOWE5MmVkYjM1ZDE2ZWY0MzcxZTcyMzVlYWNmMWZkZDZlODY2YmFhZTBkZmU5M2UzMDY4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjYmRlY2JjNThiNGNhYTYyNWM1NGEyNzVlZDhmZGMxNmNlY2IyMTQxMzNmZmRjM2EyMTQ1OGY4NGVmZGJjYjI2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhZDM1OTk0NjkzYzdlM2RlYzBhMmFjOTEzZWM2ZjFkOGExOGZjZjYwNGIwY2I0OTg5YTA2OTk1OGM3MThkZDc4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_508a5dbda20a42889113a7ae9c238d0f",
+      "statement": "Settings reads mask secret values as '••••••••' with a hasValue flag; plaintext secrets are available only through the admin-checked getSettingActualValueAction, which SettingsTable calls directly; upserting an existing secret with an empty value keeps the stored value.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts",
+          "version": "repo-file-v1:sha256:67e46bc170bea9ce4ca3a471dce361e2e1e08357fe07e1be5dfdb5d11d0de948"
+        },
+        {
+          "resource": "repo://app/(protected)/admin/settings/_components/settings-table.tsx",
+          "version": "repo-file-v1:sha256:92afec70a15125d150c47092d52df3e55ef69fcf4b9271b1a574b381d3a239b7"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc94af3d2a954863acbabe5bfbbf92eb",
+      "statement": "Setting upserts and deletes call revalidateSettingsCache, which clears the per-process settings cache (5 minute TTL) and the S3 client cache; getSetting falls back to process.env when the database has no value.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts",
+          "version": "repo-file-v1:sha256:67e46bc170bea9ce4ca3a471dce361e2e1e08357fe07e1be5dfdb5d11d0de948"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts",
+          "version": "repo-file-v1:sha256:f6ec0735c26eafa821725118f371cc87bf333ab08005b92d9214caa07da07b7d"
+        }
+      ]
+    },
+    {
+      "id": "claim_5623b3378aef45139293688ff6e3a3e1",
+      "statement": "POST /api/admin/settings/import upserts only settings from a fixed IMPORTABLE_SETTINGS allow-list that are present in process.env, with preset category, description and secret flag, and returns the imported count and per-key errors; the settings connection test action is a stub that returns not-implemented success messages for every key.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts",
+          "version": "repo-file-v1:sha256:67e46bc170bea9ce4ca3a471dce361e2e1e08357fe07e1be5dfdb5d11d0de948"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/import/route.ts",
+          "version": "repo-file-v1:sha256:bb73b6b9a95bd92b751f472425dfff5d99781c7136b81f2e7d3d9de7df46cc52"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/test/route.ts",
+          "version": "repo-file-v1:sha256:746ed04cfc6b95646589d3f5972a7c84c4563d9c4f70b5dad3183cb00dc0db29"
+        }
+      ]
+    },
+    {
+      "id": "claim_69a98cf74dfa41a3826c9fb7cbaecfc2",
+      "statement": "Settings routes are guarded twice: the route calls requireAdmin and the underlying settings actions re-check the administrator role, so an action failure can yield an HTTP 200 response with isSuccess false.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts",
+          "version": "repo-file-v1:sha256:67e46bc170bea9ce4ca3a471dce361e2e1e08357fe07e1be5dfdb5d11d0de948"
+        },
+        {
+          "resource": "repo://app/(protected)/admin/settings/_components/settings-client.tsx",
+          "version": "repo-file-v1:sha256:625bf1934c262deb690234aed8dda482304bdb12a38c3b1f0bb8ad920c97f066"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/route.ts",
+          "version": "repo-file-v1:sha256:1b9584ce3a381b46bc8cf8f4fbeca55a6be2c4b9b916c1dcc9c7169d6a461c9e"
+        }
+      ]
+    },
+    {
+      "id": "claim_afb2395a7a1c42f886944bb0355400d4",
+      "statement": "The navigation editor fetches all items including inactive ones (getNavigationItems(false)), allows drag reordering only among siblings with the same parentId, persists order by PATCHing each sibling with position index*10 and reverts on failure; POST /api/admin/navigation requires label, icon and type, updates when the body id exists and otherwise creates, and writes tool_id and requires_role but not tool_identifier.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/navigation/_components/navigation-manager.tsx",
+          "version": "repo-file-v1:sha256:6b57d3c2995e9a33aa2f6ca31c1936babc48c0d0f74ed1167919754055006329"
+        },
+        {
+          "resource": "repo://app/api/admin/navigation/route.ts",
+          "version": "repo-file-v1:sha256:337e80c3c059a694c5080555bad3e19797462f87241bd0c08b25998301b9f21f"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L266-L376",
+          "version": "repo-lines-v1:sha256:5dcc32eb0c553db05c88dd8f03d854e3248f74099e41045eb61737632e8b4750:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMjM3ZDViODVkYTAwMjFiMmJlOWMwZWZlOWQ5YTBkYzljYmZiYjY4MmJhOTcwM2VlYWJkOGE1NTY2ZDc0YWRiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyYmE3N2NiOTIxZDhhMzJmYzdlOWFmZTM1YjdlOWI5Mjc0OGZmNTY2OWI4YTU4ZWExNmU0MzIxODgzYzAyY2U0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNTIwMjBmZTU4MWZmNGE2NWY2NTk4NDExYWJlZDU5ZDNiNTZkOThiMWNmMGY0NTNiYzM5ZGYwOWViOTA4YTlmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_239937f680554307ad34d5374a94751a",
+      "statement": "The navigation item form loads parent candidates, tools (/api/admin/tools) and roles (/api/admin/roles), restricts parents by item type (sections top-level, pages under sections, links under sections or pages), and derives page links as /page/<slug> from the label.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/navigation/_components/navigation-item-form.tsx",
+          "version": "repo-file-v1:sha256:997b6cab227be2db27c962a302ad8f33917ee1b2727733760c9b17b276536f9f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7236ff0fa7c3474bb3b15bf13ce8a970",
+      "statement": "app/api/users/role and app/api/users/promote are role-changing endpoints outside /api/admin that perform their own session and hasRole('administrator') checks rather than requireAdmin.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/users/promote/route.ts",
+          "version": "repo-file-v1:sha256:7a7022ef8e196458d7693bd23c466ebec80777d450a9f70196b065f7db3abdde"
+        },
+        {
+          "resource": "repo://app/api/users/role/route.ts",
+          "version": "repo-file-v1:sha256:2952e0f610b89df96c8861c83d81d0f8015e7a5efb6d3a5fe819aacdc2f06854"
+        }
+      ]
+    },
+    {
+      "id": "claim_e540196e6dfd4456a76d33582088fdb0",
+      "statement": "The only automated test found for the admin console is settings-client.test.tsx, which checks that the settings form modal closes after a successful POST to /api/admin/settings and stays open when isSuccess is false.",
+      "evidence": [
+        {
+          "resource": "repo://app/(protected)/admin/settings/_components/settings-client.test.tsx",
+          "version": "repo-file-v1:sha256:4c4a10fd2e27ee59fcacf13839a1a5b32b91f3aad09ec0cb7217d3ad500a34e5"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

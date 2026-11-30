@@ -1,0 +1,5 @@
+# Files
+
+- [Adding a Feature End to End](adding-a-feature.md) - Step-by-step checklist for adding a new domain feature to this Next.js and Aurora app. It covers the SQL migration, shared types, server actions, tool and navigation registration, the protected page, tests, and the lint and typecheck gates. The students feature is the reference implementation.
+- [Intervention Document Upload Flow](intervention-document-upload.md) - End-to-end flow for uploading, listing and deleting intervention documents through the Documents tab and /api/interventions/[id]/documents route, including auth checks, validation, S3 upload, database record, and what happens on failure. Also clarifies that text extraction is not part of this flow.
+- [Sign-in and Sign-out Flow](sign-in-and-sign-out.md) - End-to-end walkthrough of how an unauthenticated request is redirected to Cognito (authorization code with PKCE), turned into a JWT session, resolved to a database user via getCurrentUserAction, and later ended by local or Cognito federated sign-out or token expiry.

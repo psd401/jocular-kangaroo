@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3f4418953812feb956cbacc99a61914d68bba0a5ad9c5f97fa6b788836813a55",
+  "claims": [
+    {
+      "id": "claim_f7c55925a65f45f1b169894b422187da",
+      "statement": "The required pre-commit/CI quality gates are `bun run lint` (next lint with ESLint flat config), `bun run typecheck` (tsc --noEmit, strict mode) and `bun run test` (jest); CI (ci.yml) runs them on pull requests to main and dev with `bun install --frozen-lockfile`, in addition to a CDK build/synth job, and does not run `next build` (PSD CI sets build-command to empty).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L7-L60",
+          "version": "repo-lines-v1:sha256:4ffc3299b989c07471d276f3c10887dd56780dbafa10e4f93a16806d21a282a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMmU1Yjc5YjJhNWUyMTA1YmE3NWQ2ZDlmY2VlYzBlNDA3OWZhN2U5ZmNlOTcyYWIzYzMxNGUxZDU1MGNiNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZGUwNGE5MzhkOWMyOWU1ZTY3MTMzZmYwMWQyYjIzOGM4YjMzMzgzNzhjN2ZlZmIzNmE3NDdiMTBjN2JkZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZmI3MzdlOGUxYjllMzk3ZDJiNGZhZTVhZWNjZDUyYTYwNTQ4OTc5MjE2Y2EyNjZmNzJmNWUwN2RjYmRiZDkifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L12",
+          "version": "repo-lines-v1:sha256:9da01524396e726501c10c58b9293cd65b3ba867dd7aae239479101010de89c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ODNlY2M5NzY5ZTgwMGI5MDBkYTM3ZTFiYjdmMzExZDU0ZWRlZmU4Mzc5ZDEzYmQ4YWFiZDBiN2RhODk5OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:8338c43f8e3f28fbef6e5430b467e385dc376e128a152bb8641d4d0245d7fbd9"
+        },
+        {
+          "resource": "repo://package.json#L5-L14",
+          "version": "repo-lines-v1:sha256:304f1078f818816632cdf9b2f4c51d68b6d809b6317f806dd2b45aa18ee95a16:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZmE2YjdjN2FkYzExY2UwOThhNGE5Y2Y3NTJlYmQ4NWRkM2U1OGFjMGY4ZTgwNGQ5MzI5Y2FmOWI0YWJmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZDk4Mzk1NTY3NjYxYmI2MzJiNDVjNzI4NDNiYzIxM2MyOTc5YjFkMWUyOTI4ZjhlOThlZGQ1YjBjYWVmY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YTYyNjkzZmU5NTdjZWQyMWNlNWFiOGM3NWU4ZDMwOGZiNmMwMjRhNDI4ZGUzZWQyNzQ2ZDg4YWYyMWFjMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMjYzZTNkMGM1ZjhkM2M2ODQ0NmUzNjMyYWZmNmYxNDUxZjdlNmY2ODc4NzhlZmIyNzIwMWMxNzk1YjFkZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54a34e273d2546959f124fdf5a6d2aff",
+      "statement": "The no-`any` policy is enforced through `next/typescript` ESLint defaults (no-explicit-any, no-unused-vars, no-empty-object-type) and tsconfig `strict: true`; guidance is to use `unknown` with narrowing and the `types/errors.ts` helpers (isError, hasMessage, getErrorMessage) in catch blocks. The `infra` and `amplify` directories are excluded from the app typecheck.",
+      "evidence": [
+        {
+          "resource": "repo://docs/TYPESCRIPT_GUIDELINES.md",
+          "version": "repo-file-v1:sha256:11e2c5006c6c14ac1210477a3513fb763297454d7a513e213af4d7fd6d4a2d63"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L26-L33",
+          "version": "repo-lines-v1:sha256:8a4844bf2dc6dc07fdc555b9089b7af237aa9c964ca0483ac8688cebd4eabec0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE3OTk4YTgxZGNmZDA5OGNhN2QxYjRjZmY1OWFiYWQ0MDVmMzFmYWQxNWI5OWEyYmRjMWY2YTVlMmU1YzE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyNTljZDY1YTI1N2I2ODAxMDk0ZjU0ZDdkMWM3MjQwMmExM2UxMzQzOTY2YTBiM2JiNGI3OTZkYTA3MzMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA0OWU0NWQ2MTI1MDBlZjY2YjQ1M2M3NjYyNzUzOWI2ZmUyYjhlODBhNTExNWQxMDFmMjEwMTJmZTg4ZTAyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc3ZWJlNzg5NjU5YjJjZjMyODk3ZTMwMWJkN2NhMDJlNTE3N2VmNjBhYzJlMjQyZmM4N2VlNzFhYzZiZDliZiJ9"
+        },
+        {
+          "resource": "repo://tsconfig.json",
+          "version": "repo-file-v1:sha256:5ac2ee876dfa9c6c63b42f0c2e3d9db2bdff06986ea552f7d1e4372bf9feb23e"
+        },
+        {
+          "resource": "repo://types/errors.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:91f5f877fea86251e6ae0d136c41b6fcf4b67cebc94bfbcc604367fb1ba30002:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiY2JlZWE3ZTlhMTg5OWEzMTBmMmFkNDQ0ZDE4ZWE1NWQ2Yzc3NTE4ODM0Mzc1NzZhOTRjNTIyNDZlYjViYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_606f6042014343ddbd322affb6342a22",
+      "statement": "Console usage is lint-enforced by path: `no-console` is an error globally; actions/** and app/api/** additionally get custom logging/* rules (no-console-in-server, require-request-id, require-timer, require-logger-in-server-actions, no-generic-error-messages as errors, use-error-factories as warn); components/** and lib/hooks/** may use only console.error; lib/env-validation.ts and middleware.ts have no-console off for Edge Runtime. Client code must never import @/lib/logger.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:8338c43f8e3f28fbef6e5430b467e385dc376e128a152bb8641d4d0245d7fbd9"
+        },
+        {
+          "resource": "repo://eslint-plugin-logging/index.js",
+          "version": "repo-file-v1:sha256:4d29396a60cfc15916aa13dc4f8561c776ff7b29d53fb7ce1b34b553561f9bb1"
+        },
+        {
+          "resource": "repo://eslint.config.mjs#L28-L86",
+          "version": "repo-lines-v1:sha256:d21c67a307f4aa829f4e39c90eb65716fd2353167a8e537a90e2691eabae38e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ODZhOWIzYzk4NGM1ZmFmMmZmOWQyMjM5Yjk5ODY3MTVlMDEyMjQ3NzMwMjdiNzIyNTQ1ZGNjMDBiNDg4OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNmYyMTc0YjM1YmQyN2YyZmI3NTA5MWQwZGJmNzUxOTVmNzIxMWYyMDJmNzJlZWEzZDc5ZTI4NmJlZjU0MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZDQzNDZhNDVmYTc3MzgwNzJkZTZjMzRhYTgzOWMwZGIyYjg2YTlkZWU5OTIwNjJlNjQzYjJkYjE1ZDBkNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3eb1a6339bf84939bf264cade0d01487",
+      "statement": "Database access rules: all queries go through the RDS Data API adapter (`executeSQL`/`executeTransaction` in lib/db/data-api-adapter.ts) with parameterized named parameters, never string interpolation or direct connections; the adapter already converts snake_case column names to camelCase in results, so callers must not convert manually.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:8338c43f8e3f28fbef6e5430b467e385dc376e128a152bb8641d4d0245d7fbd9"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L112-L170",
+          "version": "repo-lines-v1:sha256:90712b57fa1e6184ca6235d27f4f3b402d5e402c756c8cfb98153007a8ce0e62:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NmYwM2M4NzU4ZjgzMDJkZmM3MWU3ZGQyYmM5NTc2Y2I2MDg4NmY4NzI2Yzg2MzEzYzRkZGY5NjI3ZTdiZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZTg4NDM4ZjNjNjJlZmVmYWIzNjY2MjQ2NGEzZGNjY2JjZGY4YjdlY2E1M2EyNjA5MGQxMDFjM2I1NTk3ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMmI0ZDkzYTJjZWMyMGVlMWJjYzY5ODZiZTAzMzMxN2Y3MDBiMzI5MDgyYjM2MzVhYmIzNGRhNWNhMjBkZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZDkwOWI2OWI5YmI4NWFkN2M2YTFlYTRmNTRiMzljOGQ2MjI3OTJlMDdjYWNhNmZjMTQ4YjRiYjczMzNlNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ed0960d1e1a4176bd32f21cca9196f6",
+      "statement": "Migrations 001-005 in infra/database/schema are treated as immutable initial-setup files that run only on an empty database; new additive migrations (006+) must be registered in the MIGRATION_FILES array in infra/database/lambda/index.ts to be executed (currently 006-010).",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L22-L38",
+          "version": "repo-lines-v1:sha256:d3bad34de8ebc2fbe0a4f503d08e3cf0529af7d3277db2151a3b88bf5fc87a0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNTI1NTc4NTBiYmE3OWJjZjEyMjkxNWQ4OGY4ZDVlYTg0ZjgwZDNjZjZhNDkyZmNmNDZiMTlhMTg5YmNlYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNGM4ZjRhOTE0NzNlZWI5ZGFlZDdiNTJjZWYzZWVkNjIxZDc0YTZhYjdhZmRjMzk0OWI3ZTVhOGU5NDM4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkYjlmNDRjNzE4NzYyZDFmYzBlZDdhMzg0MGJlOWQxZTVkMGNlNDJiNWVjZDJmZGQ5Yzc2ZjJmMjI5MmI1NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89f1da1089804d08a74be03fe43c888b",
+      "statement": "`executeTransaction` begins a Data API transaction and runs statements through `executeSQL`, which does not take or pass the transactionId, so statements are not demonstrably bound to the transaction; callers should not rely on rollback semantics without checking the adapter.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L162-L240",
+          "version": "repo-lines-v1:sha256:150e9f586c965d5c95f26a96ffd4b6cbe4ef58083b04ba3490affb7671675bce:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNDJmMzc4NDA4OGQ2MmNlZmU5YjdhMGQwM2I1MDk0YTFjMWU3MGVlMzRhYjdlMjAwZGYxYmM4YWNhMTdmMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViODhhOWNlYzFmYWYzOTkwNzRkNTM0ZGNkNDYwYzYyNjU1MmViZWUwN2U0ODYzMDMzMGZkNzM0ZjdkYzcwNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMjg4MjQ0MjZiNjA2ZDNmYTg5OGNkNTQxOTBhZWZlOWU2ZmFjYjkxMjY2YjNiMDk2YzEyM2U1MzA1YTczY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_baba67bbb33f46b09b8a8f97df31e81b",
+      "statement": "Documentation drift: `ErrorFactories` is referenced by CLAUDE.md, CONTRIBUTING.md and the use-error-factories lint message but is not exported anywhere in lib/, so error creation uses createError/handleError from lib/error-utils.ts.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://eslint-plugin-logging/index.js#L270-L330",
+          "version": "repo-lines-v1:sha256:bd037aea93c77ed3106d595b41257c27e3b5c7bc6735d85572e4703609a18d5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNTYwZGY4MWNhNDY2MzE2YjMyNzc0NWJhZTZkODM3ODNjYWVlOGE3OTg4NmM4ZjA2MjMxYjM0ODVlNjAxOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlYWNjYzhlNzMxODQ4YmNiOWY3YmNlY2IxOTcxMTg4ZDY3MTM2MTI2YmQyODQ2YWQzNDIxZDZjYTIzNWNkYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYjJhMTg4ZDI3YmQ3MjhlZGVjZTE5OGUwZjU4NjU3MTNlYmNlYTNhM2RiOTQ3ZTM3NDc0MTVjMGZjNjQzNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMjFjOWU4MDJmM2FlMTVhNjJhNGFjMWRkNDFjNzA5ZjI0Y2Y5YjBkMTQxZjZhODkyMThiNGVmMzUyYTk1ZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc24c1c63a324e978342294934cf946f",
+      "statement": "Security practices: routes under /(protected) require authentication, NextAuth uses JWT session strategy, permissions are checked with hasToolAccess, secrets live in AWS Secrets Manager/.env.local rather than the frontend, and PII is protected via sanitizeForLogging; org security scanning runs on PRs, pushes to main and weekly via security-scan.yml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:3077649f4d19118dc05a3f9043fc3703c6dfdf0d6cb46acbb5cf165f31f5e3be"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:8338c43f8e3f28fbef6e5430b467e385dc376e128a152bb8641d4d0245d7fbd9"
+        },
+        {
+          "resource": "repo://auth.ts#L115-L120",
+          "version": "repo-lines-v1:sha256:9c3c5c9b362db27274bdeed7ac0d7a415c85d33a9c16b01b9d54a775119af4b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk5MmRiZGI1NjZiZWE0MzFjNDg1NmJjNzdiMDEyODZjZDljNjIyODdjYmNmNjQ4ODgwZTU5YjU2ZTJkZTViMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI4YzkwNjNiMjcxYjkyMjAwOTQwMGQ5MTRmNmQyNDZjYTRlYjRiNDFmNTk1NjgzOWY4NjZlZDcwZWZmMjgxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QxNmEwNWJkZjg2MWEzZDA4MDg0OGQxY2EyM2U2OTM3YjIwMTA4MDI4NzRjMGJjNDM5ZTNiZmE4NzRjM2Y0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_030aa9f85e724d71a7a4738f0ab55da8",
+      "statement": "Project conventions: bun is the only package manager (bun.lock committed; infra/database/lambda keeps npm because CDK bundles it with npm), files and folders use kebab-case, imports use the @ alias, PRs target dev not main, and PRs require CI passing plus at least one reviewer.",
+      "evidence": [
+        {
+          "resource": "repo://.github/pull_request_template.md",
+          "version": "repo-file-v1:sha256:1c2aa9dffaf781ac02564631dac77f87335fe005c55ee0823a36ca4f80fbd539"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:8338c43f8e3f28fbef6e5430b467e385dc376e128a152bb8641d4d0245d7fbd9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

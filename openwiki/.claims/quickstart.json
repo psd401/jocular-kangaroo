@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:848a3b37c6d477d7f6162419fa436874d68f7652c666bcb94b94b1c734a85ea6",
+  "claims": [
+    {
+      "id": "claim_160095e440c04e4ab9460f4160712df0",
+      "statement": "Jocular Kangaroo is a single Next.js 15 App Router app (K-12 Intervention Tracking System) hosted on AWS Amplify SSR, using Aurora Serverless v2 PostgreSQL via the RDS Data API, NextAuth v5 with Cognito, S3 for documents, and AWS CDK under infra/.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L30-L45",
+          "version": "repo-lines-v1:sha256:90e76e0798d274d73e480f7ff7e36a218a39b5426702d34d3381fe87081e78f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZGJmNDIyNGNlN2IzZWM4ZjcyYWM5MjJkNWUwNjViZDk0YjVkM2EwNWUxYjYzNzFkNWM0ZmMyODU1OTNkNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNTAxZGIyOTM1NmYzMzI0ZWYwYzYwNTViYzY3YjllYWU3MzIyMTdkYzRmYTczMjM2ZTdkZmZiMmNmNDNjMDAifQ"
+        },
+        {
+          "resource": "repo://README.md#L1-L30",
+          "version": "repo-lines-v1:sha256:d56fad79cffd19bae3d232c825c90ad836743a34170d57b7c9ae25872a85c9ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjU3NzU1NDdmYzk5MmJmODc5YjZmNTVkM2EzY2NkMjY5YTE5OWVlNWRmMGVmYWYwZTIyNmY0MzNlODAyMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNzhkNWJlYWUzNDkxNDdkMTIzODczZjE4MGU1Nzc1ZDg1OGY1NGVlY2QwNWU0YmMwNDg4ZWU3ZjdlNWI2OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYzVhNzEyMmZkNDlhZDAwMWJmYmMyNGU5ZmVkNjllMWJkODllMmE4YjhhMmE2ZDRmOGVkNjQxNmUwZDU0N2QifQ"
+        },
+        {
+          "resource": "repo://package.json#L1-L20",
+          "version": "repo-lines-v1:sha256:17813740db018727dc21661a959781824b289919767764ca21d817173023ebb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1YzM5ZGEwNjU0MzI2ZDZmNWUxZTlkYWM2OGY4Y2NhMTI2YTgzNmMwNTQ4NDQ2MmUyNmVjOTUzNDNkNWIxYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMDc1MjBkMDdkMGM2NmJiMDRkZWEzZWRiZGE1ZTU1N2VkMDMxYWVhY2U0NWEzMTNiOGYyZDg4MjYxYWVmNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7616400c69b84de1a3978f4c5f82efa7",
+      "statement": "Project scripts: bun run dev/build/lint (next lint)/typecheck (tsc --noEmit)/test (jest) plus drizzle-kit db:* scripts; bun is the required package manager.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md#L5-L9",
+          "version": "repo-lines-v1:sha256:81cb5a2c233de664ad3288121c6c0c60ae24c5cea06856197562dd9a99f63516:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3OWRmNjZlNzM3YzZhNzE1YTEwZjRkZDc3MzBmM2I4NmQwY2VkZGM4ZTU4OTY5NGNhODJjMzE1MDhkYzU0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxZWY1NzE0MGIwZDFkODg1YTIwYzA1NjE0NjRmN2NlYjdlMjhkNDllNWQ2YmE0NzE0MWY2NDAwYjMwYzY3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I3Y2EyZDkwYjQzNmUyYzZlZWYwMjk5MDU2YmJkOGM3ZTNiMjkwMjc4ZDI4ZThiYjhmMTFhYzdjNDVkMjQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkxODMxYjA4NDA3Njg1YTU2MzI5MDllZGNiNzQzYjA0NDQ1YzM2OTY4NjMyNzA3NmMwMTU3Y2FkZTIxZmVmZCJ9"
+        },
+        {
+          "resource": "repo://package.json#L6-L20",
+          "version": "repo-lines-v1:sha256:01e7583e1f67d124b6a63b4698e9de7dc0abba3a32a6cf7b2e420d11cc8741a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1YzM5ZGEwNjU0MzI2ZDZmNWUxZTlkYWM2OGY4Y2NhMTI2YTgzNmMwNTQ4NDQ2MmUyNmVjOTUzNDNkNWIxYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5Y2U5OWJmYmZlNTU3ZWU0MTAzZjgxOTNiMjg5Njk3YzY0MDUxNzA0YjhjNDkwNDczNmQ4MGI2NThjMGMzNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMDc1MjBkMDdkMGM2NmJiMDRkZWEzZWRiZGE1ZTU1N2VkMDMxYWVhY2U0NWEzMTNiOGYyZDg4MjYxYWVmNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d034e854ca4420c9612dcc27cc1993e",
+      "statement": "Migrations 001-005 are initial setup files and 006-010 are the additive MIGRATION_FILES in infra/database/lambda/index.ts; new migrations (011+) must be added as SQL files and registered in that array (CLAUDE.md's 001-005 wording is outdated).",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L22-L22",
+          "version": "repo-lines-v1:sha256:d53360af5fa39497bf8ee57de904e2c966e04264d705c7b81400c6614e844bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUzMzYwYWY1ZmEzOTQ5N2JmOGVlNTdkZTkwNGUyYzk2NmUwNDI2NGQ3MDVjN2I4MTQwMGM2NjE0ZTg0NGJmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUzMzYwYWY1ZmEzOTQ5N2JmOGVlNTdkZTkwNGUyYzk2NmUwNDI2NGQ3MDVjN2I4MTQwMGM2NjE0ZTg0NGJmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI4YzJhZjY0Mjk0MWJhNjExZTU4NGE4ZTZjZTg4NDA3ZjA2YjM0YjMyNjkzNDgxYjU1YWJkY2UyMjc1MDM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNmMzg5ODk4NThiZTJlZjgwZjI3MzQzYjk4NjY1OTY5M2EzZWE2YzI4NDY2N2NkM2Q1YTQyMDIyMzQ4YTZlYiJ9"
+        },
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L21-L38",
+          "version": "repo-lines-v1:sha256:4848cb3c3e4eb67b8551e1587407a79953485b240a90ed4296dc278da6af098d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNWUwNTg0YWI4YjRhMjUwODdjZmM4ZjBkNzU1MzUxZGI1MjBjMGM2YjZjNGQ1ODVjNmIxMzg4ZjY4MjBlOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkYjlmNDRjNzE4NzYyZDFmYzBlZDdhMzg0MGJlOWQxZTVkMGNlNDJiNWVjZDJmZGQ5Yzc2ZjJmMjI5MmI1NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bc88b26c53c484f993a182823cffab8",
+      "statement": "ESLint enforces no-console as an error, with custom logging/* rules (request ID, timer, logger, no generic error messages) for actions/ and app/api, and allows only console.error in client components and hooks.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L30-L85",
+          "version": "repo-lines-v1:sha256:d2c954fa1a46f999017a17d8ef5be868a28bd555f56dd780538cf7ebddce31ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiOTkzNDMxYTY5ZDlmMjJlYjIxMmJjNDkyM2U4ZjIxZDFkOWNmNzJhMDY1YzYzNGVkNTYyMDUwNjI2OWQ4MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2M2Q1MzVjZTM4MDYzZDZiNGM1MWQ4YzM4NmE3ZjliM2U1ODBhMTRhMTBjMDdiMTk4ZGZhZjE5YzkzYTNiZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmM5OGY1NWIzNmQ4NmY5YTkwZmY5MzI0Mzk4NWE0MzZhY2VlMmQ3M2QzMTg5MjQ3ZDQ0ZjMxMzE2YzU2ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYjdmNDBlYmJiMTNmNjY5ZGY5MjllMjRiYzJhYzg4MTAzMWMwMjQ0Y2YxOTUxOGU1MzU1YWZkODg0MTkyZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74b5ae0daeb84abd9be12e9d953af7f5",
+      "statement": "middleware.ts is the authentication gate: non-public, non-static paths without a session user id are redirected to /api/auth/signin, so new public routes must be added to PUBLIC_PATHS regardless of route group.",
+      "evidence": [
+        {
+          "resource": "repo://middleware.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:c960a59781007f6a01905788c427440cdb8f210aa04514ef551f93f486433fc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGU5M2Q5YzE1MDA4ZGM1YzNkMzM2ZWZlZjc1ZTYyNjI1MGQ5YjI0NDA4MTU0MGI1ZDZlNTMzOGZkYWM4NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2IwOTM0YTZmMmFhNWE0MGQ2YmU1ZDY0NzkyZjA0NDc0ZTY2OWI2NzA5OTMyYTdjMTdlMTZjOGJmYmZmZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da583b360c364ec48e6b779cd163dbdd",
+      "statement": "PRs target dev rather than main; the CI workflow runs on pushes/PRs to main and dev.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L10-L10",
+          "version": "repo-lines-v1:sha256:18e7e44da604c0cda6a73e005459d50d3f9fe35cb752cbdff7d2fd5e7cb53996:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlN2U0NGRhNjA0YzBjZGE2YTczZTAwNTQ1OWQ1MGQzZjlmZTM1Y2I3NTJjYmRmZjdkMmZkNWU3Y2I1Mzk5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlN2U0NGRhNjA0YzBjZGE2YTczZTAwNTQ1OWQ1MGQzZjlmZTM1Y2I3NTJjYmRmZjdkMmZkNWU3Y2I1Mzk5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJkZWEzODhhYWNhNDg3M2NkM2Y1NzMzMzJiNTdmMzk2ZmJlYmZhMzRiZDNhMjNmYTU1MzIxZjBkYTBhMTE0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlYjRkN2VlMzJkYjM0OTZiZGI2YzM2YzdjZDhkNDgzNWM4OWViZTI0ZTY4ZmJkM2ZmOWQ4ZjRhZTU3YzQxMSJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L24-L24",
+          "version": "repo-lines-v1:sha256:703fc1c1f374b9c93afff769aeb1a7f5a607969caa3ea655a5eb7f2c7e5a93c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_85aa0731078e41948acd2f50d7476ced",
+      "statement": "The data adapter maps snake_case database columns to camelCase automatically via snakeToCamel, so callers should not rename fields manually.",
+      "evidence": [
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L125-L135",
+          "version": "repo-lines-v1:sha256:d556de4fa9a1eefb07222e44d8e6ef0f1da354cef1ba5cd14f089d68f52eebfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YzFiYjNlODU0N2NkODc0Nzg5YjI3NjllN2IxNjVmYTE2YzNhNjY3MDk2N2FjZjExYWM1NGNkNTY4ZWE0NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMjBiNGM5NDQ5YmE4NjJjMmJhNzQ4MWJkOTEzMDIwMjcyNWM0ZGRiZTE1MDljOGZlNWJlN2E1M2MwYjVlNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMWZhYmQ2Y2MzNGMwOGIyY2I5MzBiZDY1ZTVlZWYxZmM2NDlhMTczYTYwNzQ1MTcyN2Q2ZTA2ZDY5MmQzNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NDc1ODE4ODYzMDQ0Mjc4NmZhOWM3MGFkZTY1ZDUwMzFlMzYxNTlmMzU5YjdmODZmYzIxNTIwOWMzMzNiYTIifQ"
+        },
+        {
+          "resource": "repo://lib/db/field-mapper.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:5aa0cb0bbf2cadef7f5dca4c55d69db1784b95f6c56386fc3203c7110cfefc18:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNWZjNDk3ZDJiYmIyNmZhYzhkOTlkNjM3YWRlN2Q1NzEwYzViZjlkNTkxYzhhYTNmZjAwMTdmNDU4YTgzMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}

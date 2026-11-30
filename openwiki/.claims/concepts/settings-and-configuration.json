@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:77ee9de3d500f89e28e43eb7ef575b8f189141640b3d4044381bc740d370e3ce",
+  "claims": [
+    {
+      "id": "claim_bbfb736f889140088c3938a06af14c99",
+      "statement": "getSetting resolves values from a per-process in-memory cache (5-minute TTL, caching null results too), then the DB settings table via getSettingValueAction, then falls back to process.env[key]; DB errors are swallowed and fall through to env, and env values are not cached.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L86-L103",
+          "version": "repo-lines-v1:sha256:6566c035e99f80d211b2a083e14c28fa173d71930f95550df8a0e93599145fef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTAxNzQyM2VjMWI3ODZiMDU5NzY4N2QyYmY1MzE0NjdkM2NlMzJjMDNmOWVmMDAxZmI0YWY5ZTM1MzE2NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjZDM2YzQ4NjE2NWRiYmY4OTkwN2M4MjA4ZmE5ODhiZWVjMjY1NmFiNDU0ZjVmY2EyNGUyZWJjNTBjODcyMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5M2YxZTNkZjNjODczOGMzYmYwZmU2NGM5N2E3YWRlNGVkNTM4N2U0YzBmNjM5MDhiNzFjYzFkNDJmMWZkODUifQ"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:08046da94037ffb93072b9e7582e51b5850885267667fc9a294eeac991ceb16d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MzYzYmU2ZGFkZGY4NTE1MzUyMTE5OTgyZGYyN2JiMzJjZTg2YmVjOTMxMzBlODdiZmIwYTlmZThjZGI3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTMwNGZjZDdhOGRkNDUxMWU1YjNlZjYzZTVmMzc4NTZkOTVjMGQzOWM2MWZlZWUxMTg1NjRiOTQyOWI3YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxY2U0N2Y2ZGRmZTkxZDViZGFkYzk4ZjE4NGFkYzgzNTRkNmU4N2E2OTg3NzlkYTI3NjA2OTlmZTRlNTJmMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_528aab0e32244f58ba0b07d66d8c8ff0",
+      "statement": "revalidateSettingsCache clears one key or the entire settings cache and also calls clearS3Cache; upsert and delete actions invalidate the whole cache after every write. Invalidation is local to the process.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L106-L270",
+          "version": "repo-lines-v1:sha256:4465467589daf4b29274e069909808b994d8127f8f5aba6eb51386e2f1bd5018:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhODhmNWQwOTBjYzVlNmY3NjZmNWRiYjAzMGQyZmE0NzVkZDZkNTYxMGI2Y2U4ZDNiMTMxY2YxY2M3ODg4ODg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhODA5MjA0ODRhNTFjNzlhZDFiY2Y2NTE1YjVlMjllNmE0ZjcwNGFlNmIzN2IyNzFlMzk5NzI0MDk2MzNiYTkxIn0"
+        },
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L18-L50",
+          "version": "repo-lines-v1:sha256:b1b84594596e40bb76dd1e3873d5a784d61f655e50ff811d72cbc309ed640735:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNmFjM2JlMTgwZjgzYmRhMWUyYjkxOGVkMzAyMWQxYmJjZjQxMzRhMmQ5NTI2MTczMTYwZGMyMzNjY2FjMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2OTYzNzFmZWRiNGZiZGQxMWNiNDE4NjVmYTMzNDg3NWMwMmMxZmJkZmQ1OGRkZjI3NzZjMmViMGE3MTM5MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MjhjNzg2OWJmMmMyZWFkMmUwYmY3MTlhNWE2OGY5YmJhNjExNzliN2QxZDUwN2M3MmMzZjgyNWFlMTFjNDMifQ"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L55-L66",
+          "version": "repo-lines-v1:sha256:508c9a7c55eb73abcabcf2962c593d7ec0072211366fde7542a8679f07072b45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YmFhYzMzZTJhY2IzNDMwNTZlMGQyZjE2ZDEyYmE2NzhjZmYyYjBkOTY4NzIyZjllYjAwYTVlMzU3MmQxN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMDJmOWIwOTM0ZjMzNDc5MTg2N2FmZTg1OGVlMjk5Y2MzMGM3MWFlOGIwOWNjYzVmNDJjM2IzZGM5YTNhYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNTM4MDRiNDNjMjllNTc4MGY0ZTcwYTQyYmI4MjViNzU4ODVkZjFiNzdlMzcyMmU3Nzg1YTMxZjZiMjg0ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57d5e484d6ec4b1e81f66abec51c475f",
+      "statement": "The typed Settings helpers are consumed in the current code only by the S3 client (Settings.getS3) and the GitHub issue action (Settings.getGitHub); AI-provider getters have no callers.",
+      "evidence": [
+        {
+          "resource": "repo://actions/create-github-issue-action.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:6c370f5dc617980b65a8aa99575e72fc23afd19b4dd43f629740d83db125bbe4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNTYwOTFhZWVhNjJlMmNmMWVmZmMwNDJhYTY3OWI1YTZkN2UxYjViMzcyNzJhY2EwZjAzODNmZWY3NzcwY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkMTk4MDMxZDg0NzQ3NmRmNGUwMWE4YzgwOThlOTc3Mzk1MGU1YWI1M2Q3MTAxMjFjZTAyMzFmZjJkN2VjOGEifQ"
+        },
+        {
+          "resource": "repo://lib/aws/s3-client.ts#L15-L35",
+          "version": "repo-lines-v1:sha256:d1e399229404c9488882314461f30b4e496bdc9bc0989040889e6fc2abd2f1a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNTVjY2E0ZDVmYmU0NDFlM2NkMmU1YWZiOTc0MDU4YmY5ZGZkOGYzZDkxMWM1NzgwOWUxYWI1MTc0MjU1MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMzA2ZjUzZjFkMzY5ZGYzNTQ4NDcyNmNlMDkwZWU3ODZkMTNhNTM3NmVlMmY0YzgwMjgyM2JkODBjYWU5NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmYjNkNjIyZTlmYmYzNzNkYTFlZjdmMmEyMTMzZjM0NTg2NWY5MDU2MGJiZTRiYjA3MTBhYzY5MDQ1ZDFhODYifQ"
+        },
+        {
+          "resource": "repo://lib/settings-manager.ts#L78-L134",
+          "version": "repo-lines-v1:sha256:6e4bf64c7c70910a15eca2e0ed86cd0df2b8ae6f550a2c5d8f849a402bab037a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNjllZjg0YjI1ZDZkM2IyYTZhNzBhZGMxYmUwOGIxZTY1MTZiNDgyMjdmOWFmYThlZGM0NzZmZDgzMDY0N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25566195d4d84fb0842c4ac073b37cef",
+      "statement": "Secret settings are masked as '••••••••' in list and upsert results with a has_value flag; updating an existing secret with an empty value keeps the stored value; only getSettingActualValueAction returns unmasked values, admin-only.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L106-L240",
+          "version": "repo-lines-v1:sha256:72c83f3f2970f261fa7eca5cbae692119ed1191728ba623c3cc99694fac22d45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhODhmNWQwOTBjYzVlNmY3NjZmNWRiYjAzMGQyZmE0NzVkZDZkNTYxMGI2Y2U4ZDNiMTMxY2YxY2M3ODg4ODg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlNjI5NTE2YWNiYjBiMWNhMWM0NzQ5ZTY2ZTk0Nzk2ZDkxYmZhOWI2MDNjZmVmNmFkZTJjMjViZWUzN2U2ZDYzIn0"
+        },
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L273-L298",
+          "version": "repo-lines-v1:sha256:089d5e5520bbe071ad25fba32d2aaadf36c7501d156768804c4e4b6099a5cf89:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYmYxYzY5OTJiZGNjMjY2NmI5NzJlYThjMWYwOTY1YjM1MWViNjI0MDNkYTA0YTZmOWQ3M2FiZmVmM2I0N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczODg0MDdmZWYyNDk0YzMwNjI3NWRhMzYzYjQxMWE1MmFlNmEzY2YzOTc2N2Y0ZGZlMWI5NmIyNzJhYjFlZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZjNkMzZkYzUyYmFhYzY5NjljN2Q1OWU3NWFmOTI0YjIzMDAyMWVhOGY5N2FlODNmMWRlMWVkYzdlY2U5NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkN2M1NjFiNmU0MmFiMmQzZDBkMDI5MjczNjhmMWVlZWNkZGRhNzRlM2FkNjM3MjhmN2EzNTBmMTE3NDA4MmYifQ"
+        },
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L43-L83",
+          "version": "repo-lines-v1:sha256:c721e94a54467a7b4b88c4a1de2f08b811a3c6c908b75d34f018fb0176a92c01:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYzg1YjQzNzgxYjUxNDBiNzIzZTg4ZDZhM2U3OWQzMWQ0MzIzOWY3YzVmNGE4ZTI5N2IyM2VhNjJhYWQ0YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOWI1ODQ0YzdiOGFjNmFhOTlhZmE5ZjY5ZTAwMzY1NGI0ZjhiYTE4ODJlMjgzNDM5ODIxMzJlMTIyMTYyNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMmFiMWMwNDMwZDk4NDJiMWQ1YTYxZjM0MTQ2OTA5NDRlYmFkMmY2NjgwZjg4ZTVlMmY4MWM1MmRhNGU5M2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bb6ec3ff77a4fd8b141dd8aea06c602",
+      "statement": "All settings management actions require a session and the administrator role, and the /api/admin/settings routes additionally call requireAdmin, so admin is checked twice; getSettingValueAction is the internal unauthenticated exception.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L43-L327",
+          "version": "repo-lines-v1:sha256:82580b7571983e68e59058d184bc2fc7db87dbb9a8b00caaf7137366e492f2ef:eyJzZWxlY3RlZExpbmVDb3VudCI6Mjg1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTBiMzZhYTc0YTU5YmNmNGE4ODE4NTgzN2Y2NThhZmFmMzY0NmVmZjJiYjE2YzM5MjhkMGU5MzM1ZTk0NWQyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMDliNTg0NGM3YjhhYzZhYTk5YWZhOWY2OWUwMDM2NTRiNGY4YmExODgyZTI4MzQzOTgyMTMyZTEyMjE2MjQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/import/route.ts#L24-L59",
+          "version": "repo-lines-v1:sha256:77bcb93fd62516231abbb174c78917ea521813ebcf70b260db34ed3fd56f7233:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZGYzOGNmODhiYjUwMjJkNjM3NGRjMWQxN2RmMmJhZWM5NjNmNWYzMmE5Yjg2NzMwZWNjYmZlN2M3OGU0MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/route.ts#L1-L53",
+          "version": "repo-lines-v1:sha256:1b9584ce3a381b46bc8cf8f4fbeca55a6be2c4b9b916c1dcc9c7169d6a461c9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MjQ1Y2U0OGY1YTJkMTcwM2MwNjZmOTgyYzFjMDI2YTNhODNkY2JlZTZkYWVkZDcxMDg2NzNjYjU3ODc0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/test/route.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:746ed04cfc6b95646589d3f5972a7c84c4563d9c4f70b5dad3183cb00dc0db29:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MjQ1Y2U0OGY1YTJkMTcwM2MwNjZmOTgyYzFjMDI2YTNhODNkY2JlZTZkYWVkZDcxMDg2NzNjYjU3ODc0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d668648cd2ba41f6a0b4f8748b77c406",
+      "statement": "The import route copies only an allow-list of 15 env keys (AI providers, S3/region, GITHUB_ISSUE_TOKEN) into the DB via upsertSettingAction, overwriting existing values; because the action returns failures instead of throwing, the imported count includes failed upserts.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L106-L240",
+          "version": "repo-lines-v1:sha256:72c83f3f2970f261fa7eca5cbae692119ed1191728ba623c3cc99694fac22d45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhODhmNWQwOTBjYzVlNmY3NjZmNWRiYjAzMGQyZmE0NzVkZDZkNTYxMGI2Y2U4ZDNiMTMxY2YxY2M3ODg4ODg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlNjI5NTE2YWNiYjBiMWNhMWM0NzQ5ZTY2ZTk0Nzk2ZDkxYmZhOWI2MDNjZmVmNmFkZTJjMjViZWUzN2U2ZDYzIn0"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/import/route.ts#L6-L59",
+          "version": "repo-lines-v1:sha256:94b517294801b93bc1e79321e78b65541a8f999125bc9f58b8adf7d05add4d03:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZjAwMjU1MzA5NjI1ZjgwYWVhYmUwOWQ4YzY1MDY0MTVhMTEyNDVkZTYxYjRhZmU5MDA0NDZiNWZmM2ExZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZWU5NDI4ZjQ4NjY2NmFlZDg1MWMzZTdkYWEzMGFmNjlhMTUyY2M4OWM1ZTdmMDI3ZWRiNjkyYjc1YzMyNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8680f6abb1af49e296478a2712d05892",
+      "statement": "testSettingConnectionAction is a stub: known keys return 'not yet implemented' success messages and other keys return 'not available', so a successful response does not validate credentials.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/settings-actions.ts#L301-L327",
+          "version": "repo-lines-v1:sha256:8efd54f827ab63e6895dfcaeec12b010089c214f4ae23695bf86ce44d90fb6d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NTIwOTAxOWE4ODRiYzA3MTM5MWQwMWZlYTU1ZGVlNjA5MmU4MTllMWQwOWExMTA3NjQyNTgyYzZhOTA3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/admin/settings/test/route.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:746ed04cfc6b95646589d3f5972a7c84c4563d9c4f70b5dad3183cb00dc0db29:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MjQ1Y2U0OGY1YTJkMTcwM2MwNjZmOTgyYzFjMDI2YTNhODNkY2JlZTZkYWVkZDcxMDg2NzNjYjU3ODc0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5494577233f0431ea6a740085ccf55c2",
+      "statement": "lib/env-validation.ts defines a static ENV_VARS list with required vars (AUTH_URL, AUTH_SECRET, Cognito client id/issuer, RDS ARNs and DB name, NEXT_PUBLIC_AWS_REGION, S3_BUCKET_NAME); validateEnv returns missing/warnings, requireValidEnv throws EnvironmentValidationError, and neither is called anywhere else in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://lib/env-validation.ts#L14-L100",
+          "version": "repo-lines-v1:sha256:7fb62539ecda3669883b842d636acfbe66b4834cbe7867eba8ad9601a64d7ead:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MWMwY2M0NzgxMjljNTE5YTU2ODQ1NWZlYjEzYzY4ODYwMGI0YzA1ZGY3YmVhM2VhZWRiMTRiNjA2ZDI0YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZjk1YzY0OWQxZGIyZDMzNjQ0ODdlYTc1ZDhlZjgzNTEyMGNhZTFkMjkxMzViYTE3MTA2OGVlOWEzYTE0N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd70c72abe824d6cafbdd9c1cd9f2304",
+      "statement": "amplify.yml writes only env vars matching ^AUTH_|^NEXT_PUBLIC_|^RDS_|^SQL_|^S3_|^NODE_ENV into .env at build time, so other variables (e.g. API keys) are not forwarded; it builds with Bun on Node 20 and sets no-store caching on /api/*.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml#L1-L78",
+          "version": "repo-lines-v1:sha256:d9aa3aa56666d28718522399665392a8f5c410dd7db81c365781ca009a7a4010:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YmZjYzZhMTRiODNlMjE5MmI4NjczNjc3NzI1Yzg0ODgzZWU5Y2QwYzcwZTQ1YzllYzA5ZGFhOGYyYjI4NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNjc5MmE0NTMyOTE2Mzc5Y2VjOTZmYjczZjQyNWQyYTMxYmRlYmIzNzRjZTczYmE1NWQ4NTVhMDRjYmE5N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/ENVIRONMENT_VARIABLES.md#L64-L90",
+          "version": "repo-lines-v1:sha256:f138c1b5bcaa126f73add58a15a4f24c444a33715b6156cd5dc3bc2abeaa2ed4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ODAzZGY4YWE0OGExM2FhODdkNWU0NmUzODQ4Yzk3MTdmODY1NTdjZmJhMzA0NGRkYTc0MDE2NmZlZWU1MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNTZlNWY5ODE2MThhZTc5MzRiZThkYmNmMzM4OGM4ODAzMjAyNmMyZDY1YWQ2NTQzNmU3OWI0NzhkYjI5ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyY2U3MzEwOWY4NjZkNGRhZDdiZDNjNjZmZWQ4ZGExODU2ZmY5NWQ5NmM5N2I5MmMxMjBiZTlhYzAyMzA1MTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4617551ad8a4335a114590340a99397",
+      "statement": "Amplify supplies AWS_REGION/AWS_DEFAULT_REGION at runtime (AWS_ vars can't be set in the console), NEXT_PUBLIC_AWS_REGION is the fallback, and the WEB_COMPUTE platform needs an SSR Compute IAM role with RDS Data API and Secrets Manager permissions.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ENVIRONMENT_VARIABLES.md#L35-L90",
+          "version": "repo-lines-v1:sha256:fce7d2eaff374436c71b404e8631c3d0522228f23e9368eba2459830982cc998:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZjVkMmVlNWY2M2E5YTNlNDcyNTRjYzRmM2FiNjI1ZmJlMjAzYmY5N2RkYjZlMGM3Nzg1M2VlMTc0YmI5MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNzVjYzZlNGM2ZmMwYjMxYWIzNThiNzA5YzJiYzhiZDJkOWU0MTA4YzMyODUwNDliN2UxNWExYTUwYmU1ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyY2U3MzEwOWY4NjZkNGRhZDdiZDNjNjZmZWQ4ZGExODU2ZmY5NWQ5NmM5N2I5MmMxMjBiZTlhYzAyMzA1MTQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:11:49.873Z"
+  }
+}
