@@ -21,7 +21,7 @@ cd infra && bun run cdk deploy JocularKangaroo-FrontendStack-Dev   # Deploy sing
 1. **Type Safety**: NO `any` types. Full TypeScript. Run `bun run lint` and `bun run typecheck` on ENTIRE codebase before commits.
 2. **Database Migrations**: Files 001-005 are IMMUTABLE. Only add migrations 006+. Add filename to `MIGRATION_FILES` array in `/infra/database/lambda/index.ts`.
 3. **Logging**: NEVER use `console.log/error`. Always use `@/lib/logger`. See patterns below.
-4. **Git Flow**: PRs target `dev` branch, never `main`. Write detailed commit messages.
+4. **Git Flow**: PRs target `main`. The `dev` branch is stale (last commit 2025-09-26) and is not a PR target. Write detailed commit messages.
 5. **Testing**: Add tests for new features and run them before commits.
 
 ## 🏗️ Architecture
@@ -151,7 +151,7 @@ tools to resolve library id and get library docs without me having to explicitly
 
 - **Don't** modify files 001-005 in `/infra/database/schema/`
 - **Don't** use console methods - ESLint will catch this
-- **Don't** create PRs against `main` - use `dev`
+- **Don't** create PRs against `dev` - use `main`
 - **Don't** skip type checking - entire codebase must pass
 - **Don't** trust app code for DB schema - use MCP tools
 - **Don't** commit without running lint and typecheck
