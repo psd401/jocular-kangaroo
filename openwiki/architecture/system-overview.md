@@ -5,7 +5,7 @@ description: Layered architecture and runtime topology of Jocular Kangaroo, a K-
 tags: [architecture, overview, nextjs, aws, amplify, rds-data-api, cognito, s3, cdk]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-07T08:10:40.919Z
 sources:
   - id: openwiki-source-7b6be5f0e669bc81a6053061
     resource: repo://__tests__/auth-config.test.ts
@@ -17,6 +17,8 @@ sources:
     resource: repo://__tests__/server-session.test.ts
   - id: openwiki-source-03f9da4fd530a6b534a74727
     resource: repo://actions/db/get-current-user-action.ts
+  - id: openwiki-source-802ca9af6046e0eb17eecbd4
+    resource: repo://actions/db/intervention-programs-actions.ts
   - id: openwiki-source-7eb3baf3e9deaac32df9d548
     resource: repo://amplify.yml
   - id: openwiki-source-87f48d942897d22c1e1e63b3
@@ -37,6 +39,12 @@ sources:
     resource: repo://infra/bin/infra.ts
   - id: openwiki-source-1df17e93819caeccc77ddeaf
     resource: repo://infra/database/lambda/index.ts
+  - id: openwiki-source-591ec619e0b2dcbc67aee4a0
+    resource: repo://infra/database/schema/002-tables.sql
+  - id: openwiki-source-ef8e28861e5fd42c923f3530
+    resource: repo://infra/database/schema/005-initial-data.sql
+  - id: openwiki-source-8240e7db6c1aef2fa5435f82
+    resource: repo://infra/database/schema/008-intervention-data.sql
   - id: openwiki-source-bc200f84daee9756cd4829df
     resource: repo://infra/lib/auth-stack.ts
   - id: openwiki-source-64c01987a2506e27af756285
@@ -67,7 +75,11 @@ sources:
     resource: repo://lib/settings-manager.ts
   - id: openwiki-source-9166d99273c429f447e8e564
     resource: repo://middleware.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-a44228f6f984e27ca015d987
+    resource: repo://types/auth-types.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
 ---
 
 # System Overview
@@ -140,11 +152,11 @@ Most reads and writes go through server actions in `actions/db/` (users, roles, 
 
 Conventions repeated across the codebase (from `CLAUDE.md` and the action sources):
 
-- Actions return `ActionState<T>` (`isSuccess`, `message`, optional `data`). `lib/error-utils.ts` provides `handleError` (logs by error level and returns a user-safe failure state) and `createSuccess`.
-- Actions typically start by resolving the caller. `getCurrentUserAction()` reads the NextAuth session through `getServerSession()`, looks up the user by `cognito_sub`, falls back to matching by email and relinking, and otherwise creates the user and assigns the default `student` role. It also updates `last_sign_in_at`. Authorization then uses `hasToolAccess(userId, toolIdentifier)` from `lib/auth/tool-helpers.ts`, which joins `user_roles`, `role_tools` and `tools`.
+- The `CLAUDE.md` action template has actions return `ActionState<T>` (`isSuccess`, `message`, optional `data`), built with `handleError` and `createSuccess` from `lib/error-utils.ts`. `handleError` logs by error level and returns a user-safe failure state.
+- Actions typically start by resolving the caller. `getCurrentUserAction()` reads the NextAuth session through `getServerSession()`, looks up the user by `cognito_sub`, falls back to matching by email and relinking the `cognito_sub`, and otherwise creates the user. It assigns the role named `student` only if a `roles` row with that exact name exists, and it updates `last_sign_in_at`. Authorization then uses `hasToolAccess(userId, toolIdentifier)` from `lib/auth/tool-helpers.ts`, which joins `user_roles`, `role_tools` and `tools`.
 - Logging goes through `lib/logger` (`createLogger`, `generateRequestId`, `startTimer`). `console.*` is banned by ESLint.
 
-Style varies in practice: some actions (for example `interventions-actions.ts`) return plain `{ isSuccess, message }` objects and skip the logger template, so treat `CLAUDE.md` as the target and the actions as a mixed implementation.
+Style varies in practice: some actions (for example `intervention-programs-actions.ts`) return plain `{ isSuccess, message }` objects, and `getCurrentUserAction()` returns plain objects with a `"DB error"` message instead of `handleError`. Treat `CLAUDE.md` as the target and the actions as a mixed implementation.
 
 ### Adapters: `lib/`
 
@@ -188,7 +200,7 @@ Stacks are independent: `infra.ts` passes no cross-stack references. Values flow
 
 ### Database provisioning and migrations
 
-The db-init Lambda (`infra/database/lambda/index.ts`) uses only the Data API (it is not in the VPC). On a fresh database it runs the initial files `001` to `005`. It then always runs the files listed in `MIGRATION_FILES` (`006` to `010` today), recording each in a migration table so they run once. Hence the rules in `CLAUDE.md`: files `001`-`005` are immutable, and new migrations must be numbered `006+` **and** added to `MIGRATION_FILES`. See [Infrastructure (CDK)](./infrastructure-cdk.md) for stack detail.
+The db-init Lambda (`infra/database/lambda/index.ts`) uses only the Data API (it is not in the VPC). It runs the initial files `001` to `005` only when the `users` table is absent. On every run it applies each file in `MIGRATION_FILES` (`006` to `010` today) that has no successful row in `migration_log`, recording each attempt there, so a migration that has succeeded is skipped on later runs. A failed migration is recorded and the custom resource returns `FAILED`. Hence the rules in `CLAUDE.md`: files `001`-`005` are immutable, and new migrations must be numbered `006+` **and** added to `MIGRATION_FILES`, because the Lambda runs only the files listed there. See [Infrastructure (CDK)](./infrastructure-cdk.md) for stack detail.
 
 ## Invariants and gotchas
 
@@ -198,7 +210,7 @@ The db-init Lambda (`infra/database/lambda/index.ts`) uses only the Data API (it
 - **Dual DB access.** Drizzle is wired in but the application still uses the raw adapter. See [Data Layer](./data-layer.md), including a caveat that `executeTransaction` does not currently thread a transaction id.
 - **Dev database exposure.** In the dev environment the DB security group allows port 5432 from anywhere (marked DEV ONLY in the stack). Prod allows only the VPC CIDR.
 - **WAF is not auto-associated.** `FrontendStack` creates the web ACL and exports its ARN, but association with the Amplify CloudFront distribution is a manual step.
-- **Stale spec.** `docs/SPECIFICATION.md` still says Next.js 14+, lists `Admin`/`Staff` roles and a `users.role` column, and lists AI/chat folders. The code uses Next.js 15 and `student`/`staff`/`administrator` roles stored via `user_roles`, so prefer the source and the wiki pages above.
+- **Stale spec.** `docs/SPECIFICATION.md` still says Next.js 14+, lists `Admin`/`Staff` roles and a `users.role` column, and lists AI/chat folders. The code uses Next.js 15.5.21, and `users` has no role column. Roles live in a `roles` table linked through `user_roles`; the seed files `005` and `008` insert names such as `Administrator`, `Teacher`, `Counselor`, `Specialist`, `Nurse` and `Principal`. `getCurrentUserAction()` looks for a `student` role that no seed file creates, so new users may end up with no role. Prefer the source and the wiki pages above.
 
 ## Operations and testing
 

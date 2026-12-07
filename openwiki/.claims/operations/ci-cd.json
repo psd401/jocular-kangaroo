@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e77a6bf5d1c696fa0ec0f0f631e8df74cfaecfb21f83adaf3b3bdee58a87c6ed",
+  "pageVersion": "sha256:fc80208c5ddc4e7b38a95b5405999ccf2609b5bbcf88dba255af732d88bfd6a9",
   "claims": [
     {
       "id": "claim_99ceb74943204a06b95e15b1829464e4",
@@ -44,11 +44,11 @@
     },
     {
       "id": "claim_1460161e7179471187262ac570fee89b",
-      "statement": "Git flow: PRs target dev rather than main; CONTRIBUTING requires CI pass, at least one other reviewer's approval, and use of the PR template; bun is the only package manager with bun.lock committed and frozen-lockfile installs in CI (npm exception only for infra/database/lambda).",
+      "statement": "Git flow: PRs target main; dev is stale (last commit 2025-09-26) and is not a PR target. CONTRIBUTING requires CI pass, at least one other reviewer's approval, and use of the PR template; bun is the only package manager with bun.lock committed and frozen-lockfile installs in CI (npm exception only for infra/database/lambda).",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L24-L24",
-          "version": "repo-lines-v1:sha256:703fc1c1f374b9c93afff769aeb1a7f5a607969caa3ea655a5eb7f2c7e5a93c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
+          "version": "repo-lines-v1:sha256:c7b38640ad3851d7c98532b72354e947197414cb3b40f752ac013c460f8d2356:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
         },
         {
           "resource": "repo://CONTRIBUTING.md#L152-L160",
@@ -93,10 +93,24 @@
           "version": "repo-lines-v1:sha256:1c2aa9dffaf781ac02564631dac77f87335fe005c55ee0823a36ca4f80fbd539:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNDk4OTRkZWM5NzYzNGZmNDdiMjEwZDkyMTAzM2U5NThhN2M2OWNhYjIwM2NkMWJkZmVlZmVmNzc2M2FlMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMDEwNzRlYzc0NTc5MzU5ZjE2YTJjNTQxMzMxYWYzMmJjNWVhYjhmMWM2NmEwNjc1MjJlNzNhNTYzMmM4NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0a6f1f76d1104f8281b82de3d15873bc",
+      "statement": "ci.yml triggers on pull_request events whose base branch is main or dev, and has no push trigger; the dev entry is a trigger filter only and does not make dev a PR target.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:02df87d0bf098d9e18f07ab4c5a4b15ef3b253077468d2d7113513ad584f0815:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwN2IzNmMzMGFlMTBiMDQ5NWRhMzk5MTU5ODY1Yjk2NjRiNzkwZjM2NjFiZTViYjgxMDg1NDExYjc0MzU1OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzkzMjNmZjc2NTExOThkMmNiNGYzNmIzZTM2NjQ3YTBmYjc4ZDY2ZDYxMmRiYTcwNzQ3MzNiOGYxZjVmODIifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L24-L24",
+          "version": "repo-lines-v1:sha256:c7b38640ad3851d7c98532b72354e947197414cb3b40f752ac013c460f8d2356:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-07T08:10:40.919Z"
   }
 }

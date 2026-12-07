@@ -5,7 +5,7 @@ description: Entry point for Jocular Kangaroo, the Peninsula SD K-12 interventio
 tags: [quickstart, overview, commands, critical-rules, routing, nextjs, aws]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-07T08:10:40.919Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -27,7 +27,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
 ---
 
 # Quickstart
@@ -63,8 +63,8 @@ cd infra && bun run cdk deploy JocularKangaroo-FrontendStack-Dev
 
 1. **No `any`.** Full strict TypeScript. Run `bun run lint` and `bun run typecheck` on the whole codebase, and both must pass before every commit. See [Conventions and Quality Gates](operations/conventions-and-quality-gates.md).
 2. **No `console.*` in server code.** Use `createLogger` from `@/lib/logger`. ESLint enforces `no-console` as an error. Server actions and `app/api` routes also get custom `logging/*` rules: a request ID, a timer, a logger and no generic error messages. Client components and hooks may use `console.error` only. Never import `@/lib/logger` in client code. See [Logging and Error Handling](concepts/logging-and-error-handling.md).
-3. **Migrations 001-010 are immutable and additive only.** `001`-`005` are the initial setup files. `006`-`010` are the additive `MIGRATION_FILES`. Add a new `011+` SQL file under `infra/database/schema/` and register it in the `MIGRATION_FILES` array in `infra/database/lambda/index.ts`. Never edit an existing file. Note that `CLAUDE.md` still says "001-005 / add 006+", which is out of date. See [Database Schema and Migrations](operations/database-schema-and-migrations.md).
-4. **PRs target `dev`, never `main`.** See [CI/CD and Git Flow](operations/ci-cd.md).
+3. **Files `001`-`005` are immutable.** They are the initial setup files that the db-init Lambda runs only on an empty database. Add new migrations as `006+` SQL files under `infra/database/schema/`, and register each one in the `MIGRATION_FILES` array in `infra/database/lambda/index.ts`. That array currently holds `006`-`010`. The Lambda runs each registered file once and records it in a migration-tracking table, so an unregistered file never runs. See [Database Schema and Migrations](operations/database-schema-and-migrations.md).
+4. **PRs target `main`; `dev` is stale and is not a PR target.** `CLAUDE.md` says `dev` was last committed on 2025-09-26. `ci.yml` still lists `dev` as a `pull_request` trigger branch, but that does not make `dev` a PR target. See [CI/CD and Git Flow](operations/ci-cd.md).
 5. **Always use parameterized queries** through `executeSQL` and the RDS Data API. Wrap `sanitizeForLogging()` around PII in logs, and keep secrets in Secrets Manager. Access control is enforced separately from authentication (see below).
 6. **Add tests for new behavior** and run them. See [Testing Strategy](testing/testing-strategy.md).
 

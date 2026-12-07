@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3f4418953812feb956cbacc99a61914d68bba0a5ad9c5f97fa6b788836813a55",
+  "pageVersion": "sha256:4cc9f6fb93bb241e348c95305e934ed4921e54e8fda5908b7d0d6dfbde907ddf",
   "claims": [
     {
       "id": "claim_f7c55925a65f45f1b169894b422187da",
@@ -16,7 +16,7 @@
         },
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
           "resource": "repo://CONTRIBUTING.md",
@@ -74,7 +74,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
           "resource": "repo://CONTRIBUTING.md",
@@ -92,7 +92,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
           "resource": "repo://infra/database/lambda/index.ts#L22-L38",
@@ -116,7 +116,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
           "resource": "repo://eslint-plugin-logging/index.js#L270-L330",
@@ -134,7 +134,7 @@
         },
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
           "resource": "repo://CONTRIBUTING.md",
@@ -148,7 +148,7 @@
     },
     {
       "id": "claim_030aa9f85e724d71a7a4738f0ab55da8",
-      "statement": "Project conventions: bun is the only package manager (bun.lock committed; infra/database/lambda keeps npm because CDK bundles it with npm), files and folders use kebab-case, imports use the @ alias, PRs target dev not main, and PRs require CI passing plus at least one reviewer.",
+      "statement": "Project conventions: bun is the only package manager (bun.lock committed; infra/database/lambda keeps npm because CDK bundles it with npm), files and folders use kebab-case, imports use the @ alias, PRs target main (CLAUDE.md marks dev as stale and not a PR target), and PRs require CI passing plus at least one reviewer.",
       "evidence": [
         {
           "resource": "repo://.github/pull_request_template.md",
@@ -156,17 +156,31 @@
         },
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
           "resource": "repo://CONTRIBUTING.md",
           "version": "repo-file-v1:sha256:8338c43f8e3f28fbef6e5430b467e385dc376e128a152bb8641d4d0245d7fbd9"
         }
       ]
+    },
+    {
+      "id": "claim_1ab3cf87c4a1432897e835f9bde27490",
+      "statement": "ci.yml still lists dev alongside main as a pull_request base branch, so PRs whose base is dev still trigger CI, even though CLAUDE.md marks dev as stale and not a PR target.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L8-L10",
+          "version": "repo-lines-v1:sha256:013575402712fc804821003dcf06ceca731e157b6242815e3c1d30f572826e2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlN2U0NGRhNjA0YzBjZGE2YTczZTAwNTQ1OWQ1MGQzZjlmZTM1Y2I3NTJjYmRmZjdkMmZkNWU3Y2I1Mzk5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUyMjQ4M2IxNWI0OGFhZWU2OGJlMjc3NWIwMmI2NTYyMGE5YTNjNzYyYjk5ODQ1MzU4YTU5ZGZiNDliOGUyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlYjRkN2VlMzJkYjM0OTZiZGI2YzM2YzdjZDhkNDgzNWM4OWViZTI0ZTY4ZmJkM2ZmOWQ4ZjRhZTU3YzQxMSJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-07T08:10:40.919Z"
   }
 }

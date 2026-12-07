@@ -1,11 +1,11 @@
 ---
 type: operations guide
 title: CI/CD and Git Flow
-description: How pull requests are validated and merged in this repository - GitHub Actions pipelines (CI, PSD CI, Security Scan with gitleaks, Dependabot auto-merge, Claude review), the dev-first branch policy, the PR template and Dependabot configuration.
+description: How pull requests are validated and merged in this repository - GitHub Actions pipelines (CI, PSD CI, Security Scan with gitleaks, Dependabot auto-merge, Claude review), the main-targeted PR branch policy (dev is stale and not a PR target), the PR template and Dependabot configuration.
 tags: [ci-cd, github-actions, git-flow, security-scan, gitleaks, dependabot, pull-requests]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-07T08:10:40.919Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -27,7 +27,7 @@ sources:
     resource: repo://CLAUDE.md
   - id: openwiki-source-f317ee207e1653d2033c81a4
     resource: repo://CONTRIBUTING.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
 ---
 
 # CI/CD and Git Flow
@@ -36,8 +36,8 @@ All automation lives under `.github/`. Everything is **pull-request driven**: th
 
 ## Branch policy
 
-- PRs target `dev`, never `main` (`CLAUDE.md`: "Git Flow: PRs target `dev` branch, never `main`").
-- `ci.yml` still runs on PRs to either `main` or `dev`, so promotion PRs from `dev` to `main` are also validated.
+- PRs target `main`. `dev` is stale (last commit 2025-09-26) and is not a PR target (`CLAUDE.md`, Git Flow rule: "PRs target `main`. The `dev` branch is stale (last commit 2025-09-26) and is not a PR target.").
+- `ci.yml` still lists `dev` in its `pull_request` branch filter alongside `main`, so PRs whose base is `dev` are still validated. That filter is a trigger only; it does not make `dev` a PR target.
 - `CONTRIBUTING.md` requires that every PR passes CI, gets approval from at least one other contributor, uses the PR template, describes what/why, and references related issues.
 - `bun` is the only package manager; `bun.lock` is committed and CI installs with `--frozen-lockfile`, so a PR that changes dependencies without updating the lockfile fails. The one exception is `infra/database/lambda/`, which keeps npm because CDK bundles that Lambda with npm.
 
@@ -45,7 +45,7 @@ All automation lives under `.github/`. Everything is **pull-request driven**: th
 
 ```mermaid
 flowchart LR
-  PR[Pull request to dev/main] --> CI[ci.yml: CI]
+  PR[Pull request to main] --> CI[ci.yml: CI, also triggers on PRs to dev]
   PR --> PSD[psd-ci.yml: PSD CI]
   PR --> SEC[security-scan.yml]
   PR --> REV[claude-review.yml]
@@ -102,7 +102,7 @@ Major updates are not grouped, so they arrive as individual PRs and require huma
 
 1. `bun run lint`, `bun run typecheck`, `bun run test` (the same three gates as CI).
 2. If `infra/` changed, `cd infra && bun run build` and a `cdk synth` with the CI context flags.
-3. Branch from and open the PR against `dev`; fill in the template.
+3. Branch from and open the PR against `main`; fill in the template.
 4. Update `.env.example`, `CLAUDE.md` and docs when behavior or architecture changes.
 
 ## Security policy

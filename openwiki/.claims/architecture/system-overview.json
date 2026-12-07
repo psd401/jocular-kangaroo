@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0a321be9fdadd6d71fde6ad3410deda6ec7f0cd8fb02ae38509fa60ecc48a016",
+  "pageVersion": "sha256:37af8eef3bdd70000e81ace771048247d84a14ae11658edfc29dbbc94219ca70",
   "claims": [
     {
       "id": "claim_da33d9e888f94311b9f8488bac013aaa",
@@ -36,19 +36,23 @@
     },
     {
       "id": "claim_989eb6470ac14871a0ed02a96de3923c",
-      "statement": "Application logic is in server actions under actions/db and route handlers under app/api. Actions return ActionState<T> using handleError and createSuccess from lib/error-utils. getCurrentUserAction resolves the caller from the NextAuth session, matches or relinks by cognito_sub or email, creates unknown users with the default student role, and updates last_sign_in_at. Tool authorization uses hasToolAccess, which joins user_roles, role_tools and tools.",
+      "statement": "CLAUDE.md sets the server-action convention: actions return ActionState<T> (isSuccess, message, optional data), built with handleError and createSuccess from lib/error-utils, and log through lib/logger. Actual actions vary: getCurrentUserAction and intervention-programs-actions return plain objects instead of using handleError.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
-          "resource": "repo://actions/db/get-current-user-action.ts",
-          "version": "repo-file-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc"
+          "resource": "repo://actions/db/get-current-user-action.ts#L124-L127",
+          "version": "repo-lines-v1:sha256:deb8311c75ca94ef1c68515544bee5d8411efa7246e32105ce57712a632ddcfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBjOTM0ZjVjZjU4YzBmYjc2ODA0OGU1OTUwZGY1YjZkZTI1Zjk5M2U3OTNhM2QxYWE5YzczNmYzNDVmZGM1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTZmNzMzNzFiNTA1ZWMyYmYxZmU3NTc4MTM0MzFiNzc3ODQyZjkxMDQ3YzdjZDUyNDdkN2UwYjU4MDQ0YWM2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzNkYjBjNmQxMWFmMDdlMWVmMDE4MzM3MWE2N2JmOTkwYTQzOThmNDlmMTRkNzdhZmE1NzIzOWM1NGUzOTIwYiJ9"
         },
         {
-          "resource": "repo://lib/auth/tool-helpers.ts",
-          "version": "repo-file-v1:sha256:1f96fa489db51ea16020539b561fa86603dc450c82c42d61145461c7ffa2aaa2"
+          "resource": "repo://actions/db/get-current-user-action.ts#L24-L28",
+          "version": "repo-lines-v1:sha256:792bb9c16cae6b5c4c7015ea2275af75a0bc3b57a97048e3a8ecfd2e4340117a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFhZTAzZmMyYjhmNTY2MzRhNTE4NGFjOGFlYTFhM2M3OGFkODkxY2Q5ZTQ4NjFkYWFhMzE4MWFhNzkwOTA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDJmMDkyMDc5ZTYxOWMwNzA2ZTA3MmVmOThjM2I4OWMyNDgzZWUwZmNmODFiY2FjYzY3ZjI5NDFjOTVkOWYzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQzOGNhNmM5ZTI5NjU3ZjA5ODQ5ZjdjMjUwMjBlMWNkYjgwYTBhYjU0NGQ3ZDdiNjM1MjgyYjU1YzI5ZjVmNyJ9"
+        },
+        {
+          "resource": "repo://actions/db/intervention-programs-actions.ts#L31-L35",
+          "version": "repo-lines-v1:sha256:54bd62f5c33aa560f13b410e10d82a2baccbdc43e785217ac9ad63dada541657:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJiMTJmNDUyMDcxMGY1NTNkOWMxY2RjYzgxYTkxNjAyNTY5YWY5MzMxOWQxOTMzMDdkYjA3ZDg1ZDJlZThjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDc4M2QwN2IxOWVmN2ZmM2EzYWE5MmI4MGZjMjRiZjJkZjYxNzAzNGZlZTRkZGQ3Y2FiMjFlMDI2YWMxNDI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQyN2Y0ODE5YTg0NTFiNTdjZDM4NGVkZDJjOTExNTgxNmJmMjJlM2Q3NjFjOGVjNjNhZWM4NzNlYmU0YzhhNyJ9"
         },
         {
           "resource": "repo://lib/error-utils.ts",
@@ -168,15 +172,15 @@
     },
     {
       "id": "claim_07feaa218cf24b04b80f8d7dce0bbe9c",
-      "statement": "The db-init Lambda runs through the Data API only. On an empty database it runs initial files 001-005, then always runs the files listed in MIGRATION_FILES (006-010) exactly once each, tracked in a migration table. New migrations must be numbered 006 or higher and added to MIGRATION_FILES.",
+      "statement": "The db-init Lambda uses only the RDS Data API (ExecuteStatement). It runs files 001-005 only when the users table is absent, then on every run applies each file listed in MIGRATION_FILES (006-010) that has no successful row in migration_log, recording each attempt. Per CLAUDE.md, new migrations must be numbered 006 or higher and added to MIGRATION_FILES, because the Lambda runs only listed files.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "version": "repo-file-v1:sha256:6164ee4717d7a1970feee3a816c16fd731079da85e5d0108abc47ec300589bf5"
         },
         {
-          "resource": "repo://infra/database/lambda/index.ts#L1-L80",
-          "version": "repo-lines-v1:sha256:b4247f41caac6b481fcc5660270f8114b36e4105b8a9a4a295209a4366827c29:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YzIwN2U1ZDI1NzQ2ZWE0MDcxOGM5ZGY4NTUwOWQ5YzI3MzJiZjBmZDdhMGYxODQ4ODhhYWVkZDIzNmVkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjQ0Zjg3ODFiZjgxYzA4NWY0YTA5ZmI4NDYxODEwMGFkNjJlMWQ1ZTBhNDMyOTUwYzJmNDMwZDAxZmJjNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZDNiNTc3NzVhNGFhNWM4ZmNmN2ZmNzg2ZTMwZDMyMzI1NzI4MjQ0ZTMxYTg1YTMzYmE4YzU4YzAzMWI3Y2MifQ"
+          "resource": "repo://infra/database/lambda/index.ts#L1-L105",
+          "version": "repo-lines-v1:sha256:245fc68194f7630fa4b5ca91d0e9c1bd6d1e5bf380b334d24506f6b2e497a933:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3NmMyMDdlNWQyNTc0NmVhNDA3MThjOWRmODU1MDlkOWMyNzMyYmYwZmQ3YTBmMTg0ODg4YWFlZGQyMzZlZDc0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmOTM2ZjBiNmIzNzRiYzdmNmNmN2RiYWMwMDI1NWVlODYzNTczYWFmNDAxYTgyNTc4ZjU2ZDcxMGQ5ZWU2MzVjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzM2E3NGE3OTZlODY3OTRiZTVjYTIzNjJhMjBiNmU5ODBjM2VlNTQxOTAwZTc0Y2JjYmJjYTQ3ODRiZWFlNjJkIn0"
         }
       ]
     },
@@ -210,19 +214,23 @@
     },
     {
       "id": "claim_65db0dcb3d64487980306cef323f4e56",
-      "statement": "docs/SPECIFICATION.md is partly stale relative to the code. It describes Next.js 14+, Admin/Staff roles with a users.role column, and AI/chat folders, whereas the code uses Next.js 15 and student/staff/administrator roles assigned through user_roles.",
+      "statement": "docs/SPECIFICATION.md is partly stale relative to the code. It describes Next.js 14+, Admin/Staff roles with a users.role column, and AI/chat folders, whereas the code uses Next.js 15.5.21, users has no role column, and roles are stored in a roles table linked through user_roles with seeded names such as Administrator and Teacher.",
       "evidence": [
         {
-          "resource": "repo://CLAUDE.md",
-          "version": "repo-file-v1:sha256:113cc9b7c247ccb5d032c9b28a81cf66eca1b5356aeb97680382a8e4f7bb8050"
+          "resource": "repo://docs/SPECIFICATION.md#L4-L57",
+          "version": "repo-lines-v1:sha256:817552a15cf15dee9f4b1f6b0b190970e1b04c07ffaa94a8c08930d7f1c51025:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0OWEyMDg2NWZkNmQwZWY4NTRlMzM1NjQzNjczYzAyNTczMDJjM2U5OWUyYTRhNmZmYzg0MGRlMGEzMTU1MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMzRlMTU0ZWY4NmMxNzM1N2VhNDhmYmJmN2M2ZTU0YTc2NDA3MTA4YjYyOThiYmY1ODQ0MjIyZWM0Y2EyNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMjY2ZjZjMmUwM2ZlZDZjYjBjYjI0N2UyY2FhNTZhYWJlNGIyODI2YjgwYjE3NDYxNWYxNGU1YjVlNzgxN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ZWQ3NDkxMTRlM2RiZWNkMDJjM2JjNDBiZTljNGU3MzVmMTZlOGVjMTQzNTA3ZDFiODdhNzRmNzhjN2U4YTQifQ"
         },
         {
-          "resource": "repo://actions/db/get-current-user-action.ts",
-          "version": "repo-file-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc"
+          "resource": "repo://infra/database/schema/002-tables.sql#L5-L26",
+          "version": "repo-lines-v1:sha256:fda774e993968252a061a0ae360203b26de6627adbea69e55620600f0bd39713:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MTAwZmE0ZGE3YzRhNjc0MTU2M2NlZGJjNTc1MzZkYWJhY2RjYzZmMDM4OWY4YzYyNTdiMjc1ZTc0NmUyNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NmE1MGU0ZmNlNGFkZmUyODc0YTE4ODJiZDRhMjU2NzFhNGMyOWI0MjZjOTRkZTA5MGFkMjE5ZjYwNzc5NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMTBjNzc1YWUyMGZkMzBiOTE3ZjA5YzdkNDIxM2IzZDgxZTY3NGUxNWQ3YzcxZDY3YjA4NDU5NzUwZjFmYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ODIxZmZmYzgxNWE5OWRmZmVjMzEwMmRhNDA2NmMzMDg0ZDRhOGRmNzVlN2QyNTcxZTM2NzMzY2Q1MTQyNjQifQ"
         },
         {
-          "resource": "repo://docs/SPECIFICATION.md",
-          "version": "repo-file-v1:sha256:47a3ddde1f897644f83d4e0f1d75350349e133d09a960f1d42cd520e0175e24b"
+          "resource": "repo://infra/database/schema/005-initial-data.sql#L1-L10",
+          "version": "repo-lines-v1:sha256:c5b92b26c4c51ccf259c084a0a6936af8bb09a7d1c04aa9443337355fb031ad2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkN2I5ZjUyYjAwNDkyMmE3NmQ2Yzc4MGJkMWU3YTJmNTE2YzM4Y2VkZjJjN2MzZmJiZTAzOWU0ZWUzYzA2MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYTY1MDEzNDZkZjRiZDlkMzllOThmYWNiODA0NDZiYzVkYzhhODI5MWM5YTcyZjQ3MzAyN2EyMDMyMzg5NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZjRkOGZjNzFjOTdmZDhlMTQ5MTNkOWU5ZGQ5YjkxNDA4MWZiYWUyZGMzMDJjZGRiNGYzNjNiYWQxYjI1YWYifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:60538125cb250d908875a7de2cfa14fc2c8591bb25567969b722f39c09d21a55"
         }
       ]
     },
@@ -255,10 +263,50 @@
           "version": "repo-file-v1:sha256:dda98913783e7c8c946876355a07da214ea4c0bd21a02570d8c08a883c912a40"
         }
       ]
+    },
+    {
+      "id": "claim_7b478650d1a64f6c85586972d07d7776",
+      "statement": "getCurrentUserAction resolves the caller from the NextAuth session, matches the user by cognito_sub and then by email (relinking cognito_sub), creates unknown users, assigns the role named student only if a roles row with that exact name exists, and updates last_sign_in_at. hasToolAccess authorizes a tool by joining user_roles, role_tools and tools.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts#L1-L128",
+          "version": "repo-lines-v1:sha256:272e8d603ab6940bf75862f14d5bc6951d710ec1fd1df82feac16792653a67dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0NzVlZDNiZjM3ZWUyOTdkNGQ4YTQ3M2RkZWU4MmE3ZmNjNTA4OGUzZmQ5YWMzMzNhNWI5NjIzZjFjZmUzMTA4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3M2RiMGM2ZDExYWYwN2UxZWYwMTgzMzcxYTY3YmY5OTBhNDM5OGY0OWYxNGQ3N2FmYTU3MjM5YzU0ZTM5MjBiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:417acc3eb341915cd237e649e1aba8395bdf728a7c17750d488808a5076a39dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTYyNGZiMDYxMjhhZGI3MDMzNDlhNWMzNTZkYWU5OWY2ZmUxMjE4ZGEwMDA4Yjg0ZTU4MzhiNTIwM2ZmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        },
+        {
+          "resource": "repo://lib/db/data-api-adapter.ts#L626-L640",
+          "version": "repo-lines-v1:sha256:d1a492479548ac220ac90d1f978c743fed546cabda424d2efd3f0ab8a558f7b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZDU4NGQ2ODhjMjgxMTlmNzY3MzU2YzZhMzMxNDU4MzUxMjkyZWU4YWYyZTA3MTk4YmZkNGEzNTk3ZTg1MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YmM2MTAwYzU5MzI2OGU5ODlmNWE2YjVkZjE5YzVjY2RlODVjMDM2MTI1ZGE2OTdjOWQzMzg5NGM5NTk3MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2affe36c835a4ff793958d3f5d38cadc",
+      "statement": "No seed SQL file creates a roles row named student (the code also references staff and administrator in ROLE_NAMES and the seeds use capitalized names such as Administrator and Teacher), so the default role assignment in getCurrentUserAction is skipped and new users can have no roles.",
+      "evidence": [
+        {
+          "resource": "repo://actions/db/get-current-user-action.ts#L78-L85",
+          "version": "repo-lines-v1:sha256:6c0e95f31f9a15f1068283170afeda12372f80f9c0ac49291cb1431ba5b00f93:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRjODZlZjBkMzIzZWU2NGI0NDRlYWRhMjBkNDQ0MmJhZGExMTQ5MzIxYzdkOTYyYzVhYmFkMTViMzZmNzU2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODlmMjZhZmJhNGRjZWM5NTA2ZjgxZjEyYjM1YzdjOGU4MmQwODZkMmZmYzBkZTdhODRiNjIzNDdhMmY1ZmM5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVmOTUyOGY5ZGUyMzU5YTIzMmJhM2U5OWM2NzNkYWNkMWJkMTllZDllMzY0ZjkwY2M2NTgwYjZmZmMwOThjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRiOWEwYjE2Yjk5MTBiYWE1ZDBhNGRjYWZmOGE2MGM0Mjk2MzNiZjJhZTNjYmFjYzgyMDI5MDc1ODBkMTBjYSJ9"
+        },
+        {
+          "resource": "repo://infra/database/schema/005-initial-data.sql#L1-L10",
+          "version": "repo-lines-v1:sha256:c5b92b26c4c51ccf259c084a0a6936af8bb09a7d1c04aa9443337355fb031ad2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkN2I5ZjUyYjAwNDkyMmE3NmQ2Yzc4MGJkMWU3YTJmNTE2YzM4Y2VkZjJjN2MzZmJiZTAzOWU0ZWUzYzA2MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYTY1MDEzNDZkZjRiZDlkMzllOThmYWNiODA0NDZiYzVkYzhhODI5MWM5YTcyZjQ3MzAyN2EyMDMyMzg5NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZjRkOGZjNzFjOTdmZDhlMTQ5MTNkOWU5ZGQ5YjkxNDA4MWZiYWUyZGMzMDJjZGRiNGYzNjNiYWQxYjI1YWYifQ"
+        },
+        {
+          "resource": "repo://infra/database/schema/008-intervention-data.sql#L1-L10",
+          "version": "repo-lines-v1:sha256:a82a341ab678d80170ee1e8ab1cff0b23b2d484db88a975dbe968def03bf816e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYWEyYTg5MmRjMTU1OWQ5Y2QwZDU1NWU4ZThiZWY1NjYxYjUxOTI5ZjA2MjNlOGUxMGUwZGNiYzljNGQ3M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjQ4ZGIxMDM0NWI3ZGQwNDJkN2UxYmE1NDQ0MzgyZDgzNDdmZDI5MTA1YjY5YTFlOTUyMGRmYmNiOTljOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ZmFlNjcwNzAzM2M1YmQzNzM1NjJkMGI0ZTdmZjNiNTAwYzI3YzNhNzg2NjhmZDljNGY3MDA3NTZiYTNjOTcifQ"
+        },
+        {
+          "resource": "repo://types/auth-types.ts#L16-L29",
+          "version": "repo-lines-v1:sha256:211cfe90a4c7e568b5471e838ff74e3d468c9bb0863e04fc09bc193cf5bd5a6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YmQzNDY5ZmNiMDNiMmMzZjU0OWNmM2MzZTI4M2RkNmEwOTQxMmU2NWZhMWFlOWU3OTlhNjA2MjZiYjBhNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MjNiMTEwOThmNGY3MTI1MjUyYzIwNWI0Njc3Y2YxNjc0MjRkNGM5ZDk4NzI4ZWM1NDNhNTllNzcwOWRlYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-07T08:10:40.919Z"
   }
 }

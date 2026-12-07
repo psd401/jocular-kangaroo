@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bb802ebae0a869c2b14fd6414f61ae879aa596ed574b09f59f40fd6043ae9ad1",
+  "pageVersion": "sha256:850e34cf9a578e740bad0bab6ffd5eed0ca5fcf17de817ebf69fad9053aef396",
   "claims": [
     {
       "id": "claim_5f9c668de4d5438d9bb587e96fdbcf23",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L19-L25",
-          "version": "repo-lines-v1:sha256:d98634117591ba60195751894bd5ac27b005260ea55670719bbfeb03599aa663:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MzUxZDY2OGY1YWU5YmI4NWRjMTE4YWZiYmNmNWMyM2MwNTRmMDhiOWU0YjNiZDFkMDg4MDRmMzQzZmFhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFjNDY4ODQxYzg5MGFjZGVkZDA0MzJlODgwZDkxYjZhMGU2NDE1NDI4N2NhZmU1YjMyYTE5ZDAzZmVmMjdiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI1N2ZjNTZmYzM0NThkYzRkMzkwOWEzMmEwMDJlOTMzYjNjNGUwMDhhMTQ1NmE4MmUxOTVjMTMwYWM2MDlkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU1YmRlZDA1MDk0MzE5NGJlZTI4MzRmNDZkZTg0OGQ5ODA5YTE4NjA5ZGVmOGYyNWVjMGJkMjM4MzY4ZmM2NyJ9"
+          "version": "repo-lines-v1:sha256:062e729ac135c4c3b6163894a14ba48f53ac601f19ff84cc8ceb8ac7d9d0bcc9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MzUxZDY2OGY1YWU5YmI4NWRjMTE4YWZiYmNmNWMyM2MwNTRmMDhiOWU0YjNiZDFkMDg4MDRmMzQzZmFhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFjNDY4ODQxYzg5MGFjZGVkZDA0MzJlODgwZDkxYjZhMGU2NDE1NDI4N2NhZmU1YjMyYTE5ZDAzZmVmMjdiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI1N2ZjNTZmYzM0NThkYzRkMzkwOWEzMmEwMDJlOTMzYjNjNGUwMDhhMTQ1NmE4MmUxOTVjMTMwYWM2MDlkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU1YmRlZDA1MDk0MzE5NGJlZTI4MzRmNDZkZTg0OGQ5ODA5YTE4NjA5ZGVmOGYyNWVjMGJkMjM4MzY4ZmM2NyJ9"
         },
         {
           "resource": "repo://infra/database/lambda/index.ts#L22-L110",
@@ -128,11 +128,15 @@
     },
     {
       "id": "claim_85f0503e34a3410aa4a29c814654161e",
-      "statement": "Quality gates are bun run lint, bun run typecheck and bun run test (Jest via next/jest in jsdom with @/ alias and mocks for lucide-react and nanoid). Lint and typecheck must pass for the entire codebase before commit, any is forbidden, and PRs target dev. Existing tests cover session, field mapper, auth config and middleware but not actions.",
+      "statement": "Quality gates are bun run lint, bun run typecheck and bun run test (Jest via next/jest in jsdom with @/ alias and mocks for lucide-react and nanoid). Lint and typecheck must pass for the entire codebase before commit, any is forbidden, and PRs target main; CLAUDE.md states the dev branch is stale and is not a PR target. Existing tests cover session, field mapper, auth config and middleware but not actions.",
       "evidence": [
         {
+          "resource": "repo://CLAUDE.md#L154-L154",
+          "version": "repo-lines-v1:sha256:2c05a2236d3e1f5f963f6c4f9f995a991a5ad2c18b2c7a2b40b8936962cc440c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMwNWEyMjM2ZDNlMWY1Zjk2M2Y2YzRmOWY5OTVhOTkxYTVhZDJjMThiMmM3YTJiNDBiODkzNjk2MmNjNDQwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMwNWEyMjM2ZDNlMWY1Zjk2M2Y2YzRmOWY5OTVhOTkxYTVhZDJjMThiMmM3YTJiNDBiODkzNjk2MmNjNDQwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZlYjQ3ZjU2ZmJjZGQ4ZGE4ZjUxYTM5Mzg2NzYyYzBkYzVhZDQwZDZkN2UzNmE3ODhiYzI4YzBlODc3NGYxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiZWFmNzdlZTM3YTU0YzQ1YmM2ZjA1NDZlNGI2YjI0Zjg3MjIxMzliMzdmZDQyM2ViMWJiNWI3NTRjZWM1NiJ9"
+        },
+        {
           "resource": "repo://CLAUDE.md#L9-L25",
-          "version": "repo-lines-v1:sha256:610ad3009e305e51b60d56c5b190bfdecfd8f19ac4d5f341b0c62214fd4e0654:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYTFmYTc1MGRjMzlhNTY2YmZhNDQ0YjRmMjFjOWM4NDFiNTk0YTQ3YWM3NDAyM2E3ZTk5ZjIxMjRiYmZiNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYzQ2ODg0MWM4OTBhY2RlZGQwNDMyZTg4MGQ5MWI2YTBlNjQxNTQyODdjYWZlNWIzMmExOWQwM2ZlZjI3YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZWE5ODhkOTY3NmE4ZGFlNzc0NzVhZTcwMTQ0MDNiMTY1NTIyODU0MzhiMTRmNmJiNjMyODc5MDlkYTBmYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNWJkZWQwNTA5NDMxOTRiZWUyODM0ZjQ2ZGU4NDhkOTgwOWExODYwOWRlZjhmMjVlYzBiZDIzODM2OGZjNjcifQ"
+          "version": "repo-lines-v1:sha256:1a739254a184873ad274ea3e44595c645b5475010c1ac43173cd0cd40fae4cb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYTFmYTc1MGRjMzlhNTY2YmZhNDQ0YjRmMjFjOWM4NDFiNTk0YTQ3YWM3NDAyM2E3ZTk5ZjIxMjRiYmZiNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYzQ2ODg0MWM4OTBhY2RlZGQwNDMyZTg4MGQ5MWI2YTBlNjQxNTQyODdjYWZlNWIzMmExOWQwM2ZlZjI3YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZWE5ODhkOTY3NmE4ZGFlNzc0NzVhZTcwMTQ0MDNiMTY1NTIyODU0MzhiMTRmNmJiNjMyODc5MDlkYTBmYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNWJkZWQwNTA5NDMxOTRiZWUyODM0ZjQ2ZGU4NDhkOTgwOWExODYwOWRlZjhmMjVlYzBiZDIzODM2OGZjNjcifQ"
         },
         {
           "resource": "repo://__tests__/server-session.test.ts#L1-L54",
@@ -151,6 +155,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-07T08:10:40.919Z"
   }
 }
