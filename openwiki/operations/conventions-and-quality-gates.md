@@ -5,7 +5,7 @@ description: The repository's enforced coding rules (strict TypeScript, no `any`
 tags: [conventions, eslint, typescript, quality-gates, security, contributing, bun]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-07T08:10:40.919Z
 sources:
   - id: openwiki-source-1e075575622e1a77a3dc46e6
     resource: repo://.github/pull_request_template.md
@@ -37,7 +37,7 @@ sources:
     resource: repo://tsconfig.json
   - id: openwiki-source-bf999e1f430997cfbf63be9b
     resource: repo://types/errors.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
 ---
 
 # Conventions and Quality Gates
@@ -57,14 +57,14 @@ Related pages: [Logging and Error Handling](../concepts/logging-and-error-handli
 
 `CLAUDE.md` and `CONTRIBUTING.md` require lint and typecheck to pass with zero errors on the **entire codebase** before any commit, and `CONTRIBUTING.md` adds `bun run test`. They also ask contributors to update `CLAUDE.md` and the relevant docs when architecture or APIs change.
 
-CI repeats the same three gates. `.github/workflows/ci.yml` runs on pull requests to `main` and `dev`, with no push trigger. Its `test` job runs `bun install --frozen-lockfile`, then `bun run lint`, `bun run typecheck` and `bun run test`. A second job, `cdk-validate`, builds and synthesizes the CDK app in `infra/`. A separate `psd-ci.yml` calls an organization reusable workflow with `build-command: ""`, so `next build` is skipped. `security-scan.yml` also calls an org reusable workflow, on pull requests, on pushes to `main` and on a weekly schedule. PRs must pass CI and get at least one reviewer approval, and `.github/pull_request_template.md` carries the checklist. Pull requests target `dev`, never `main`.
+CI repeats the same three gates. `.github/workflows/ci.yml` runs on pull requests to `main` and `dev`, with no push trigger. Its `test` job runs `bun install --frozen-lockfile`, then `bun run lint`, `bun run typecheck` and `bun run test`. A second job, `cdk-validate`, builds and synthesizes the CDK app in `infra/`. A separate `psd-ci.yml` calls an organization reusable workflow with `build-command: ""`, so `next build` is skipped. `security-scan.yml` also calls an org reusable workflow, on pull requests, on pushes to `main` and on a weekly schedule. PRs must pass CI and get at least one reviewer approval, and `.github/pull_request_template.md` carries the checklist. Pull requests target `main`. `CLAUDE.md` marks `dev` as stale and not a PR target, but `ci.yml` still lists `dev` as a trigger branch.
 
 ```mermaid
 flowchart LR
   Dev[Local change] --> L[bun run lint]
   L --> T[bun run typecheck]
   T --> J[bun run test]
-  J --> PR[PR to dev]
+  J --> PR[PR to main]
   PR --> CI["CI: lint + typecheck + jest, CDK synth"]
   PR --> SEC[Security scan]
   CI --> R[Review and merge]
@@ -144,6 +144,6 @@ In practice every server action needs this skeleton: `generateRequestId()`, `sta
 - **`executeTransaction` and the transaction id.** The helper begins a transaction and runs each statement through `executeSQL`, but that function doesn't receive the `transactionId`. Don't assume a rollback undoes earlier statements without checking the adapter.
 - **Stale ESLint header comment.** `eslint.config.mjs` names rules such as `require-error-handling-in-async` that the plugin doesn't define. The effective rules are the ones configured in the file.
 - **Lint scope caveat.** The `logging` rules match filenames by substring such as `/actions/` and `/app/api/`. A server action elsewhere isn't covered unless its name contains `.actions.`. The infra Lambda in `infra/database/lambda/` uses `console.log` and `any`, but `infra` is outside the app typecheck.
-- **Wrong target branch.** PRs against `main` are not allowed. Use `dev`.
+- **Wrong target branch.** PRs should target `main`. `CLAUDE.md` says the `dev` branch is stale (last commit 2025-09-26) and is not a PR target, so don't open PRs against `dev`. `ci.yml` still lists `dev` as a trigger, so a PR against `dev` still runs CI; that does not make `dev` the right base.
 - **Skipping gates.** Typecheck covers the whole repo, so a type error in unrelated code still blocks the commit. `next build` isn't a CI gate, so run it locally when changing build-sensitive code, such as imports of Node modules like `fs` in client code.
 - **Dependency pins.** Installed versions in `package.json` (for example `next` 15.5.x and `next-auth` 5.0.0-beta.32) are newer than those quoted in `CLAUDE.md`. Trust `package.json`.

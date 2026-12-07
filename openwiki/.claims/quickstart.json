@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:848a3b37c6d477d7f6162419fa436874d68f7652c666bcb94b94b1c734a85ea6",
+  "pageVersion": "sha256:ead6c26302c93b3faf75b7b39eb6f0a5ca95d4addb7ce8d574f585f87467fc87",
   "claims": [
     {
       "id": "claim_160095e440c04e4ab9460f4160712df0",
@@ -36,15 +36,19 @@
     },
     {
       "id": "claim_0d034e854ca4420c9612dcc27cc1993e",
-      "statement": "Migrations 001-005 are initial setup files and 006-010 are the additive MIGRATION_FILES in infra/database/lambda/index.ts; new migrations (011+) must be added as SQL files and registered in that array (CLAUDE.md's 001-005 wording is outdated).",
+      "statement": "Migration files 001-005 are immutable initial setup files, run by the db-init Lambda only when the database is empty. New migrations are added as 006+ SQL files under infra/database/schema/ and must be registered in the MIGRATION_FILES array in infra/database/lambda/index.ts, which currently lists 006-010. The Lambda runs each registered file once and records it in a migration-tracking table, so unregistered files never run. The earlier note that CLAUDE.md's 001-005 wording is outdated was incorrect: CLAUDE.md matches the current practice.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L22-L22",
-          "version": "repo-lines-v1:sha256:d53360af5fa39497bf8ee57de904e2c966e04264d705c7b81400c6614e844bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUzMzYwYWY1ZmEzOTQ5N2JmOGVlNTdkZTkwNGUyYzk2NmUwNDI2NGQ3MDVjN2I4MTQwMGM2NjE0ZTg0NGJmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUzMzYwYWY1ZmEzOTQ5N2JmOGVlNTdkZTkwNGUyYzk2NmUwNDI2NGQ3MDVjN2I4MTQwMGM2NjE0ZTg0NGJmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI4YzJhZjY0Mjk0MWJhNjExZTU4NGE4ZTZjZTg4NDA3ZjA2YjM0YjMyNjkzNDgxYjU1YWJkY2UyMjc1MDM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNmMzg5ODk4NThiZTJlZjgwZjI3MzQzYjk4NjY1OTY5M2EzZWE2YzI4NDY2N2NkM2Q1YTQyMDIyMzQ4YTZlYiJ9"
+          "version": "repo-lines-v1:sha256:d53360af5fa39497bf8ee57de904e2c966e04264d705c7b81400c6614e844bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUzMzYwYWY1ZmEzOTQ5N2JmOGVlNTdkZTkwNGUyYzk2NmUwNDI2NGQ3MDVjN2I4MTQwMGM2NjE0ZTg0NGJmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUzMzYwYWY1ZmEzOTQ5N2JmOGVlNTdkZTkwNGUyYzk2NmUwNDI2NGQ3MDVjN2I4MTQwMGM2NjE0ZTg0NGJmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI4YzJhZjY0Mjk0MWJhNjExZTU4NGE4ZTZjZTg4NDA3ZjA2YjM0YjMyNjkzNDgxYjU1YWJkY2UyMjc1MDM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM1NWEyZDNjZDg0NDIzZDBkNWE2NzdmOGYyNzNjNDc5MmQxN2IxNmM1OGNiMDBkNWQ5NjA3YTFiMjZhNzA1NCJ9"
         },
         {
           "resource": "repo://infra/database/lambda/index.ts#L21-L38",
           "version": "repo-lines-v1:sha256:4848cb3c3e4eb67b8551e1587407a79953485b240a90ed4296dc278da6af098d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNWUwNTg0YWI4YjRhMjUwODdjZmM4ZjBkNzU1MzUxZGI1MjBjMGM2YjZjNGQ1ODVjNmIxMzg4ZjY4MjBlOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkYjlmNDRjNzE4NzYyZDFmYzBlZDdhMzg0MGJlOWQxZTVkMGNlNDJiNWVjZDJmZGQ5Yzc2ZjJmMjI5MmI1NzMifQ"
+        },
+        {
+          "resource": "repo://infra/database/lambda/index.ts#L56-L92",
+          "version": "repo-lines-v1:sha256:13e22f2cefa8e3d33e916cffa3b132c5b2ee37343c7d2a4f980017e0721ebd9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MGIzYTMyMWY1MTc3NmM1YTk2ODgzZjM5ZDU5YjNjNWZkNjEzMDU5YTQxZmZmZjVjNTRjOGNiZWFhYTdkMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTM2YmUyYzAzZWQwZDQ4YmM5NDQ1ZGZkN2MxNWUzM2Q2ODhkMTYzYjQ1Mjg3ZTJlMzUwYWY0OTBhZjA0OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYmYzYTA5MDZhNDQzNWI3ZTVjMjI2ZTZjYjZjMWMxOGNkMjBhNDBiYWM1ZjM5YTBiYjQwNTMzNzU0ZmUwNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmMzQ5MDU5NzBiNGZiY2RhMWVjMTUzYzU1ZGQzMjM4N2ZhY2UxNWI3NDk0NmM3YjEwZjljOTk3ZjI0NzZhNzAifQ"
         }
       ]
     },
@@ -70,15 +74,15 @@
     },
     {
       "id": "claim_da583b360c364ec48e6b779cd163dbdd",
-      "statement": "PRs target dev rather than main; the CI workflow runs on pushes/PRs to main and dev.",
+      "statement": "Pull requests target main; the dev branch is stale (last commit 2025-09-26) and is not a PR target, per CLAUDE.md's Git Flow rule. The CI workflow ci.yml still lists both main and dev in its pull_request branch filter, so a PR based on dev is still validated, but that filter does not make dev a PR target.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L10-L10",
-          "version": "repo-lines-v1:sha256:18e7e44da604c0cda6a73e005459d50d3f9fe35cb752cbdff7d2fd5e7cb53996:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlN2U0NGRhNjA0YzBjZGE2YTczZTAwNTQ1OWQ1MGQzZjlmZTM1Y2I3NTJjYmRmZjdkMmZkNWU3Y2I1Mzk5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlN2U0NGRhNjA0YzBjZGE2YTczZTAwNTQ1OWQ1MGQzZjlmZTM1Y2I3NTJjYmRmZjdkMmZkNWU3Y2I1Mzk5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJkZWEzODhhYWNhNDg3M2NkM2Y1NzMzMzJiNTdmMzk2ZmJlYmZhMzRiZDNhMjNmYTU1MzIxZjBkYTBhMTE0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlYjRkN2VlMzJkYjM0OTZiZGI2YzM2YzdjZDhkNDgzNWM4OWViZTI0ZTY4ZmJkM2ZmOWQ4ZjRhZTU3YzQxMSJ9"
+          "resource": "repo://.github/workflows/ci.yml#L8-L10",
+          "version": "repo-lines-v1:sha256:013575402712fc804821003dcf06ceca731e157b6242815e3c1d30f572826e2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlN2U0NGRhNjA0YzBjZGE2YTczZTAwNTQ1OWQ1MGQzZjlmZTM1Y2I3NTJjYmRmZjdkMmZkNWU3Y2I1Mzk5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUyMjQ4M2IxNWI0OGFhZWU2OGJlMjc3NWIwMmI2NTYyMGE5YTNjNzYyYjk5ODQ1MzU4YTU5ZGZiNDliOGUyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlYjRkN2VlMzJkYjM0OTZiZGI2YzM2YzdjZDhkNDgzNWM4OWViZTI0ZTY4ZmJkM2ZmOWQ4ZjRhZTU3YzQxMSJ9"
         },
         {
           "resource": "repo://CLAUDE.md#L24-L24",
-          "version": "repo-lines-v1:sha256:703fc1c1f374b9c93afff769aeb1a7f5a607969caa3ea655a5eb7f2c7e5a93c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzZmMxYzFmMzc0YjljOTNhZmZmNzY5YWViMWE3ZjVhNjA3OTY5Y2FhM2VhNjU1YTVlYjdmMmM3ZTVhOTNjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
+          "version": "repo-lines-v1:sha256:c7b38640ad3851d7c98532b72354e947197414cb3b40f752ac013c460f8d2356:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
         }
       ]
     },
@@ -99,6 +103,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-07T08:10:40.919Z"
   }
 }

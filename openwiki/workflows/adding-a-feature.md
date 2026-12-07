@@ -5,7 +5,7 @@ description: Step-by-step checklist for adding a new domain feature to this Next
 tags: [workflow, how-to, migrations, server-actions, tools, navigation, protected-routes, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-07T08:10:40.919Z
 sources:
   - id: openwiki-source-13247b880207ec955861fc37
     resource: repo://__tests__/server-session.test.ts
@@ -37,7 +37,7 @@ sources:
     resource: repo://middleware.ts
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
 ---
 
 # Adding a Feature End to End
@@ -53,7 +53,7 @@ flowchart TD
     E --> F["6 Navigation item"]
     F --> G["7 Protected pages and layout"]
     G --> H["8 Tests"]
-    H --> I["9 lint, typecheck, test, PR to dev"]
+    H --> I["9 lint, typecheck, test, PR to main"]
 ```
 
 Caption: build from the data layer outward. Each step depends on the one above it, and the tool in step 5 is what ties actions, nav and pages together.
@@ -186,7 +186,7 @@ bun run typecheck
 bun run test
 ```
 
-`CLAUDE.md` and `CONTRIBUTING.md` require zero errors from lint and typecheck. They also forbid `any`, so use `unknown` and narrowing. The students actions have `any[]` parameter lists and `(row: any)` casts that predate these gates, so don't copy them. CI repeats the checks on pull requests. Open the PR against `dev`, never `main`. Update `CLAUDE.md` if you changed architecture, and update the relevant docs. Use `bun`, not npm, yarn or pnpm. See [CI/CD](../operations/ci-cd.md).
+`CLAUDE.md` and `CONTRIBUTING.md` require zero errors from lint and typecheck. They also forbid `any`, so use `unknown` and narrowing. The students actions have `any[]` parameter lists and `(row: any)` casts that predate these gates, so don't copy them. CI repeats the checks on pull requests. Open the PR against `main`. `CLAUDE.md` (Git Flow) says PRs target `main`, and that the `dev` branch is stale (last commit 2025-09-26) and is not a PR target. Update `CLAUDE.md` if you changed architecture, and update the relevant docs. Use `bun`, not npm, yarn or pnpm. See [CI/CD](../operations/ci-cd.md).
 
 ## Checklist summary
 
@@ -198,4 +198,4 @@ bun run test
 - [ ] A `navigation_items` row has `tool_id` set and a valid icon.
 - [ ] `layout.tsx` and `page.tsx` are under `app/(protected)/<feature>/`, with a page-level check where the content is sensitive.
 - [ ] Tests cover the authorization, validation, success and error paths.
-- [ ] `bun run lint`, `bun run typecheck` and `bun run test` pass, and the PR targets `dev`.
+- [ ] `bun run lint`, `bun run typecheck` and `bun run test` pass, and the PR targets `main`.
