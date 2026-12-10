@@ -1,5 +1,9 @@
 # Deployment Guide
 
+> Values in angle brackets (`<rds-cluster-arn>`) stand in for internal names and addresses
+> (standards/22 Part E). This repo is not private, so it keeps no `docs/restricted/`;
+> the values are with each system's owner.
+
 This guide explains how to deploy the Jocular Kangaroo AWS infrastructure using AWS CDK.
 
 ## Prerequisites
@@ -133,8 +137,8 @@ For the development deployment that was just completed:
 
 ```bash
 # Database (Already configured)
-RDS_RESOURCE_ARN=arn:aws:rds:us-east-1:390844780692:cluster:jockularkangaroo-databasesta-auroracluster23d869c0-yn4iyugu07hw
-RDS_SECRET_ARN=arn:aws:secretsmanager:us-east-1:390844780692:secret:DbSecret685A0FA5-u693am23IA7L-Giz1cc
+RDS_RESOURCE_ARN=<rds-cluster-arn>
+RDS_SECRET_ARN=<rds-secret-arn>
 
 # Storage (Already configured)
 S3_BUCKET_NAME=jockularkangaroo-storagest-documentsbucket9ec9deb9-7kel62rlvz0p
