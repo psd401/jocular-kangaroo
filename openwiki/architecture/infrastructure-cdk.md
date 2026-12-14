@@ -101,7 +101,7 @@ In a real synth or deploy, the Google client secret is read from Secrets Manager
 
 ### CI dummy secrets
 
-When the context value `ci=true` is set, both Auth stacks use `SecretValue.unsafePlainText('dummy-secret-for-ci')` instead. This lets CI synthesize without access to Secrets Manager. The `.github/workflows/ci.yml` infra job runs `bun run cdk synth --context baseDomain=example.com --context ci=true` and a non-blocking `cdk diff` that writes to the job summary. Both run with dummy `CDK_DEFAULT_ACCOUNT=123456789012` and `CDK_DEFAULT_REGION=us-east-1`. These outputs are for synthesis only and must never be deployed. Node and npm are still installed in CI because the DB init Lambda asset is bundled with npm.
+When the context value `ci=true` is set, both Auth stacks use `SecretValue.unsafePlainText('dummy-secret-for-ci')` instead. This lets CI synthesize without access to Secrets Manager. The `.github/workflows/ci.yml` infra job runs `bun run cdk synth --context baseDomain=example.com --context ci=true` and a non-blocking `cdk diff` that writes to the job summary. Both run with dummy `CDK_DEFAULT_ACCOUNT=123456789012` and `CDK_DEFAULT_REGION=us-east-1`. These outputs are for synthesis only and must never be deployed. Before both, the job copies `infra/test/ci-cdk.context.json` to `infra/cdk.context.json`: that fixture holds the cached availability zones for the dummy account, so CI makes no live lookup. `infra/cdk.context.json` itself is git-ignored, because CDK's lookup keys embed the real account id; a real deploy regenerates it locally. Node and npm are still installed in CI because the DB init Lambda asset is bundled with npm.
 
 ### Callback and logout URL logic
 
