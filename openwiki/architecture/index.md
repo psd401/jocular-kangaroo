@@ -1,5 +1,6 @@
 # Files
 
+- [API Route Handlers](api-routes.md) - Inventory and conventions of the Next.js app/api route handlers, including how each group authorizes requests (requireAdmin, session plus hasToolAccess, inline hasRole, or public probes), the response shapes they return, how middleware.ts treats /api paths, and the rate limiter that no route uses.
 - [Authentication and Sessions](authentication-and-sessions.md) - How the app authenticates users with NextAuth v5 and Amazon Cognito (PKCE and nonce), keeps stateless JWT sessions, enforces token expiry, gates routes in middleware, exposes server-session helpers and performs federated sign-out.
 - [Authorization: Roles and Tools](authorization-roles-and-tools.md) - How the app maps users to roles and roles to tools (users, user_roles, role_tools, tools), the helpers that check them (hasToolAccess, requireToolAccess, requireRole, requireAdmin), how navigation items link to tools, and where pages, server actions and API routes enforce access.
 - [Data Layer](data-layer.md) - How the app talks to Aurora PostgreSQL through the AWS RDS Data API. Covers the hand-written executeSQL adapter, the newer Drizzle client and schema, snake_case to camelCase mapping, column allow-lists, database env config, and the current dual-access state during the Drizzle migration.

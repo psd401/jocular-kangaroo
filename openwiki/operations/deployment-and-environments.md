@@ -5,10 +5,14 @@ description: How Jocular Kangaroo is deployed to dev and prod on AWS - CDK stack
 tags: [deployment, aws-amplify, aws-cdk, environment-variables, cognito, health-check, runbook, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-14T08:11:50.794Z
 sources:
   - id: openwiki-source-d55eb2763e4ba4f3ecabe28d
     resource: repo://__tests__/middleware-auth.test.ts
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
+  - id: openwiki-source-b2a5d2c3a1de1c425c34e169
+    resource: repo://.gitleaksignore
   - id: openwiki-source-7eb3baf3e9deaac32df9d548
     resource: repo://amplify.yml
   - id: openwiki-source-81c481409b76c9f5d278397c
@@ -23,14 +27,20 @@ sources:
     resource: repo://auth.ts
   - id: openwiki-source-1f2994ce2c818471371d726c
     resource: repo://docs/DEPLOYMENT.md
+  - id: openwiki-source-cc9e80c5ad880342a0d4489e
+    resource: repo://docs/ENVIRONMENT_VARIABLES.md
   - id: openwiki-source-6bc2151545d655c162bbbe16
     resource: repo://docs/JOCKULAR_DEPLOYMENT.md
   - id: openwiki-source-67809c57c7abcab768f6a330
     resource: repo://infra/bin/infra.ts
   - id: openwiki-source-bc200f84daee9756cd4829df
     resource: repo://infra/lib/auth-stack.ts
+  - id: openwiki-source-64c01987a2506e27af756285
+    resource: repo://infra/lib/database-stack.ts
   - id: openwiki-source-443c7e390095ef6eae3b13e2
     resource: repo://infra/lib/frontend-stack.ts
+  - id: openwiki-source-862443b88cee5adeb9e4ba55
+    resource: repo://infra/README.md
   - id: openwiki-source-634ab3028e7034b380a8cdde
     resource: repo://lib/db/data-api-adapter.ts
   - id: openwiki-source-7b0442ccd9c611c800a20e5b
@@ -41,7 +51,7 @@ sources:
     resource: repo://middleware.ts
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:11:50.794Z" }
 ---
 
 # Deployment and Environments
@@ -63,12 +73,14 @@ flowchart TD
 Caption: the end-to-end order of a fresh environment. Several steps are manual because CDK does not link stack outputs to the Amplify app.
 
 1. **Deploy backing stacks.** `JocularKangaroo-DatabaseStack-<Dev|Prod>`, `-AuthStack-` and `-StorageStack-` are created from `infra/` with `bun run cdk deploy <stack>`. The Auth stack needs the `GoogleClientId` CloudFormation parameter (`--parameters GoogleClientId=...`). It also needs a pre-existing Secrets Manager secret `jocular-kangaroo-<env>-google-oauth` with a JSON `clientSecret` field. Database creation takes 10-15 minutes because of Aurora Serverless provisioning.
-2. **Deploy the Frontend stack.** `FrontendStack` is only instantiated when the `baseDomain` CDK context value is present, for example `cdk deploy JocularKangaroo-FrontendStack-Dev --context baseDomain=example.com`. It creates the Amplify app `jocular-kangaroo-<env>`, a runtime SSR compute role, a service role and a WAF web ACL.
+2. **Deploy the Frontend stack.** `infra/bin/infra.ts` instantiates the frontend stacks only when the `baseDomain` CDK context value is present. When it is, both `JocularKangaroo-FrontendStack-Dev` and `JocularKangaroo-FrontendStack-Prod` are declared, and each is deployed on its own, for example `cdk deploy JocularKangaroo-FrontendStack-Dev --context baseDomain=example.com`. Each creates the Amplify app `jocular-kangaroo-<env>`, a runtime SSR compute role, a service role and a WAF web ACL.
 3. **Manual Amplify steps.** The GitHub repository connection (GitHub App) and the custom domain are done in the Amplify console, not in CDK. The WAF ACL is created but not associated with the CloudFront distribution. Its ARN is exported as `WAFArn` for manual association.
 4. **Set environment variables** in the Amplify console from the Auth and Database stack outputs (see below), then redeploy. The `EnvironmentVariablesInstructions` stack output prints the list.
 5. **Build and release.** Amplify builds from the connected branch. Pushing to the branch triggers a build, and rollback is a redeploy of a previous build in the Amplify console.
 
-A first-time account/region needs `cdk bootstrap`. Prod stack resources use `RETAIN` and deletion protection. Dev uses `DESTROY`, so `cdk destroy` of dev removes its data. See the stack page for the dev/prod differences (capacity, backups, security group exposure).
+A first-time account/region needs `cdk bootstrap`. The prod Aurora cluster has deletion protection and `RETAIN`, and the prod Cognito user pool also uses `RETAIN`. Dev uses `DESTROY` for both, so `cdk destroy` of dev removes its data. See the stack page for the dev/prod differences (capacity, backups, security group exposure).
+
+`infra/cdk.context.json` is untracked and listed in `.gitignore`. CDK writes it locally during a deploy, because context lookups key on the real AWS account id. Do not commit it, and do not copy account-specific values from it into docs or config. CI uses its own context file (`infra/test/ci-cdk.context.json`, per the `.gitignore` comment), so a local deploy always starts from a fresh local context.
 
 ## Amplify build (`amplify.yml`)
 
@@ -181,15 +193,16 @@ When unhealthy, the body adds `diagnostics.hints` (missing Amplify variables, cr
 
 **Backups and recovery (from `docs/OPERATIONS.md`)**: Aurora automated backups (7 days prod, 1 day dev) and manual snapshots. Prod is multi-AZ, and S3 versioning lets you recover overwritten documents within the 30-day noncurrent-version window. The frontend is redeployed from GitHub through Amplify. Resources are tagged `Environment`, `Project` and `Owner`, so activate them as Cost Allocation Tags in Billing.
 
-**Secrets**: Google client secrets and GitHub tokens belong in Secrets Manager. The Google **client ID is public** and is passed as a CloudFormation parameter, never stored as a secret. Never commit environment values. `.gitleaksignore` lists reviewed false positives for the CI scan. Rotate `AUTH_SECRET` periodically, and keep `SQL_LOGGING=false` in production.
+**Secrets**: Google client secrets and GitHub tokens belong in Secrets Manager. The Google **client ID is public** and is passed as a CloudFormation parameter, never stored as a secret. Never commit environment values. Cloud account ids stay out of this public repository (psd-dev-standards standards/22 Part E), so docs and examples use placeholders such as `<aws-account-id>`. `.gitleaksignore` lists reviewed false positives for the CI scan, and new findings are not covered by it. Rotate `AUTH_SECRET` periodically, and keep `SQL_LOGGING=false` in production.
 
 ## Documentation drift to be aware of
 
 Several guides under `docs/` and `infra/` no longer match the code. Verify against the source before following them:
 
-- `docs/DEPLOYMENT.md` and `docs/JOCKULAR_DEPLOYMENT.md` use the misspelled prefix `JockularKangaroo-...`. The real stack ids are `JocularKangaroo-...` (`infra/bin/infra.ts`).
+- `docs/DEPLOYMENT.md`, `docs/JOCKULAR_DEPLOYMENT.md` and `docs/ENVIRONMENT_VARIABLES.md` use the misspelled stack prefix `JockularKangaroo-...` (`ENVIRONMENT_VARIABLES.md` in its `aws cloudformation describe-stacks` example). The real stack ids are `JocularKangaroo-...` (`infra/bin/infra.ts`).
+- `docs/DEPLOYMENT.md` is now placeholder-based for its development database example: `RDS_RESOURCE_ARN` and `RDS_SECRET_ARN` use `<aws-account-id>`, `<cluster-name>` and `<secret-name>`. Keep it that way. Do not paste real account ids, ARNs or resource names into any `docs/` file, because this repository is public. The guide still has a few stale items. It shows a `S3_BUCKET_NAME` example with a concrete, generated-looking bucket name, which is not a placeholder, so do not copy that value. It also has a GitHub personal-access-token step for the frontend (the Frontend stack uses a GitHub App connection instead), and it names `NEXT_PUBLIC_USER_POOL_ID` and `NEXT_PUBLIC_USER_POOL_CLIENT_ID`, which the code does not read. It also tells you to run `cdk` directly, while the repo runs CDK through `bun run cdk`.
+- The `.gitleaksignore` entry for `docs/DEPLOYMENT.md` is a baseline fingerprint of an earlier revision of that file. It was reviewed as a false positive when that revision contained a Secrets Manager ARN example. The current placeholder text does not need a new suppression, and the old fingerprint stays until the baseline is regenerated.
 - `docs/JOCKULAR_DEPLOYMENT.md` refers to `VPC-*` and `AmplifyStack-*` stacks, `NEXTAUTH_URL`/`NEXTAUTH_SECRET`, a `bun run db:migrate:prod` script, a `JockularKangaroo/github-token` secret and an editable `infra/config/index.ts`. None of these exist in the repo. The app reads `AUTH_URL` and `AUTH_SECRET`, `package.json` has only `db:migrate` and similar Drizzle scripts, the VPC lives inside `DatabaseStack`, and the frontend uses a GitHub App connection rather than a token.
-- `docs/DEPLOYMENT.md` lists `NEXT_PUBLIC_USER_POOL_ID` and `NEXT_PUBLIC_USER_POOL_CLIENT_ID`. The code reads `NEXT_PUBLIC_COGNITO_USER_POOL_ID` and `NEXT_PUBLIC_COGNITO_CLIENT_ID`. It also includes real-looking ARNs (the reason for the `.gitleaksignore` entry) and a GitHub-token step that the Frontend stack no longer uses.
 - The `NEXT_PUBLIC_COGNITO_DOMAIN` example in `docs/ENVIRONMENT_VARIABLES.md` is misspelled. The real prefix is `jocular-kangaroo-<env>`.
 - `infra/README.md` is the untouched `cdk init` boilerplate. CDK commands are run through `bun run cdk` from `infra/`.
 - Database schema changes are applied by the DB init Lambda on each CDK deploy and by Drizzle (`drizzle.config.ts` reads `.env.local` and uses the `aws-data-api` driver), not by a `db:migrate:prod` script.

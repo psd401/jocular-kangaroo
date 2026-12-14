@@ -5,7 +5,7 @@ description: How pull requests are validated and merged in this repository - Git
 tags: [ci-cd, github-actions, git-flow, security-scan, gitleaks, dependabot, pull-requests]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:10:40.919Z
+    at: 2026-12-14T08:11:50.794Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -17,26 +17,32 @@ sources:
     resource: repo://.github/workflows/claude-review.yml
   - id: openwiki-source-0767dcdcf3570ba72e794f9b
     resource: repo://.github/workflows/dependabot-auto-merge.yml
+  - id: openwiki-source-6d3ac2bdfb0e76882a670989
+    resource: repo://.github/workflows/openwiki.yml
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-2ec11422580d5c42b11b6396
     resource: repo://.github/workflows/security-scan.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
   - id: openwiki-source-b2a5d2c3a1de1c425c34e169
     resource: repo://.gitleaksignore
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
   - id: openwiki-source-f317ee207e1653d2033c81a4
     resource: repo://CONTRIBUTING.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
+  - id: openwiki-source-7f4275ed0671c1a0d5f920da
+    resource: repo://infra/test/ci-cdk.context.json
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:11:50.794Z" }
 ---
 
 # CI/CD and Git Flow
 
-All automation lives under `.github/`. Everything is **pull-request driven**: the repo-local `CI` workflow deliberately has no `push` trigger, and most other workflows delegate to reusable workflows in the org repo `PSD401/.github`, pinned by commit SHA. The quality rules these pipelines enforce are described in [Conventions and Quality Gates](./conventions-and-quality-gates.md); the AI/issue-driven workflows (`claude.yml`, `openwiki.yml`) are covered in [GitHub Issue and AI Workflows](../integrations/github-issue-and-ai-workflows.md).
+All automation lives under `.github/`. Everything is **pull-request driven**: the repo-local `CI` workflow deliberately has no `push` trigger, and most other workflows delegate to reusable workflows in the org repo `PSD401/.github`, pinned by commit SHA. The quality rules these pipelines enforce are described in [Conventions and Quality Gates](./conventions-and-quality-gates.md); the `@claude` mention workflow (`claude.yml`) and the in-app GitHub issue feature are covered in [GitHub Issue and AI Workflows](../integrations/github-issue-and-ai-workflows.md). The weekly OpenWiki rebuild (`openwiki.yml`) is summarized in its own section below.
 
 ## Branch policy
 
-- PRs target `main`. `dev` is stale (last commit 2025-09-26) and is not a PR target (`CLAUDE.md`, Git Flow rule: "PRs target `main`. The `dev` branch is stale (last commit 2025-09-26) and is not a PR target.").
+- PRs target `main`. `dev` is stale (last commit 2025-09-26) and is not a PR target (`CLAUDE.md`, Critical Rules item 4, "Git Flow": "PRs target `main`. The `dev` branch is stale (last commit 2025-09-26) and is not a PR target.").
 - `ci.yml` still lists `dev` in its `pull_request` branch filter alongside `main`, so PRs whose base is `dev` are still validated. That filter is a trigger only; it does not make `dev` a PR target.
 - `CONTRIBUTING.md` requires that every PR passes CI, gets approval from at least one other contributor, uses the PR template, describes what/why, and references related issues.
 - `bun` is the only package manager; `bun.lock` is committed and CI installs with `--frozen-lockfile`, so a PR that changes dependencies without updating the lockfile fails. The one exception is `infra/database/lambda/`, which keeps npm because CDK bundles that Lambda with npm.
@@ -51,7 +57,8 @@ flowchart LR
   PR --> REV[claude-review.yml]
   PR -->|dependabot only| AM[dependabot-auto-merge.yml]
   Main[push to main] --> SEC
-  Cron[Mon 09:00 UTC cron / manual] --> SEC
+  Cron9[Mon 09:00 UTC cron / manual] --> SEC
+  Cron8[Mon 08:00 UTC cron / manual] --> OW[openwiki.yml: OpenWiki Update]
   CI --> T[test job: lint, typecheck, jest]
   CI --> C[cdk-validate job: build, synth, diff]
 ```
@@ -63,7 +70,9 @@ Triggered on `pull_request` for branches `main` and `dev`. A `concurrency` group
 Two jobs:
 
 1. **Test, Lint, and Type Check** - `bun install --frozen-lockfile`, then `bun run lint`, `bun run typecheck`, `bun run test` (with `CI=true`). Node stays installed because `next`, `jest` and `tsc` run via Node shebangs.
-2. **Validate CDK Infrastructure** - installs root and `infra/` dependencies, runs `bun run build` in `infra/`, then `cdk synth --context baseDomain=example.com --context ci=true` with dummy `CDK_DEFAULT_ACCOUNT`/`CDK_DEFAULT_REGION` values (synthesis only, never deployment). Before both, the job copies `infra/test/ci-cdk.context.json` to `infra/cdk.context.json`: that fixture holds the cached availability zones for the dummy account, so CI makes no live lookup. `infra/cdk.context.json` itself is git-ignored, because CDK's lookup keys embed the real account id; a real deploy regenerates it locally. A final `cdk diff` step writes the output into `$GITHUB_STEP_SUMMARY` under "Infrastructure Changes"; it ends with `|| true`, so the diff is informational and cannot fail the job. Node/npm remain installed because the `DbInitLambda` asset is bundled with npm.
+2. **Validate CDK Infrastructure** - installs root and `infra/` dependencies, runs `bun run build` in `infra/`, then a synth step runs `cdk synth --context baseDomain=example.com --context ci=true` with dummy `CDK_DEFAULT_ACCOUNT`/`CDK_DEFAULT_REGION` values (synthesis only, never deployment). The synth step and the diff step each begin with the same fixture-copy: `infra/test/ci-cdk.context.json` is copied to `infra/cdk.context.json`. That fixture holds the cached availability zones for the dummy account, so CI makes no live context lookup. `infra/cdk.context.json` itself is git-ignored (`.gitignore`), because CDK's lookup keys embed the real account id; a real deploy regenerates it locally. Node/npm remain installed because the `DbInitLambda` asset is bundled with npm.
+
+The final **CDK Diff** step runs `cdk diff` with the same context and dummy values. It pipes the output through `tee` into `$GITHUB_STEP_SUMMARY` under "Infrastructure Changes", and the command ends with `|| true`. The diff is therefore informational only: a failing diff cannot fail the job, and only the build and synth steps gate it.
 
 Notably, CI does **not** run `next build`. `CONTRIBUTING.md` says PRs must pass "lint, build, and tests", but the workflow gates only on lint, typecheck, tests and CDK synth.
 
@@ -75,12 +84,16 @@ Runs on every `pull_request` (any base branch) with `contents: read` and calls t
 
 Calls the org `reusable-security-scan.yml` (v1.22.4, secret scanning with gitleaks among its checks) with read-only permissions. Triggers: every `pull_request`, `push` to `main`, a weekly cron (`0 9 * * 1`, Mondays 09:00 UTC) and `workflow_dispatch`. The scheduled run catches newly disclosed issues in unchanged code.
 
-**Gitleaks baseline (`.gitleaksignore`)**: lists reviewed historical findings, one fingerprint per line (`commit:file:rule:line`). It currently contains a single false positive - a Secrets Manager ARN example in `docs/DEPLOYMENT.md` flagged as `generic-api-key`. The file states that new findings are not covered: anything not listed still fails the scan. To suppress a genuine false positive, add its fingerprint with a justification comment; do not add real secrets - rotate them instead.
+**Gitleaks baseline (`.gitleaksignore`)**: lists reviewed historical findings, one fingerprint per line (`commit:file:rule:line`). It currently contains a single false positive on its last line - a Secrets Manager ARN example in `docs/DEPLOYMENT.md` flagged as `generic-api-key`. The file states that new findings are not covered: anything not listed still fails the scan. To suppress a genuine false positive, add its fingerprint with a justification comment; do not add real secrets - rotate them instead.
 
 ### `claude-review.yml` and `dependabot-auto-merge.yml`
 
 - **Claude Review** runs on PR `opened`, `synchronize`, `ready_for_review`, `reopened` via the org reusable, using the `BEDROCK_API_KEY` secret and `id-token: write`. Dependabot PRs cannot be granted `id-token: write`, so for them a second job named `claude-review` calls a no-op reusable; this keeps the required `claude-review / claude-review` status check passing.
 - **Dependabot auto-merge** runs only when the PR author is `dependabot[bot]`. Per the header comment, it enables auto-merge (method `squash`) for PRs whose updates are all patch bumps of dev dependencies, or patch/minor bumps of the shared `PSD401/.github` workflows; GitHub then merges once required checks pass. Every other PR waits for a person.
+
+### `openwiki.yml` - OpenWiki Update
+
+Runs on `workflow_dispatch` and on a weekly cron (`0 8 * * 1`, Mondays 08:00 UTC). It has no `push` trigger; the org reusable skips push runs unless the caller opts in, so the Monday run is the regular rebuild. The job calls the org `reusable-openwiki.yml` (pinned to v1.22.4) with `base_branch: main` and passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`. The caller grants only `contents: read` and `pull-requests: read`: the reusable reads with `GITHUB_TOKEN`, and its writes go through the `psd-automation` GitHub App. The weekly run is therefore the mechanism that keeps this wiki current with `main`.
 
 ## Dependabot (`.github/dependabot.yml`)
 

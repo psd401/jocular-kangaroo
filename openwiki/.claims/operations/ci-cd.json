@@ -1,14 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fc80208c5ddc4e7b38a95b5405999ccf2609b5bbcf88dba255af732d88bfd6a9",
+  "pageVersion": "sha256:2f7df67817cd079933bfa8f8d614b01f5cb2d0664938b6ba2fc88323aff44ba8",
   "claims": [
     {
       "id": "claim_99ceb74943204a06b95e15b1829464e4",
-      "statement": "The repo-local CI workflow runs only on pull requests targeting main or dev (no push trigger), cancels superseded runs via a concurrency group, and has two jobs: lint/typecheck/test with bun, and CDK validation (build, synth with dummy account values, informational cdk diff written to the step summary with `|| true`). It does not run `next build`.",
+      "statement": "The repo-local CI workflow runs only on pull_request events targeting main or dev (no push trigger), cancels superseded runs through a concurrency group keyed on workflow and ref, and has two jobs: test (bun install --frozen-lockfile, then lint, typecheck and tests) and cdk-validate (dependency install, infra build, cdk synth). It does not run next build.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L1-L107",
-          "version": "repo-lines-v1:sha256:d212e6c48e2353b412aeba2bf692d20dec202b415edf0f432a51ebc428a2c783:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MDdiMzZjMzBhZTEwYjA0OTVkYTM5OTE1OTg2NWI5NjY0Yjc5MGYzNjYxYmU1YmI4MTA4NTQxMWI3NDM1NTk1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1YjE5NGU4NjE2YWI4YmY1ZmM4MmY5NmU3ZjZhY2VmOTA1MDc5Yjg5ZjlhNzQzODRmMzNjMzJkMTk0MjMzYzUyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://.github/workflows/ci.yml#L17-L54",
+          "version": "repo-lines-v1:sha256:ac462a724cb9b225a2462b63897f70d73d08548c51a18b7a653a3b2aa6dc3e67:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMDA1Nzc3NzZjNjY4YjcwMWQ3MTY1YTk3MmNiYWJiNmVkZWQxMjhiYjg1ZmE3MGMzMjYwYjU4ZTBlOWIwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YzFiNDdlNTc0MmE4Y2MwNjEwZmVlY2JlZjkwYzFmNjBiN2YzYmM4NzQ4YWZiMzNkNjI0ODlkNDEzYzI4ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMDM4MDM0YTk1ZTA1NTZlMzYyYmUzOGUxNWNlYWQ3OGI1Y2U1ODhkZGRlMDRkNDhkMzg1YWUzYWUwNWQyZjEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L56-L95",
+          "version": "repo-lines-v1:sha256:f21243f9446e1781bebb8e71c00ae770e2bd1bbdf2be18f343b744490eecd3d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzY2ZkOTQ3NDhjYjEyNDExMmI3OTVmNmYyZmRlNjNiMjczYmU3OTEwMTdhYTAxZmVhMTA2ODNkNmNlZWMyN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNTlmNjgwMmUyY2U3Y2Q5ZGZhYWVlMjY3MGUxZDI4YWQ0NzMyZmYzMjg2ZmY5YTgyOTc5ZmZiY2ZlYjIxMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjZGMxZWQxMjc5NGU5NzAxZGI1OGI1ZDNjMzE4NzdhMzNmMjBjNWQwOWQ1MDc3YzhmYTBkOGU3ZDMyOTU1YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MmFjOGE3ZGFiZGQ2OTVmNWYwMTllYjYxN2IyZmIyYmYzNzkxODRiZWRjOTVmOWJmMjI5OTExY2ZlZWU5N2MifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L8-L14",
+          "version": "repo-lines-v1:sha256:47f70cb5287f97a9d8252009322bea22c4c074436b7903f4f416310284a8d04c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUyMjQ4M2IxNWI0OGFhZWU2OGJlMjc3NWIwMmI2NTYyMGE5YTNjNzYyYjk5ODQ1MzU4YTU5ZGZiNDliOGUyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjE3MWM2ZjEwYjgwNmNmZGFiZmJlZWQ5NTg5MWZmMzdjYTVjYzYxZDQzMGY4ZDJjMzQ4MjJkZjVkMDdmM2ZhZCJ9"
         }
       ]
     },
@@ -37,8 +45,12 @@
       "statement": ".gitleaksignore is a reviewed baseline of historical gitleaks findings containing one false-positive fingerprint (a Secrets Manager ARN example in docs/DEPLOYMENT.md); new findings are not covered and still fail the security scan.",
       "evidence": [
         {
-          "resource": "repo://.gitleaksignore#L1-L5",
-          "version": "repo-lines-v1:sha256:b7a7e5e8be03803e0aecf9444d12332ff507d8be5bfbd257ee5f0524a3e34724:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2MyNjNkZTkzNDU4M2NiMzcyNjAzYWJhNTU2YzEwODc0NzNiMTRhNjIzZDE3OGVhMjJjNjg1NDM4ZTU4MzljNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1YmQxNjM2ODI5MDZhNzQ1MWYyNTA2NzdlM2E1NjljMDUxZTFjMDFjNzk5Yjg1YTQ4YzBiOTJhYTA5Y2NlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://.gitleaksignore#L2-L2",
+          "version": "repo-lines-v1:sha256:625f5a20368be977a02d9a70a0e2cc4a49af5c5564143a23bb9b5901bf9f43dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI1ZjVhMjAzNjhiZTk3N2EwMmQ5YTcwYTBlMmNjNGE0OWFmNWM1NTY0MTQzYTIzYmI5YjU5MDFiZjlmNDNkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI1ZjVhMjAzNjhiZTk3N2EwMmQ5YTcwYTBlMmNjNGE0OWFmNWM1NTY0MTQzYTIzYmI5YjU5MDFiZjlmNDNkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIwZGZjY2Q5NGVmNTQ5Y2U2ODg0YWZhYjhkMzA1YzIwN2UxZjg0ZmNmZGU3MjkxMTM4ZWFhMjA0NDZlNjc2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk5YmM5NmEyYjBmOGMxYWU3MmJiZmNkOTY1MDlkM2I5MWE1ZGZjMzQ1NzAxOGEzM2EwOTFjY2I1YzYyZDU1MyJ9"
+        },
+        {
+          "resource": "repo://.gitleaksignore#L4-L5",
+          "version": "repo-lines-v1:sha256:f746e209a1e757435ef90aae96602197ca305bff6f5d6018415b1ecf4f391189:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNlMjY1NTRmYmQyMDMzN2Y4YjQxMWJhZWRkMzEwZWFmMWE1YWU5ZDQ2M2RiNmRjNDk5MjM1MDNlOTQ0YTJmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1YmQxNjM2ODI5MDZhNzQ1MWYyNTA2NzdlM2E1NjljMDUxZTFjMDFjNzk5Yjg1YTQ4YzBiOTJhYTA5Y2NlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTc0Y2EyMTk4MTk0MjQ2YzNiN2JiMzBlMTdmNzUwMTRlNTRmYzMzMzkzM2M5ZjhkZTFhZGVhNTczZjViMzNiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -107,10 +119,52 @@
           "version": "repo-lines-v1:sha256:c7b38640ad3851d7c98532b72354e947197414cb3b40f752ac013c460f8d2356:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzg2NDBhZDM4NTFkN2M5ODUzMmI3MjM1NGU5NDcxOTc0MTRjYjNiNDBmNzUyYWMwMTNjNDYwZjhkMjM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyOWJjYTJmZjQwZTQ4ZGVmMzRiYTkzNDRlOTY1NGMxYmFjYTgzZGYyMjBkYTJkM2I3MzhjMGIxZDBhZDYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM4N2M5YTVmNjhiZTVkNDUyMTY4MTE2ODAyZjgwNzFiMjEwYTk3ZTI5OWQ5ZDMzMDg0NjM4YTVlODRjNjYzNCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_9daeefe61ae74a6b990ba218965e2fb5",
+      "statement": "The cdk-validate job copies infra/test/ci-cdk.context.json to infra/cdk.context.json before both its cdk synth step and its cdk diff step. The fixture holds cached availability zones for the dummy account, so CI makes no live context lookup; infra/cdk.context.json is git-ignored because its lookup keys embed the real account id.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L106-L109",
+          "version": "repo-lines-v1:sha256:4dd7f60948ce80ea0e61fe118ba43a84acf7a931b4a2e5a994b9e35fcea4691f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE5NjU5OTFmZTZkM2FmMTU2MzM1YTA3NmY3MWVkY2FjYjU3ZjQ3MzYyNzE5ZDAwY2RkM2JlMDU2MjM0ODU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBhOTZhMGM3YWUzMDczZjI2NjY3YmMxMTliNzZiZDlmMjY3ODI2OTdjNDZjMDJiNDVlOWU4NDI3Y2YxZGMzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQ4OWQ5ZWQyNjMyYWQ0ZmI1YjU5MDAzYTE4M2RkZGY2N2NkYThiNGU0ZGMzOGRjZWMxNzc0ZmIzYWIwY2Y0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGEzZmZlNDMyOGMxYjBiNmFiNWNkMWYzN2JlMDVjODk5NjBkZGNhNDg1ZDZjZDM0NjgwNTBkM2I1M2NkODczMCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L93-L94",
+          "version": "repo-lines-v1:sha256:96acdadf10b9671cf98448bf442bbdeefcfbbea544c80a3918f973341b09ad00:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE5NjU5OTFmZTZkM2FmMTU2MzM1YTA3NmY3MWVkY2FjYjU3ZjQ3MzYyNzE5ZDAwY2RkM2JlMDU2MjM0ODU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUwZGQyMzZmMmExZTg0NjlmYjY0ZWU1YjJiNDdmMTM0NDcwNzVmZDU3ZGExMzI1OTUzNzc2NWI1MTg4YzkxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQ4OWQ5ZWQyNjMyYWQ0ZmI1YjU5MDAzYTE4M2RkZGY2N2NkYThiNGU0ZGMzOGRjZWMxNzc0ZmIzYWIwY2Y0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI5OGFmYTY2ZmNkMzEwMGMyMTE5NzNmZGQ2MzhjMjE4NjEwYjExNWJjODUzZmM4MjA2NDI1Y2Y1MmQ2MjRiZCJ9"
+        },
+        {
+          "resource": "repo://.gitignore#L46-L47",
+          "version": "repo-lines-v1:sha256:2d24ee120eb04aee453c38b7cfbf8be1d2a5d40615a971454506ea74679508c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNmOGZjMTU2OTM1Yzg1NDE4NTU2MTZhZDJlNDM0MmFjMTNkZDZkNjIwN2I4ZjFhYzgzNDVlMWFjZmQ4M2M5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ0MDdhZGFmMzg4NzYzMTMyYmY1ZjUzNWZlMGMxMGFlNWJjZjJlNjFjMmEzZTc2ZjYyYzcwMzg2N2RmMGM4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI1Yzg1OTc3MWIxZTY4OWI0YWJlMzRhMzcxNjRkZTgzY2U5Y2UyOGM4NjlmYWE4NDJkNTI4N2M4Y2FjNmVlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://infra/test/ci-cdk.context.json",
+          "version": "repo-file-v1:sha256:fa242bb85f0c87d24df2896b4fb2ca8e8362f91a3572b5c2dd92a3e200ef0182"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4e92db8fa594d0f8f2abdf77dbb7d6b",
+      "statement": "The CDK Diff step in ci.yml runs cdk diff, appends its output to $GITHUB_STEP_SUMMARY under 'Infrastructure Changes', and ends with '|| true', so the diff is informational and cannot fail the cdk-validate job; only the build and synth steps gate it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L101-L113",
+          "version": "repo-lines-v1:sha256:eab3856ddfe2dd0e2eaf6cf0c9c1dc3e8789525cef7138e4eb0ba3689a33227c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYzU0ZDAyZWMxMzAwOTE3YmJjNGEzZGI3ZDliMmI1MmZhMTFlYjI5NTcxYWQxNDUyNzZjOTVmNzk1ZGRlODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTk0ZTg2MTZhYjhiZjVmYzgyZjk2ZTdmNmFjZWY5MDUwNzliODlmOWE3NDM4NGYzM2MzMmQxOTQyMzNjNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZDVjYjE3ZjI3NzJlNjk1M2VhNmJmNTA1YThlMTIwNmIzNjNlYjM2OWJmNzg3ZmJiZmVjN2E1YzAyMWRkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cb5e2d7c8144017991dcc6951c9de88",
+      "statement": "The OpenWiki Update workflow runs on workflow_dispatch and a weekly cron (0 8 * * 1, Mondays 08:00 UTC) with no push trigger, calls the org reusable-openwiki workflow with base_branch main, and grants the caller only contents read and pull-requests read; writes go through the psd-automation GitHub App.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:01fc594763ba96544cea98e0afb5fd0cd5572bf8bb66512a3de612dea7ce927f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:10:40.919Z"
+    "at": "2026-12-14T08:11:50.794Z"
   }
 }

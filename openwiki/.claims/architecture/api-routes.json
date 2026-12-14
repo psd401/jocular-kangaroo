@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:399fb7e8d9bbb2f9e242c4ba0aa7d32ab41662ea38f8c9378f77a6c2be319a52",
+  "claims": [
+    {
+      "id": "claim_336664661fed4f8c89eada9f8d5059ca",
+      "statement": "The app's HTTP API consists of 26 route.ts files under app/api, grouped into admin (14), auth (4), navigation, users, intervention documents, health and probes, and db test-connection.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/roles/route.ts",
+          "version": "repo-file-v1:sha256:cbae5551b898f95c104e7ddc1b4d0fb7c08de6e5cb4620a3a787f0b159475a23"
+        },
+        {
+          "resource": "repo://app/api/navigation/route.ts",
+          "version": "repo-file-v1:sha256:531c15f165558680a0e86ffb89dc3c1d7af0c45f2d1b665ab12a95839f47b6c1"
+        },
+        {
+          "resource": "repo://app/api/ping/route.ts",
+          "version": "repo-file-v1:sha256:400dce27ac135d0ddaa130cd6e389dc2caa2e8b74f4d821afce6deaf48f4c6c8"
+        }
+      ]
+    },
+    {
+      "id": "claim_7527001476014a63a5e0089527da52ed",
+      "statement": "The middleware matcher excludes only /api/auth, /_next/static, /_next/image and favicon.ico, so every other /api path runs through the authentication middleware.",
+      "evidence": [
+        {
+          "resource": "repo://middleware.ts#L60-L80",
+          "version": "repo-lines-v1:sha256:6316a298f0f24a63c3ea8afce7d6f84130b3f796c4f5bc56f4d64ddba9753ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGU5M2Q5YzE1MDA4ZGM1YzNkMzM2ZWZlZjc1ZTYyNjI1MGQ5YjI0NDA4MTU0MGI1ZDZlNTMzOGZkYWM4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOGEzOGY4M2Q5MzE1MTQ2NTJlMzIwNzY4YjBhYzNiMmE4ZTExM2JkMGU0MTlmNWQ3YmNmY2VkY2QxNzc1YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f181ecaf689d4d15a29d861bce84ffc3",
+      "statement": "PUBLIC_PATHS lists /api/auth, /api/public, /api/health, /api/ping and /api/auth/federated-signout as public, and a path matches when it equals an entry or starts with the entry followed by a slash.",
+      "evidence": [
+        {
+          "resource": "repo://middleware.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:c960a59781007f6a01905788c427440cdb8f210aa04514ef551f93f486433fc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2IyNTYwN2Q4MjI5N2NmNWVlNGViNDZlZDk2NGE5NTUzMmFkMDIwZDk0NWJhMWQ5NTdkYmQ1NTcwNzI4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGU5M2Q5YzE1MDA4ZGM1YzNkMzM2ZWZlZjc1ZTYyNjI1MGQ5YjI0NDA4MTU0MGI1ZDZlNTMzOGZkYWM4NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2IwOTM0YTZmMmFhNWE0MGQ2YmU1ZDY0NzkyZjA0NDc0ZTY2OWI2NzA5OTMyYTdjMTdlMTZjOGJmYmZmZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_685b1a3dd78a4ef6b06af9059cf9ab33",
+      "statement": "For a non-public /api path with no session user, the middleware returns a 307 redirect to /api/auth/signin with a callbackUrl rather than a 401, so a protected handler's own 401 branch is not reached from a browser on those paths.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts#L1-L71",
+          "version": "repo-lines-v1:sha256:f929d78986b26441710380ca9b7c579046296c9d50e5823b68121045fdb022dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMjRiMTQ5OTdhNjI1OGRkODQ4ODRkYmI1ZDNkOTYzNmFiNmI1YmQ0NzkwNjQ2ZmM1N2RkNDYwNDVlYWI4OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://middleware.ts#L30-L60",
+          "version": "repo-lines-v1:sha256:11c05e14eaaa629600bf3456de364c02502311e8b3fb67be40393965217e7ba7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNzZhYTRhZjZhN2YyYzA5NGVmODdiNzAwMWVhZDcyNDEyOThmZWQ4YThhYjk1YjZhM2E1MjkxODRjZDg3NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGU5M2Q5YzE1MDA4ZGM1YzNkMzM2ZWZlZjc1ZTYyNjI1MGQ5YjI0NDA4MTU0MGI1ZDZlNTMzOGZkYWM4NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MWFjNzdhODU2ZGQ4NGQ4YTk3MWM4NGRjMjEwYWQwNTVhZGQ4NjcxYTg1NDMxOWQ1NGU4YzZmYmViNTlkZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2IwOTM0YTZmMmFhNWE0MGQ2YmU1ZDY0NzkyZjA0NDc0ZTY2OWI2NzA5OTMyYTdjMTdlMTZjOGJmYmZmZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a0e6cd064e64cc788f09aae5a7f16d0",
+      "statement": "The middleware test covers the sign-in redirect for a non-API protected path and the pass-through of /api/health without a session; no test in the repository covers a protected /api path or a route handler.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/middleware-auth.test.ts#L1-L71",
+          "version": "repo-lines-v1:sha256:f929d78986b26441710380ca9b7c579046296c9d50e5823b68121045fdb022dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMjRiMTQ5OTdhNjI1OGRkODQ4ODRkYmI1ZDNkOTYzNmFiNmI1YmQ0NzkwNjQ2ZmM1N2RkNDYwNDVlYWI4OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf651d8284b94094b624abd5b10cf16a",
+      "statement": "requireAdmin returns 401 with { isSuccess: false, message: 'Unauthorized' } when getServerSession finds no session, 403 with { isSuccess: false, message: 'Forbidden - Admin access required' } when hasRole('administrator') is false, and 500 on an unexpected error, and returns null when the caller is allowed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/admin-check.ts#L1-L56",
+          "version": "repo-lines-v1:sha256:965ec7335bdac8466e62168338281862bd192efcc79143d45262b18de9d7ca46:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f69682a5d38342789c1fd5fad9356994",
+      "statement": "All 14 admin route files under app/api/admin call requireAdmin at the start of each handler and return its response when non-null.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/roles/%5BroleId%5D/tools/route.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:f0cc6eeff1003f45e573db40c790e338186c49ae90e50085552b54f2feab71fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MjQ1Y2U0OGY1YTJkMTcwM2MwNjZmOTgyYzFjMDI2YTNhODNkY2JlZTZkYWVkZDcxMDg2NzNjYjU3ODc0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWQ4ZTg1MzQ5ZmUxMTgxOTg4NTk3NmVmOTZjYmUzZjZmNjVjMjg4YjI5MDcxM2FjYWRiZGY5YTkyODAzODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YWIyZGVkMDhhMjhjMDFlODY4YzA3NWNjMjg5NjViOGY5MzY5NzZkMGViNGY0YzY0NjhkN2VkMTY2YzcyNzQifQ"
+        },
+        {
+          "resource": "repo://app/api/admin/tools/route.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:73d3ac4aafa9251d2180def72f98c0b5e310905457397f17bd1cde987a0f69bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MDY3ZDM3ZmQ1Njc0NGMzNjJkNmJhYzU1N2VlNTZiNWMzMDM2Nzk2MGZlODQ2YmIxODEyYjQ5ZmQ2ZjI0N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMjYwMWQ2N2E5OTg4NTg1ODk0YjExMWNkYzUyNGRiY2I1YTU2MzU5YWZkMWY1MWEwMWY4MjY3NGM3NGZkY2QifQ"
+        },
+        {
+          "resource": "repo://app/api/admin/users/route.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:3b2e0edc406a212da0000c6e02cfa7b8a5c93cffaa0a8a6e025d2cf00703ae4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1YTY5YjhjNTM4OTIzZmE1NWI2YzZlMDFmYzBmMTNjNzNiNDI0ODYwYjQyNWE2NTZlYmMyNmNmMjRjNTA5MzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84a11e1ad3074ae0a5c9141b8a14e737",
+      "statement": "withAdminAuth is defined in lib/auth/admin-check.ts but no route handler uses it; routes call requireAdmin directly.",
+      "evidence": [
+        {
+          "resource": "repo://lib/auth/admin-check.ts#L38-L56",
+          "version": "repo-lines-v1:sha256:6819cb215f24714fc87353b79b489aa54abfb8517ab91f259b0b63067e56268c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMmU2MDA2YWJmOWI4YTQwMDNjNTFlMTZkMzkyOTA5NDAwZmE1M2IzODFmYmY0YjdhZGUxYmJkNDZjZTcwMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYTZmZTlmNzM5ZjQyNTA5YzNkMjgzNGRiMTljOTI2Y2Y3MDkyMzE0YTgxZTQyY2JiNDliMjk5ODI4YTViNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_443d80d3cd7143499602cdd45c9c0407",
+      "statement": "The intervention documents route handles GET, POST and DELETE by first calling getServerSession (401 with { error: 'Unauthorized' }), then getCurrentUserAction, then hasToolAccess(userId, 'interventions') which returns 403 with an { error } body when the caller lacks the tool.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:3c4863d4e74c0a31f9b7ccfedb69a27778b396930fbb39b01fc7ffc353bebf7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNmUzYWVmOTAwN2NjZmY3YTdiMzgxNjM4NTc0MTNhYmFjZWRmNDBlM2MxNzM0NjcwMzQwMmExYzZkYmFmYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWQ4ZTg1MzQ5ZmUxMTgxOTg4NTk3NmVmOTZjYmUzZjZmNjVjMjg4YjI5MDcxM2FjYWRiZGY5YTkyODAzODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyN2M0NzJlZjlkMjI1OTNhNjBkOGVlM2NjMjM3ODRkYjUwZmQxZTdjYTgwNmY3NDEyMWE2NDZkYWNkYzc3NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L158-L200",
+          "version": "repo-lines-v1:sha256:8dad51330dd81ecfd6faebef5f622ad14f289203af6e55b7a3b570aed6d20af7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNDEzMjhiZWFmOTkyNjdkODk2ZmFmNWM1ZTZmMTE5OGM3ZjI1ODhhYTg4NTlmNzQyNTEwMDIzMWVmZjc0MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YTAxYWZjNDI3MmU3ODU3MzIzMjk4MDFkNGJlY2UxZGJhMjVmMzdhZWZhY2NjMzhiY2IwOTU0YWU5ODAxYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhOWNmMjlhZjYxYTc1NDA0NWRkMmM2OTliOGIyNmY5MDZlM2YzMDc4OWI5MGQ4YmVjZmVjNTMxZjQ3ZDAwMWIifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L262-L310",
+          "version": "repo-lines-v1:sha256:47b5d91bec87ce03afaa45a06418c64eac3e3e0201458c607879feae367b5268:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODAxODdiZTc2MjBjNmRkNjhhN2MzZGFiNGUwYzdlODY0ODY3ODEzNGI3NWU4YmVhMTNkMjk5MThlZTc1YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMjliMzZkZDcwNGE5N2Q5MTIyYjRiOTk2ZThhNTQ1OTA5N2RiYTlkMWIyYzk2MTgzNzZkZTUwZDFhMmI4Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyM2NiZWRkMmZkMTJlOWY2NWQ1YzQ5MzZlMTA0YzFlYWEwNzVhOTlmOTM1NWQ2NjU0YTc2NTg1NDhmYTQ2NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YjM0NDFjZDliNmI3MGFiZjA4OTNmYzlkOWFhNGZjN2EyODUyMTVjNDRiODg2NjY3MDdjMjQ0NzgwMDgwZjEifQ"
+        },
+        {
+          "resource": "repo://lib/auth/tool-helpers.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:417acc3eb341915cd237e649e1aba8395bdf728a7c17750d488808a5076a39dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWVkM2JmMzdlZTI5N2Q0ZDhhNDczZGRlZTgyYTdmY2M1MDg4ZTNmZDlhYzMzM2E1Yjk2MjNmMWNmZTMxMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTYyNGZiMDYxMjhhZGI3MDMzNDlhNWMzNTZkYWU5OWY2ZmUxMjE4ZGEwMDA4Yjg0ZTU4MzhiNTIwM2ZmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5654f232fd47419ab5de03f09fbca6e7",
+      "statement": "The intervention documents route returns { error } JSON on every failure path, and returns { success: true, data } for GET and POST success and { success: true, message } for DELETE success.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L186-L240",
+          "version": "repo-lines-v1:sha256:3cf1b7fe4dfa43840885ac1b136deae5e3fc0b9d5ebd4c6c906db869ef1ea74a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNzBmOTcxNjdjOTg2MGQyMDE0YWRkYTY1NmQ5OTQ0ZDBkMGJmMjJlNDZlZTAzZTA3ODJhNjlhY2JhNTUwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5ODMyNDY5MzJkYTI1ZGRmNTgxMWE3MjBiYjZkNTcwZDEzMjA3MmM3OWJiMmY0ZGQ0MTFlYWMxNzNjZjY4MGIifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L340-L387",
+          "version": "repo-lines-v1:sha256:2c43180e4664042bce1d0892874681f5bb74a502dbdbc49aeb830ce6a4d9b8b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ODEzMmIzYmM2MzA1M2QwZDcwNDEwOGJjZWQ3NDg1YzNmOTVlODIxZTk5OWU1MjFkYjM4NzdjZjBiZjRhOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNTdlMDE3MjhiOGY1MTEzNGI5MzYxZjU4YmY4MWEzZWZiOTZhY2UxZjE2NTFjNWNkN2NhMTM5ZTkwMjk2NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L60-L157",
+          "version": "repo-lines-v1:sha256:efc143d27681befd27cd3ad773988bc5780b69d584a567d919521aaa4c52a092:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWQ4ZTg1MzQ5ZmUxMTgxOTg4NTk3NmVmOTZjYmUzZjZmNjVjMjg4YjI5MDcxM2FjYWRiZGY5YTkyODAzODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MzdhMDg3YmIxOGQwYTdiYWUzNjQ5ZTU4NGJhN2EzNzk0Y2I5NTNjYzRkMzg4NzI0ZDZmYzliZmFlNzlkNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwZDdmMDgyMDE2MDk5ZTU0ODEwODdkZTdmODExMzdiYTU2MjBiZWMyNzM3ZDNmY2MwZGMyNGFlYTlmZjMwNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NjQ0NTk2MTljMzBmNTA3ODViY2NmYWY5ODI5Y2VhNmRmMTgxMDNlYjFkNWIzNzgyNWJmMDYxNDk0MzVmZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_667f9940c64f4c0782abd0f8c6fbf271",
+      "statement": "The intervention document DELETE handler allows deletion only by the uploader or a caller whose roles include the name 'Administrator' (capitalized), while other administrator checks in the API compare against lowercase 'administrator'.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/interventions/%5Bid%5D/documents/route.ts#L330-L340",
+          "version": "repo-lines-v1:sha256:124563f4598e8ed876bf0fa550cddf8c774bf519c35020b5a6b43643b112877d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ODEzMmIzYmM2MzA1M2QwZDcwNDEwOGJjZWQ3NDg1YzNmOTVlODIxZTk5OWU1MjFkYjM4NzdjZjBiZjRhOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYWZjY2IyOTg4YjJjOTMxNGFmOWJiYTAxNWRjNjE1NWEwZjE5ZWM0N2ZiM2EyMjZlMzJmMzZlMzQ4ZjUyY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNDYxYWEwODU3MzA0OThmNjdlMTFlNGI1Y2M2ZDc5NDAwNDBiMDY4ZTczYzhlZWE3MWM1MzhjMDk1OTY5MjMifQ"
+        },
+        {
+          "resource": "repo://lib/auth/admin-check.ts#L20-L30",
+          "version": "repo-lines-v1:sha256:b965169496628edad05da3355025d659053f401ad7d2fc6cff4b78919096d494:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxYjc5NmJmZmIyY2ZjMWMzMzUzYjUzZmJkZjhiMTE2MmIxZGUzMGQwNmFkODA4ZWMwNmJiNDJjNWZjYzgzZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjODJkYzFiNTNhYzlkZDcxMGNjYjc4YzBhY2ZmMmM3MWNkNjVkYTE1NDJiZTE1MDFiOTU5ZjQyNjQyZDZlMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd339958a11e4bb18afc9902ad9538f6",
+      "statement": "users/role and users/promote check the session and then call hasRole('administrator') inline instead of requireAdmin, returning plain-text 401 or 403 (users/role) or JSON via withErrorHandling (users/promote).",
+      "evidence": [
+        {
+          "resource": "repo://app/api/users/promote/route.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:e5d1d10f741c5311907e37854468d85d4075d9d88a8c3d63508314e4f199d568:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjc4ZmZlNzgzMmYyMzg5M2NjNDY2Mjk2OTg5ODYzZDcyZWM3NTAyMjNlODI3Nzg0NTdjYzBmNTRhZGZjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ODZjZGIyZTRjNTU0ZTg3MjBiZWUzZDE3MGIyZWMxNzcxOWUzZWZlMjQ1MmRmNDliOGIzNmJkNjFkZDc2NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMDM5OWU5YWQ3Njg5NTk1NjQ1NmQ5ODBkNzM2MWM0NDI3OTI2MWFmNDY3ZTQzZjllZjJmYjJlNzAyMWVkMWMifQ"
+        },
+        {
+          "resource": "repo://app/api/users/role/route.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:092ab337c59d0ca3d1cba47a4557d51efd809be92bfc831a24b7cc0ee5e35753:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjc4ZmZlNzgzMmYyMzg5M2NjNDY2Mjk2OTg5ODYzZDcyZWM3NTAyMjNlODI3Nzg0NTdjYzBmNTRhZGZjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGFlMTRmMzNkOTkyM2RmOTVjYzhkMDJlYzA4YjIxNmVjZGQ2MjA3ZmM3MWU2ZTUzY2Q3YzUwZDI5MzdjMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMzgxNDVkNTIzOTllNzQ0NzljOTVkZDNjYmRmOGNlN2M0NWU5M2M2Y2E0MjdhMTc3ZWNkN2Y2YjBhMDExMzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_250dfdb4560b46c58941caded8fcdeac",
+      "statement": "Admin settings routes (settings, settings/test, settings/import) wrap their bodies in withErrorHandling after calling requireAdmin; withErrorHandling passes the handler's return value as the data field of a 200 response, so a requireAdmin 401 or 403 is nested in the body rather than returned as the HTTP status.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/settings/route.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:c02b6b68c03172897c1ccd92f9cebdc44377bfd6e4880b0ab6d8434bf2f5476b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MjQ1Y2U0OGY1YTJkMTcwM2MwNjZmOTgyYzFjMDI2YTNhODNkY2JlZTZkYWVkZDcxMDg2NzNjYjU3ODc0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMjFhNDA4Y2RiZmRjOGY5YTE1MDQ2ODJhOTNjYWI0OTkwOGNiZThiZmVjNDZjZjRjOGYxNjY5NWVjZjUzNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMThhZGY4M2E1MDg4NTUzNzgwMzI5NGZhZDUzOTZkYmRlZTM4ZWMxYzgxYzBjMjY2YjY0YmY5NDJmOTQ4ZGQifQ"
+        },
+        {
+          "resource": "repo://lib/api-utils.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:76d75ba61f6d95c1517bc018e227343f87686d3396b840d8a96d8d3357e157f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMGRkNTJhM2IwNmM0ZDljMjYwYjEwZTYxZmZlOGU4MmZjNTNjNzc0OTNhNjg0YzQ2NmQ2YTM5ZGFiMTE4NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NDk4YzQ1OWU4OGVjNDI1NjZkZGI3ZDEwYmI4MmYxMTBiOWNhMzZkMzE4MmIwOGE1MDA1YjdjY2NiODIyMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e48f8172865e4b9dabf9fe802bf9e726",
+      "statement": "The admin roles POST handler returns { role } on success and { error } on failure, so admin success responses do not all use the { isSuccess, message, data } envelope.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/roles/route.ts#L44-L75",
+          "version": "repo-lines-v1:sha256:883ee170053084fca4df7f4183814f4f1a1063411fe0b78abe42fdd826c3ee7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZTIxZWY4OGJkMjc4ZTk5OWRmNzM1Y2FkZDA2ZDMzYjdlN2Q5NzhkYzFiYzgzYTA3ZGFmMDJkMmJkNTZlMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1dbfc5405f864a7993ef91cfcef5aad3",
+      "statement": "The health route is public: its session check is commented out, it returns 200 when every check is healthy and 503 otherwise, and its authentication check reports the caller's session email as sessionUser.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/health/route.ts#L115-L130",
+          "version": "repo-lines-v1:sha256:01463b2d1c576b90609f521397023e8b5f668a3ac19c97e2acda4dbe82e76700:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NGRlNDZiYThmZDMwYmI2ZGUwMTkwMDJkNzI2ZDNmMGFkYmIzNjExMjRiMzllY2VhM2Y0NzY1ODk4MWVkNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNzE4YTlhOTNkODJiMGI3YzY5ZjNmYzQwNDA4MjAwNTNhZmRkYWM4NDc5ZWY2MjAwZDg4MjhjMDAyZDRiOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMThjMGYwZjZmZmJlZDQwNzZkZmZlMDg5OWM2MGUxZGQ1N2YxYTM0YzdlZjA5MDAxMWMxZDVmYjM3NGM0YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMjAwZTUzYmI2YWQwZWRkMTQ3N2JiYTEyNDgzNjkwMmRmZmYwYWExNmQ0MjVjNWQ1OGZjOGVkZWMzYjZlYTAifQ"
+        },
+        {
+          "resource": "repo://app/api/health/route.ts#L16-L40",
+          "version": "repo-lines-v1:sha256:c9d0e21f511d655de4545d75bb81b04a5ee1233ffc09a8ebece7a293dacabe4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NGFhYTE3YjkyYjY2ODE2Nzg3Nzk0MjBjZWMyZDVkYTdmMTE4YzZhY2I5NjE0MjAzOTZmZGVhYjBmNDE1YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OGY4NWVjZmMxMDk5MmNhZjE4NWExMWZhY2MzOTFkYTFjMWZhYWRkZmY5ZGRjOTYwOTkzOGVhYzJhZjA3MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNThmNjZmOThiYTBiYzgyOWVjMDhmNmVmOWJjZGJjNDc0YjEwYjdkNTkxOGI5YjM1N2NmYzU2MDVjZmM1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YWU4N2UyMDYzZTQ0MjkxM2E1NjU4YWVmYmFhMWY3MzA4MTU5MjNhODQ4YmM0YTc3ZTU5NzIyNzg2MWQ5N2IifQ"
+        },
+        {
+          "resource": "repo://app/api/health/route.ts#L225-L257",
+          "version": "repo-lines-v1:sha256:9dbaa00f31403f2e5586409874ba370394beda873533241c6c4890f68d5afc90:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNmYxYTNlMDdhNzNmNWU1OWYxMGIzNzU5YmM3OTkxMDhmMzMzZjU4MmMzNzA3MmYzY2Q2MGQ2NmRlMTczZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d5b8a2190c246cc82a0e2115d873c4f",
+      "statement": "The ping route returns the plain-text body 'pong' with status 200 and performs no authorization.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/ping/route.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:400dce27ac135d0ddaa130cd6e389dc2caa2e8b74f4d821afce6deaf48f4c6c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNGI2NTY5MjZjMTIwZDJlMDQ3MzU3ZTQ4MWUzMDNjZjUwZjViNWMzOTMwZDdiZmNjYTk0ZjIyOGViYmM0NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e3bd17ee85745b080855b01649ac40f",
+      "statement": "db/test-connection requires a session (401 with { error } otherwise), then runs testDrizzleConnection and returns { success, message, timestamp, data } on success or { success: false, error } with status 500 on failure.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/db/test-connection/route.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:879df92365ad271e67cd84f466bd48162dea85d99ecdc165cce6e5edf06019a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOGE0NGRmODI3OTVmOWQ5NmVjYjM0ZTgzZGQyY2E0MGYxZDU0NDZhNWJhMjM3YTQ5NTQ4ZjM2ZTUwMjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60d3f04c4d3f4bfea14122e53240378f",
+      "statement": "The navigation route requires a session, checks that required database environment variables are present (500 if missing), then returns only items whose toolId the caller holds, with { isSuccess, data } as the response shape.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/navigation/route.ts#L38-L120",
+          "version": "repo-lines-v1:sha256:4cc9e4d7a81dbdd2e8c25ac99683c996ba1a347eeeb52b18a05598f89b639f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NGFhYTE3YjkyYjY2ODE2Nzg3Nzk0MjBjZWMyZDVkYTdmMTE4YzZhY2I5NjE0MjAzOTZmZGVhYjBmNDE1YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYzI5NDIzMTI4MDhlZGQ5NzlhMWM2MWI1YWYwNzdlNWM2MjM5OWZkMWJiZmE0Nzg0MDNkYTcyZjhjZjZmNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MzIyNGRkYzU2OTdlMDI3ZTUzYWViYjc1Yjc1MjU5N2MwNzI4ZTY3ZDU5OTMzYzVkZjg5ZjFlMTY5ZjZlYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_494a950e54eb4affabf347f3274bbf70",
+      "statement": "auth/me, user/groups and auth/user-tools return session-based responses: /me returns { userId, email } or { error } 401, while /user-tools and /user/groups return { isSuccess, data } or { isSuccess, groups } with a 401 envelope when there is no session.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/auth/me/route.ts#L1-L33",
+          "version": "repo-lines-v1:sha256:590a39f8806ffd8b0b2e82cd756a7eaadfe1b8b559253a5cbb294f5036f572bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/auth/user-tools/route.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:99dcd3d1535ff9dda33be95d6bfc55ab9f03c419780a9003662edca7e18405aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/api/user/groups/route.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:b135ec7a582d74b9c0f25aaa995faefd7d1e2cd8f55afbd8a02710c4b98459ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDlkZDM5MjUwMmQ5ZTUxNzUxYzFkYmRkNjQyMjY0ZWYzNzQ4ZjM5NjcyODVlOWQwNzBhYmFmNTM2M2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZGIwYzZkMTFhZjA3ZTFlZjAxODMzNzFhNjdiZjk5MGE0Mzk4ZjQ5ZjE0ZDc3YWZhNTcyMzljNTRlMzkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7b0e21f9f1e44b1bc632676c83cede8",
+      "statement": "The rate limiter in lib/rate-limit.ts (rateLimit, withRateLimit and the apiRateLimit presets) is not imported by any file in the repository, so no route handler is rate limited.",
+      "evidence": [
+        {
+          "resource": "repo://lib/rate-limit.ts#L1-L168",
+          "version": "repo-lines-v1:sha256:6f6d1ed8c55024a2b0f477abe49f6dacdb10b289ae75471195a404d5cb38a1ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5ZDU5MjQxOTdhYThiY2IwN2QzOTYwNjUxM2QyNjI0NzE0MDE1NTY0Nzg2NzlmMzRhMTc2YTZkOGVhOTA3MjllIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkZjM5ODJmZDYxMDE3MzU5OTI0MWZjYTkzYzdjODY2NjgzZjU4ZjU0MWVjZWQxYzIwOTgxMDIxNDU0NzcxNjRjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc1c7b16c13a45f6867df7970b622f0a",
+      "statement": "The validateRequest helper with updateUserRoleSchema from lib/validations/api-schemas.ts is used only by the admin users/[userId]/role PUT handler; other routes parse request bodies without a schema.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/admin/users/%5BuserId%5D/role/route.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:038b8b47e93da2b499eb314b0a8823304ca5062f7f7ae1c2486c992b6100dd24:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNTkyNDE5N2FhOGJjYjA3ZDM5NjA2NTEzZDI2MjQ3MTQwMTU1NjQ3ODY3OWYzNGExNzZhNmQ4ZWE5MDcyOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MTMxMGU2YjMwZWU5MGZiMjE4MzFmZmM3MDU0ZGZmZTdjNGYxNGQ5YWVjM2M5ZTE1YjEwNTQ5YjBlNThiZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiM2FiMmVjNTA0MGU2ZDFmODk1Y2Y3MTFiMmRkZDcyNGMxZjFlZGJkYjZhNGQ1OWEwOTQ3MjViYzgzMzNjNzQifQ"
+        },
+        {
+          "resource": "repo://lib/validations/api-schemas.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:1ec18358f97122fe76a7f783082b97a92c2d84202cfe0d7ebcfbf0e47c5434b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YjM2Y2Q5YmRhYmJkYTVkOWQ3OWI3ZWNlYjBhYTQ0ZTc1NjY1NDE2ZGZlNmUzNzY1NWRhNzVhMTdlMmEwYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZjhmZmIwZGMzMTVjOWQ2OWFiYjQ3NDk4OTE1NGJkYWIxNmRiNDkxMDJkNmI2MDNlMzMxYTA1ZDlhNzgzMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e350ce3d0f2c4758854eb69ca246d1ff",
+      "statement": "The auth/signout and auth/federated-signout GET routes perform no authorization check; signout redirects to the Cognito logout URL if a session exists and to the home page otherwise, and federated-signout clears auth-related cookies before redirecting.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/auth/federated-signout/route.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:05df25dd21845a37dc7cf1d583e912c14c998fa45f91c3bc6ce1d54c53a98a02:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzZhNTk0Nzk5MWMxYzc4OTI4MTQxMjZiMGNjNjBjMGNhN2ExYThiYjYwZTI1MmQ2NmNjNTcwYWY2OGEyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYzVhYWRkYTAyNWJlYWI3MzZiNWY5MWFkNDIzNDJmNzhkZmEwNDVhY2FkYjFjNWYzMDBjYzA1MzAzNTg4ZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NDU0MTNlNmMyOWJmZDk3YjVhODcwYjQ1ODZjZjk3ZTdiYWQ1N2RiZTE5MWFhZTI0MTcyZDJiZDNmMDMwZGQifQ"
+        },
+        {
+          "resource": "repo://app/api/auth/signout/route.ts#L1-L44",
+          "version": "repo-lines-v1:sha256:5f761833191a1b3e3b3c5f71ea998a779a4b72aa6cbcd679861bacb617d141a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNmUzYWVmOTAwN2NjZmY3YTdiMzgxNjM4NTc0MTNhYmFjZWRmNDBlM2MxNzM0NjcwMzQwMmExYzZkYmFmYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:11:50.794Z"
+  }
+}

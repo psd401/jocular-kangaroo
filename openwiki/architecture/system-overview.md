@@ -5,7 +5,7 @@ description: Layered architecture and runtime topology of Jocular Kangaroo, a K-
 tags: [architecture, overview, nextjs, aws, amplify, rds-data-api, cognito, s3, cdk]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:10:40.919Z
+    at: 2026-12-14T08:11:50.794Z
 sources:
   - id: openwiki-source-7b6be5f0e669bc81a6053061
     resource: repo://__tests__/auth-config.test.ts
@@ -15,6 +15,10 @@ sources:
     resource: repo://__tests__/middleware-auth.test.ts
   - id: openwiki-source-13247b880207ec955861fc37
     resource: repo://__tests__/server-session.test.ts
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
   - id: openwiki-source-03f9da4fd530a6b534a74727
     resource: repo://actions/db/get-current-user-action.ts
   - id: openwiki-source-802ca9af6046e0eb17eecbd4
@@ -55,6 +59,8 @@ sources:
     resource: repo://infra/lib/infra-stack.ts
   - id: openwiki-source-7c26eda6905cdd063aa42311
     resource: repo://infra/lib/storage-stack.ts
+  - id: openwiki-source-7f4275ed0671c1a0d5f920da
+    resource: repo://infra/test/ci-cdk.context.json
   - id: openwiki-source-e6b0c2d89000a48d203cba43
     resource: repo://lib/auth/server-session.ts
   - id: openwiki-source-cf7913a70aae40c94c6a11ba
@@ -79,7 +85,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-a44228f6f984e27ca015d987
     resource: repo://types/auth-types.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:11:50.794Z" }
 ---
 
 # System Overview
@@ -142,13 +148,7 @@ The group name does not protect anything. Authentication is enforced by `middlew
 
 ### Application: server actions and route handlers
 
-Most reads and writes go through server actions in `actions/db/` (users, roles, students, schools, interventions, intervention programs, jobs, navigation, settings), called from server components or client components. Route handlers in `app/api/` cover cases that need HTTP semantics:
-
-- NextAuth handlers and sign-out (`api/auth/*`, including `federated-signout`).
-- Admin CRUD (`api/admin/{navigation,roles,settings,tools,users}`).
-- The permission-filtered sidebar feed `api/navigation`.
-- Multipart document upload for interventions (`api/interventions/[id]/documents`).
-- Operational probes: `api/health`, `api/ping`, `api/db/test-connection`.
+Most reads and writes go through server actions in `actions/db/` (users, roles, students, schools, interventions, intervention programs, jobs, navigation, settings), called from server components or client components. Route handlers in `app/api/` cover cases that need HTTP semantics, such as the NextAuth and sign-out endpoints, admin CRUD, the permission-filtered navigation feed, multipart intervention document upload, and operational probes. The HTTP surface is described in [API Routes](./api-routes.md), so this page does not repeat the route list.
 
 Conventions repeated across the codebase (from `CLAUDE.md` and the action sources):
 
@@ -197,6 +197,8 @@ Document uploads (`POST /api/interventions/[id]/documents`) follow a similar cha
 | `InfraStack` | An empty placeholder stack from the CDK template. |
 
 Stacks are independent: `infra.ts` passes no cross-stack references. Values flow to the app as environment variables that an operator sets in the Amplify console (`AUTH_URL`, `AUTH_SECRET`, `AUTH_COGNITO_*`, `NEXT_PUBLIC_COGNITO_*`, `RDS_RESOURCE_ARN`, `RDS_SECRET_ARN`, and so on). The `FrontendStack` output prints this checklist. The Amplify build copies variables matching `AUTH_`, `NEXT_PUBLIC_`, `RDS_` and `SQL_` (plus `S3_` and `NODE_ENV` in `amplify.yml`) into `.env` before `bun run build`, so values must exist at build time. The S3 bucket is likewise not wired by CDK. The app resolves its name from the `S3_BUCKET` setting, and `S3_BUCKET_NAME` is checked by `lib/env-validation.ts`.
+
+CDK context is read in `infra/bin/infra.ts`: `baseDomain` gates `FrontendStack` and sets the callback and logout URLs, and `ci=true` swaps the Google client secret for a dummy value. The context cache `infra/cdk.context.json` is gitignored at the repository root, because its lookup keys contain the real AWS account id, so it is never committed and each checkout regenerates it during synthesis. The CI `cdk-validate` job in `.github/workflows/ci.yml` therefore copies the fixture `infra/test/ci-cdk.context.json` (cached availability zones for a placeholder account) into `infra/cdk.context.json` before running `cdk synth` and `cdk diff` with `--context baseDomain=example.com --context ci=true` and placeholder `CDK_DEFAULT_ACCOUNT` and region values. Those values are for synthesis only and are not used for deployment. See [CI/CD](../operations/ci-cd.md).
 
 ### Database provisioning and migrations
 
