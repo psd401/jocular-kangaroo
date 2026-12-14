@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:297901047546f0997ab1f983237e0b58351c14a93712365eccf6c655f15b0a99",
+  "pageVersion": "sha256:6d706151ac9410d71ce634cd63c09da34d59f8746a9849d4d47b07cf8bb90d5b",
   "claims": [
     {
       "id": "claim_3c7378425f174b9284443983c0157142",
@@ -166,29 +166,95 @@
     },
     {
       "id": "claim_251a69575ef84a27ba94d6249f1d2ced",
-      "statement": "The docs/DEPLOYMENT.md, docs/JOCKULAR_DEPLOYMENT.md and infra/README.md guides have drifted from the code: they use the JockularKangaroo spelling for stack ids, reference VPC/Amplify stacks, NEXTAUTH_* variables and a db:migrate:prod script that do not exist, whereas the CDK app defines JocularKangaroo-Database/Auth/Storage/Frontend stacks and package.json only has Drizzle db scripts.",
+      "statement": "The deployment guides under docs/ and infra/README.md have drifted from the code. docs/DEPLOYMENT.md, docs/JOCKULAR_DEPLOYMENT.md and docs/ENVIRONMENT_VARIABLES.md misspell the stack prefix as JockularKangaroo-, whereas infra/bin/infra.ts defines JocularKangaroo-DatabaseStack/AuthStack/StorageStack/FrontendStack stacks. docs/JOCKULAR_DEPLOYMENT.md also names NEXTAUTH_* variables and a db:migrate:prod script that do not exist, while package.json defines only Drizzle db:* scripts. docs/DEPLOYMENT.md still names NEXT_PUBLIC_USER_POOL_* variables and a GitHub personal-access-token step that the Frontend stack no longer uses (it uses a GitHub App connection). infra/README.md is unmodified cdk init boilerplate.",
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:6d86f54f8e2a9e9e5551bfcce5692891ca10f959d653789e2f8073439dac59c5"
+          "version": "repo-file-v1:sha256:dd29889403729bfc784fd10b5c85f9a9b5ef339f69e69e9cc68fa261e306f9ab"
+        },
+        {
+          "resource": "repo://docs/ENVIRONMENT_VARIABLES.md",
+          "version": "repo-file-v1:sha256:83f34ed2914df24577d07f0fc7ef6cba8d938f196a9458c3bc457199431dacd7"
         },
         {
           "resource": "repo://docs/JOCKULAR_DEPLOYMENT.md",
           "version": "repo-file-v1:sha256:a5c3520d3c13872430d52cfe86bcf93d470db72fb51c3cde317b57df0bc67169"
         },
         {
+          "resource": "repo://infra/README.md",
+          "version": "repo-file-v1:sha256:87109d2f350ec65f3e822c58ac0551cdfe4fa5999670de2aa06c7558879795dd"
+        },
+        {
           "resource": "repo://infra/bin/infra.ts",
           "version": "repo-file-v1:sha256:565449b7f4b4c9a215f0c8c87551955b2fadec44d0237693c961c809ff403dce"
+        },
+        {
+          "resource": "repo://infra/lib/frontend-stack.ts",
+          "version": "repo-file-v1:sha256:52366d27c8c704aefe2502ffd3d5a5959e332ae170e7c0373d656c8dc69df4f1"
         },
         {
           "resource": "repo://package.json#L5-L22",
           "version": "repo-lines-v1:sha256:61392c33d045df646cbec66be5f3ae3714c86ceae7ba21e76d95e46db08ba69d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZmE2YjdjN2FkYzExY2UwOThhNGE5Y2Y3NTJlYmQ4NWRkM2U1OGFjMGY4ZTgwNGQ5MzI5Y2FmOWI0YWJmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YTYyNjkzZmU5NTdjZWQyMWNlNWFiOGM3NWU4ZDMwOGZiNmMwMjRhNDI4ZGUzZWQyNzQ2ZDg4YWYyMWFjMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4ZjdlMWVkZGQxOGY2OGMxZDA0Mjk1YjIyMWMwZGQ4OWEyYjQwMzZjNTQxMzYyNDRmY2M3NjYzNzRjMzJjMTQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_8c8799a6dae24f33b753b13683412b82",
+      "statement": "docs/DEPLOYMENT.md now uses the placeholders <aws-account-id>, <cluster-name> and <secret-name> in its development RDS_RESOURCE_ARN and RDS_SECRET_ARN example, so the guide does not carry a real account id or ARN. It still shows a concrete-looking generated S3 bucket name in its S3_BUCKET_NAME example, which is not a placeholder. Cloud account ids must stay out of this public repository.",
+      "evidence": [
+        {
+          "resource": "repo://docs/DEPLOYMENT.md#L136-L137",
+          "version": "repo-lines-v1:sha256:5bd3d30922f421ea8eeb42ad04137420ac9a97b8ed8a04aaf02a303be5cc5cb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYzNzAxMDQ1YjI5YTFjYTljMzg5N2I1NzUxZTUzYjUxZmE2YzQyM2UyOWQ0ZGIyM2ZhMjVkYzAyZTAzNzI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM5MGNlYWU5OGIxYjQ4NjE1MzFhOGE1NzY1YWVmMDk4MTlkMGI3MzA5MjJmYWUyOTQ1NTY4ZjYxYzNiNGNlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFkYzQ4ZTMxNzI0NjRhOGMyZjJiZTIzNDQwNGYwNzgwYmU4M2JkOTdhNTY5ZDU0ZGQxY2Q4NGEzNWY4Nzg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQyNzBmMDk3YmZkYzg5MzY2ZTM2N2VmYjYzM2M5YWFmYTU3NTBlZDdkMjliMzkyOGFkYmU0NWIyYWFlNDU4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fa6b8cc8a5342d9a55abb20f3300a53",
+      "statement": "infra/cdk.context.json is untracked and listed in .gitignore because CDK context lookups key on the real AWS account id. A deploy regenerates it locally, and CI uses a separate context file (infra/test/ci-cdk.context.json per the .gitignore comment).",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L46-L47",
+          "version": "repo-lines-v1:sha256:2d24ee120eb04aee453c38b7cfbf8be1d2a5d40615a971454506ea74679508c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNmOGZjMTU2OTM1Yzg1NDE4NTU2MTZhZDJlNDM0MmFjMTNkZDZkNjIwN2I4ZjFhYzgzNDVlMWFjZmQ4M2M5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ0MDdhZGFmMzg4NzYzMTMyYmY1ZjUzNWZlMGMxMGFlNWJjZjJlNjFjMmEzZTc2ZjYyYzcwMzg2N2RmMGM4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI1Yzg1OTc3MWIxZTY4OWI0YWJlMzRhMzcxNjRkZTgzY2U5Y2UyOGM4NjlmYWE4NDJkNTI4N2M4Y2FjNmVlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_91fc78e9155a432ca2bb5644c96ec9fa",
+      "statement": "Removal policies differ by environment: the dev Aurora cluster and dev Cognito user pool use DESTROY, so destroying dev deletes their data. The prod Aurora cluster has deletionProtection and RETAIN, and the prod Cognito user pool uses RETAIN.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/auth-stack.ts",
+          "version": "repo-file-v1:sha256:6c5f2696c1c315299027359f37aa849476b7c878be10b0c553418480825a2b6c"
+        },
+        {
+          "resource": "repo://infra/lib/database-stack.ts",
+          "version": "repo-file-v1:sha256:d09582f294399232ba5f73286a01157c8c4f12347bffcfd5d3b0bb2bb5b645dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_91aea993879f49f6bc6fb397d665e668",
+      "statement": "The DatabaseStack DbInit custom resource is re-run on every CDK deploy, because its Timestamp property is set to the synthesis time. Its Lambda applies schema initialization through the RDS Data API against the Aurora cluster, which is why schema changes ride along with CDK deploys.",
+      "evidence": [
+        {
+          "resource": "repo://infra/lib/database-stack.ts",
+          "version": "repo-file-v1:sha256:d09582f294399232ba5f73286a01157c8c4f12347bffcfd5d3b0bb2bb5b645dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_c295fb8173d841428f1fea35908feb0b",
+      "statement": "The .gitleaksignore entry for docs/DEPLOYMENT.md:137 is a baseline fingerprint of a historical revision of that file, reviewed as a false positive for a Secrets Manager ARN example. Findings not listed in the baseline still fail the security-scan job.",
+      "evidence": [
+        {
+          "resource": "repo://.gitleaksignore",
+          "version": "repo-file-v1:sha256:ffe23e0c2589b1fad39755cef32bae3803bb8fde2fa89d12fe5f6e5f243b70d9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-14T08:11:50.794Z"
   }
 }

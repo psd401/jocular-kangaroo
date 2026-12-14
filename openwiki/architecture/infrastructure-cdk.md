@@ -5,10 +5,12 @@ description: How the AWS CDK app in infra/ defines the Database, Auth, Storage a
 tags: [aws-cdk, infrastructure, cognito, aurora, amplify, s3, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-14T08:11:50.794Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
   - id: openwiki-source-7eb3baf3e9deaac32df9d548
     resource: repo://amplify.yml
   - id: openwiki-source-67809c57c7abcab768f6a330
@@ -23,9 +25,11 @@ sources:
     resource: repo://infra/lib/infra-stack.ts
   - id: openwiki-source-7c26eda6905cdd063aa42311
     resource: repo://infra/lib/storage-stack.ts
+  - id: openwiki-source-7f4275ed0671c1a0d5f920da
+    resource: repo://infra/test/ci-cdk.context.json
   - id: openwiki-source-3e377e70ea5b3f06875cfeda
     resource: repo://infra/test/infra.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:11:50.794Z" }
 ---
 
 # Infrastructure (AWS CDK)
@@ -34,7 +38,7 @@ The `infra/` directory is a CDK app (`"app": "bun bin/infra.ts"` in `infra/cdk.j
 
 ## Stack layout
 
-`infra/bin/infra.ts` creates these stacks. Every stack takes `environment: 'dev' | 'prod'`, and its name carries a `-Dev` or `-Prod` suffix.
+`infra/bin/infra.ts` creates these stacks. Each environment stack takes `environment: 'dev' | 'prod'`, and its name carries a `-Dev` or `-Prod` suffix. `InfraStack` takes no environment.
 
 | Stack id | Defined in | Purpose |
 |---|---|---|
@@ -101,7 +105,11 @@ In a real synth or deploy, the Google client secret is read from Secrets Manager
 
 ### CI dummy secrets
 
-When the context value `ci=true` is set, both Auth stacks use `SecretValue.unsafePlainText('dummy-secret-for-ci')` instead. This lets CI synthesize without access to Secrets Manager. The `.github/workflows/ci.yml` infra job runs `bun run cdk synth --context baseDomain=example.com --context ci=true` and a non-blocking `cdk diff` that writes to the job summary. Both run with dummy `CDK_DEFAULT_ACCOUNT=123456789012` and `CDK_DEFAULT_REGION=us-east-1`. These outputs are for synthesis only and must never be deployed. Before both, the job copies `infra/test/ci-cdk.context.json` to `infra/cdk.context.json`: that fixture holds the cached availability zones for the dummy account, so CI makes no live lookup. `infra/cdk.context.json` itself is git-ignored, because CDK's lookup keys embed the real account id; a real deploy regenerates it locally. Node and npm are still installed in CI because the DB init Lambda asset is bundled with npm.
+When the context value `ci=true` is set, both Auth stacks use `SecretValue.unsafePlainText('dummy-secret-for-ci')` instead of the Secrets Manager reference. This lets CI synthesize without access to Secrets Manager. The dummy value is for synthesis only and must never be deployed.
+
+The `cdk-validate` job in `.github/workflows/ci.yml` is the CI consumer of this switch. It installs root and `infra/` dependencies and runs `bun run build` in `infra/`. Its synth step copies `infra/test/ci-cdk.context.json` to `infra/cdk.context.json`, then runs `bun run cdk synth --context baseDomain=example.com --context ci=true` with dummy `CDK_DEFAULT_ACCOUNT=123456789012` and `CDK_DEFAULT_REGION=us-east-1`. The fixture holds cached availability zones for the dummy account, so the synth makes no live lookup. The following `CDK Diff` step repeats the copy, appends an "Infrastructure Changes" heading and a fenced block to `$GITHUB_STEP_SUMMARY`, and runs `cdk diff` with the same context and dummy values. The diff ends in `|| true`, so it is informational and cannot fail the job. Node and npm stay installed in CI because the DB init Lambda asset is bundled with npm.
+
+`infra/cdk.context.json` is an untracked CDK lookup cache. The root `.gitignore` excludes it because its keys embed the deploying AWS account id, so it is never committed. A real deploy regenerates it locally, and CI replaces it with the fixture described above.
 
 ### Callback and logout URL logic
 
@@ -134,11 +142,11 @@ The prod URL has no `jocularkangaroo.` stripping, so the dev and prod host patte
 
 ## Tests and failure modes
 
-`infra/test/infra.test.ts` is the unmodified `cdk init` stub with the assertions commented out, so it provides no real coverage. The effective infrastructure check is the CI `cdk synth` and `cdk diff`, which exercise `bin/infra.ts` with `baseDomain=example.com` and `ci=true`.
+`infra/test/infra.test.ts` holds one placeholder `test('SQS Queue Created')` whose body is entirely commented out, so it asserts nothing and provides no real coverage. The effective infrastructure check is the CI `cdk synth` and `cdk diff` in the `cdk-validate` job, which exercise `bin/infra.ts` with `baseDomain=example.com` and `ci=true`.
 
 Points to watch when changing the stacks:
 
-- Running a real `cdk synth` or `deploy` without `ci=true` fails to resolve Google secrets unless the `jocular-kangaroo-<env>-google-oauth` secrets exist.
+- A real deploy without `ci=true` fails at deploy time, when CloudFormation resolves the Google secret, unless the `jocular-kangaroo-<env>-google-oauth` secrets exist.
 - The dev DB security group allows port 5432 from any IPv4 address, and it is shared by the cluster and the RDS Proxy (which is placed in public subnets). The code comment suggests restricting it to a specific IP.
 - Changing the `jocularkangaroo.` stripping or the host patterns changes the Cognito client's allowed URLs. Update the Amplify `AUTH_URL` to match.
 - Prod resources use `RETAIN`. Dev resources use `DESTROY`, so `cdk destroy` on dev removes data.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:37af8eef3bdd70000e81ace771048247d84a14ae11658edfc29dbbc94219ca70",
+  "pageVersion": "sha256:cce4ac3ff7e469f2e9ed7360b3d19e71dde02d93d6fc07e98536fefc3df7923d",
   "claims": [
     {
       "id": "claim_da33d9e888f94311b9f8488bac013aaa",
@@ -303,10 +303,48 @@
           "version": "repo-lines-v1:sha256:211cfe90a4c7e568b5471e838ff74e3d468c9bb0863e04fc09bc193cf5bd5a6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YmQzNDY5ZmNiMDNiMmMzZjU0OWNmM2MzZTI4M2RkNmEwOTQxMmU2NWZhMWFlOWU3OTlhNjA2MjZiYjBhNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MjNiMTEwOThmNGY3MTI1MjUyYzIwNWI0Njc3Y2YxNjc0MjRkNGM5ZDk4NzI4ZWM1NDNhNTllNzcwOWRlYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9f669105dace4d08a924ba8c95d834cf",
+      "statement": "The CI cdk-validate job copies the fixture infra/test/ci-cdk.context.json to infra/cdk.context.json before running cdk synth and cdk diff with --context baseDomain=example.com and --context ci=true, using placeholder CDK_DEFAULT_ACCOUNT and region values that are for synthesis only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ecab619954260934651ae686ae86d78dc39d2960134d9528682c179e4f8e4c6a"
+        },
+        {
+          "resource": "repo://infra/test/ci-cdk.context.json",
+          "version": "repo-file-v1:sha256:fa242bb85f0c87d24df2896b4fb2ca8e8362f91a3572b5c2dd92a3e200ef0182"
+        }
+      ]
+    },
+    {
+      "id": "claim_11b0c88b405541f59e88c62457c88a46",
+      "statement": "The root .gitignore excludes infra/cdk.context.json because CDK context lookups key on the real AWS account id, so the context cache is not committed and CI uses a fixture instead.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L46-L47",
+          "version": "repo-lines-v1:sha256:2d24ee120eb04aee453c38b7cfbf8be1d2a5d40615a971454506ea74679508c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNmOGZjMTU2OTM1Yzg1NDE4NTU2MTZhZDJlNDM0MmFjMTNkZDZkNjIwN2I4ZjFhYzgzNDVlMWFjZmQ4M2M5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ0MDdhZGFmMzg4NzYzMTMyYmY1ZjUzNWZlMGMxMGFlNWJjZjJlNjFjMmEzZTc2ZjYyYzcwMzg2N2RmMGM4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI1Yzg1OTc3MWIxZTY4OWI0YWJlMzRhMzcxNjRkZTgzY2U5Y2UyOGM4NjlmYWE4NDJkNTI4N2M4Y2FjNmVlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6364bcaa580478888f2c0ce6e9a1baf",
+      "statement": "infra/bin/infra.ts reads the ci CDK context value and, when it is 'true', replaces the Google OAuth client secret with a dummy value for both the dev and prod AuthStack, while baseDomain controls whether FrontendStack is created and which callback and logout URLs are used.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/infra.ts#L18-L20",
+          "version": "repo-lines-v1:sha256:ebc4a0d86daf2a4852a1ee5603ec043f26989243dd0b23365e7b343197f804dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVmZDFjOTcyYTljNTE4ZDdlN2Y4NDQ2ZGEyZWVmZGZiYTZmMzdiNmEyNzdhNTY5NDc0NGQ0OTNiOGIzYWVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc0ZWE5MzkxNTA4MDViNjFjOGJkNDc1OGFmZTE5NjhlNzA5ZmQxZTJmM2YzOTAwNGI0NjEwNzg4NjAzZGU1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdjOWY5OTY5MDkxNzhmZDNhM2U0YjEzZTlhYmI5ZGJiNWY2N2IxOTgzODI5ZTJmZmUwZjFhN2Y4MWVlNzQxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJjNjIzMGJjMTIxYjFjZDk5YjQ5ZjA2MWUyMmMyOWI1MDQ2ZDUzYzNlMDUyYTI1NjAyZDlhMGVlMmEzYjdlMyJ9"
+        },
+        {
+          "resource": "repo://infra/bin/infra.ts#L56-L64",
+          "version": "repo-lines-v1:sha256:7350c39f14f4b6d1aed61e4ce5e3dba460d060deac55d41378223b9b1404ead4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUzODc4NjI5MWFjZTQ5YzQwOGRmYmZhMDEyZmRmYmRiN2IxNWI1MjhhNjhiMzZiNWYxOTVmOGU4OWNlZjQyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5ODg3YmI0ZTIxNjk2MGQ4MTFlMDVhNTg2MWJhNzA0MmFiMTAwYzAzNDQ4ZmE2YWNiNTY0YTUwMTBhM2YxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVlYTJjMTg5NWU4NzlmNTQ4N2NlNWYxOTA5ZmMyMGRmOWRiMjA4NDdjNTEyM2E1YzExMmIxOTRkYjk2MmE2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EyODBjYzA5OWM2MDViMDhkMzU3MmFlNmNlZjk1MzI1MWFhOWUwMTJjYzhjNGZiMDA4NDJhM2ZkMTlhZGFlMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:10:40.919Z"
+    "at": "2026-12-14T08:11:50.794Z"
   }
 }

@@ -5,18 +5,26 @@ description: Entry point for Jocular Kangaroo, the Peninsula SD K-12 interventio
 tags: [quickstart, overview, commands, critical-rules, routing, nextjs, aws]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:10:40.919Z
+    at: 2026-12-14T08:11:50.794Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
   - id: openwiki-source-f317ee207e1653d2033c81a4
     resource: repo://CONTRIBUTING.md
+  - id: openwiki-source-47148825ef0aa9f055d542e0
+    resource: repo://DEVELOPER_GUIDE.md
   - id: openwiki-source-2fda883e9b76745f69f487f7
     resource: repo://eslint.config.mjs
+  - id: openwiki-source-67809c57c7abcab768f6a330
+    resource: repo://infra/bin/infra.ts
   - id: openwiki-source-1df17e93819caeccc77ddeaf
     resource: repo://infra/database/lambda/index.ts
+  - id: openwiki-source-02c1c3e7ce0e117f6c17565e
+    resource: repo://infra/package.json
   - id: openwiki-source-634ab3028e7034b380a8cdde
     resource: repo://lib/db/data-api-adapter.ts
   - id: openwiki-source-181900f7b01200012424ef27
@@ -27,7 +35,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:10:40.919Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:11:50.794Z" }
 ---
 
 # Quickstart
@@ -42,7 +50,6 @@ Use **bun**, not npm, yarn or pnpm. The one exception is `infra/database/lambda/
 
 ```bash
 bun install                 # CI uses --frozen-lockfile
-cp .env.example .env.local  # then fill in values; also set AMPLIFY_APP_ORIGIN
 bun run dev                 # http://localhost:3000 (add --turbo for Turbopack)
 bun run build
 bun run lint                # next lint + custom logging plugin; must pass
@@ -52,12 +59,18 @@ bun run test                # jest (also test:watch, or: bun run test -- path/to
 # Drizzle (see Data Layer)
 bun run db:generate | db:migrate | db:push | db:pull | db:studio | db:check
 
-# Infrastructure (run from infra/)
+# Infrastructure (run from infra/; `cdk` is a script in infra/package.json)
+cd infra && bun run build                                        # tsc
+cd infra && bun run cdk synth
 cd infra && bun run cdk deploy --all
 cd infra && bun run cdk deploy JocularKangaroo-FrontendStack-Dev
 ```
 
-`package.json` defines the scripts. `README.md` and `DEVELOPER_GUIDE.md` cover local setup. [Deployment and Environments](operations/deployment-and-environments.md) covers deploy runbooks.
+`package.json` and `infra/package.json` define the scripts. [Deployment and Environments](operations/deployment-and-environments.md) covers deploy runbooks.
+
+**Environment file.** The repository has no `.env.example`, even though `README.md`, `DEVELOPER_GUIDE.md` and `CONTRIBUTING.md` tell you to copy one. Create `.env.local` by hand. `.gitignore` ignores `.env*`, so it is never committed. `AMPLIFY_APP_ORIGIN` appears only in those docs; no source file in the repository reads it.
+
+**CDK context cache.** `infra/cdk.context.json` is an untracked, gitignored CDK lookup cache. Its keys hold the real AWS account, so it is never committed. CI does not use it. Before `synth` or `diff`, CI copies `infra/test/ci-cdk.context.json` to `infra/cdk.context.json` and runs with `--context baseDomain=example.com --context ci=true` and dummy `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION` values. Do the same for an offline synth, or use your own account locally.
 
 ## Critical rules
 
@@ -70,7 +83,7 @@ cd infra && bun run cdk deploy JocularKangaroo-FrontendStack-Dev
 
 ## How the app is shaped
 
-- `app/` holds pages and API routes. `(public)` and `(protected)` are route groups.
+- `app/` holds pages and API routes. `(public)` and `(protected)` are route groups. The API routes and their auth patterns are described in [API Route Handlers](architecture/api-routes.md).
 - `actions/` (mainly `actions/db/`) holds server actions that return `ActionState<T>`.
 - `lib/` holds adapters: session, database, S3, logger, errors, settings.
 - `components/` holds UI. `infra/` holds the CDK app and the database-init Lambda.
@@ -88,6 +101,7 @@ cd infra && bun run cdk deploy JocularKangaroo-FrontendStack-Dev
 | Add a database migration or table | [Database Schema and Migrations](operations/database-schema-and-migrations.md), then [Data Layer](architecture/data-layer.md) |
 | Write SQL or use Drizzle, or understand snake_case to camelCase mapping | [Data Layer](architecture/data-layer.md) |
 | Add a page, layout or component | [Frontend and Routing](architecture/frontend-and-routing.md) |
+| Add or change an API route handler under `app/api` | [API Route Handlers](architecture/api-routes.md) |
 | Add or reorder sidebar items, or dynamic `/page/[pageId]` pages | [Dynamic Navigation System](domains/navigation-system.md) |
 | Work on students, schools, programs or interventions | [Students, Programs and Interventions](domains/students-programs-interventions.md) |
 | Add or change an upload, or document text extraction | [Intervention Document Upload Flow](workflows/intervention-document-upload.md), [S3 Storage and Document Processing](integrations/s3-and-document-processing.md) |
@@ -102,5 +116,5 @@ cd infra && bun run cdk deploy JocularKangaroo-FrontendStack-Dev
 
 - Use kebab-case file and folder names, the `@/` import alias and `import type` for types. Prefer interfaces. Export shared types from `types/index.ts`.
 - Business logic belongs in server actions, not in components. Infrastructure is reached only through `lib/` adapters.
-- Update `.env.example` whenever you add or change an environment variable. Use the `NEXT_PUBLIC_` prefix only for values the browser needs.
+- Document each new environment variable where contributors set up `.env.local`, since no `.env.example` is tracked. Use the `NEXT_PUBLIC_` prefix only for values the browser needs.
 - Database columns are snake_case, and the app uses camelCase. The adapter maps field names, so do not rename fields by hand.

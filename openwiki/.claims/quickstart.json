@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ead6c26302c93b3faf75b7b39eb6f0a5ca95d4addb7ce8d574f585f87467fc87",
+  "pageVersion": "sha256:9a9aa6b8aa88798a3f25c57581e92c5cded5b9cd860bc70d794dcc3e97354d97",
   "claims": [
     {
       "id": "claim_160095e440c04e4ab9460f4160712df0",
@@ -36,7 +36,7 @@
     },
     {
       "id": "claim_0d034e854ca4420c9612dcc27cc1993e",
-      "statement": "Migration files 001-005 are immutable initial setup files, run by the db-init Lambda only when the database is empty. New migrations are added as 006+ SQL files under infra/database/schema/ and must be registered in the MIGRATION_FILES array in infra/database/lambda/index.ts, which currently lists 006-010. The Lambda runs each registered file once and records it in a migration-tracking table, so unregistered files never run. The earlier note that CLAUDE.md's 001-005 wording is outdated was incorrect: CLAUDE.md matches the current practice.",
+      "statement": "Migration files 001-005 are immutable initial setup files, run by the db-init Lambda only when the database is empty. New migrations are added as 006+ SQL files under infra/database/schema/ and must be registered in the MIGRATION_FILES array in infra/database/lambda/index.ts, which currently lists 006-010. The Lambda runs each registered file once and records it in a migration_log table, so unregistered files never run.",
       "evidence": [
         {
           "resource": "repo://CLAUDE.md#L22-L22",
@@ -99,10 +99,56 @@
           "version": "repo-lines-v1:sha256:5aa0cb0bbf2cadef7f5dca4c55d69db1784b95f6c56386fc3203c7110cfefc18:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNWZjNDk3ZDJiYmIyNmZhYzhkOTlkNjM3YWRlN2Q1NzEwYzViZjlkNTkxYzhhYTNmZjAwMTdmNDU4YTgzMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_372a5c3a9bb645798cc6ca2e86cb728f",
+      "statement": "The repository does not track a .env.example file, although README.md, DEVELOPER_GUIDE.md and CONTRIBUTING.md tell contributors to copy one. Local environment configuration is created by hand as .env.local, and .gitignore excludes .env* files from commits. The AMPLIFY_APP_ORIGIN variable named in those docs is not read by any source file in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:985d27c2823ea64d1c114bf8cfc70276db74985cae5500cfd12a70ffb835693a"
+        },
+        {
+          "resource": "repo://DEVELOPER_GUIDE.md",
+          "version": "repo-file-v1:sha256:915fb71d0e28a6c217cfc18e4d315f92dddbba1f53341675b8e068f0afde7d92"
+        },
+        {
+          "resource": "repo://README.md#L76-L82",
+          "version": "repo-lines-v1:sha256:368c3b1f1eebdb6414c425343f1855233d8d68afa76530fff537c413b839619c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU5NmY2YjkzM2Q2YmEwMTg4NDY2ZjQwZWQ5YWEwNjlhM2FlNTlhNmNhMDYyZmE3ZGE0ZDhjMjEzOGM3YmM1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY2MzQxZGU4YmEyNmQ1OWM4ZmIwNDEyNTMwNzBiZDYyNTYyZTI5N2RlZWNjMTAzYjg2NDEzNTY0OWJhYzgwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTU4OGQ2M2E1NDkzOWFkMTVlNzViZGMyM2Q2ZTg3MzFhNjUzZTZmODc0NDYzOTE1MWU1ZGJjZjVjOTdmMGU3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0ca102faa9040c586c42ef061227f82",
+      "statement": "infra/cdk.context.json is an untracked, gitignored CDK lookup cache whose keys depend on the real AWS account. CI copies infra/test/ci-cdk.context.json to infra/cdk.context.json before cdk synth and cdk diff, and runs them with the context flags baseDomain=example.com and ci=true and dummy CDK_DEFAULT_ACCOUNT and CDK_DEFAULT_REGION values.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ecab619954260934651ae686ae86d78dc39d2960134d9528682c179e4f8e4c6a"
+        },
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:985d27c2823ea64d1c114bf8cfc70276db74985cae5500cfd12a70ffb835693a"
+        }
+      ]
+    },
+    {
+      "id": "claim_e801577601e641239e2702aafc2b073a",
+      "statement": "The CDK app in infra/bin/infra.ts reads the baseDomain and ci context values. When ci is true, the dev AuthStack receives a dummy plain-text Google client secret instead of reading the jocular-kangaroo-dev-google-oauth secret from Secrets Manager, and FrontendStack is created only when baseDomain is supplied. The infra package exposes build and cdk scripts in infra/package.json.",
+      "evidence": [
+        {
+          "resource": "repo://infra/bin/infra.ts",
+          "version": "repo-file-v1:sha256:565449b7f4b4c9a215f0c8c87551955b2fadec44d0237693c961c809ff403dce"
+        },
+        {
+          "resource": "repo://infra/package.json",
+          "version": "repo-file-v1:sha256:f381601b70a8e07e8b80f5f31456cad879a2a09f5ed687d7ea59bb8859c95200"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:10:40.919Z"
+    "at": "2026-12-14T08:11:50.794Z"
   }
 }
