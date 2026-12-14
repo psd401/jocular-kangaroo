@@ -88,6 +88,9 @@ jobs:
     - name: Synthesize CDK stacks
       run: |
         cd infra
+        # cdk.context.json is untracked (its lookup keys hold the real account id);
+        # CI uses a fixture with cached zones for the dummy account below.
+        cp test/ci-cdk.context.json cdk.context.json
         bun run cdk synth --context baseDomain=example.com --context ci=true
       env:
         # Dummy values for synthesis only - not for deployment
@@ -98,6 +101,9 @@ jobs:
     - name: CDK Diff
       run: |
         cd infra
+        # cdk.context.json is untracked (its lookup keys hold the real account id);
+        # CI uses a fixture with cached zones for the dummy account below.
+        cp test/ci-cdk.context.json cdk.context.json
         echo "## Infrastructure Changes" >> $GITHUB_STEP_SUMMARY
         echo "```" >> $GITHUB_STEP_SUMMARY
         bun run cdk diff --context baseDomain=example.com --context ci=true 2>&1 | tee -a $GITHUB_STEP_SUMMARY || true

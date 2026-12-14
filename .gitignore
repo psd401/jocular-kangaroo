@@ -42,3 +42,6 @@ next-env.d.ts
 
 # swc
 .swc/
+
+# CDK context cache: lookups key on the real AWS account id (CI uses infra/test/ci-cdk.context.json)
+infra/cdk.context.json
