@@ -1,3 +1,5 @@
+> **ARCHIVED (2026-12-21)** — successor: none. Archived by the CIO; the repo is read-only. The AWS resources it deployed (Amplify, Aurora, Cognito, S3) are not removed by archiving.
+
 # Jocular Kangaroo - K-12 Intervention Tracking System
 
 A comprehensive web application for tracking and managing student interventions in K-12 school districts. Built to help educators document, monitor, and improve intervention strategies for student success.
