@@ -110,7 +110,7 @@
     "dotenv": "^17.2.2",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.36.0",
-    "eslint-config-next": "^15.5.3",
+    "eslint-config-next": "^16.5.3",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "typescript": "^5.9.2"
