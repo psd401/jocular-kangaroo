@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2f7df67817cd079933bfa8f8d614b01f5cb2d0664938b6ba2fc88323aff44ba8",
+  "pageVersion": "sha256:0603852151d3a986b1f1ba007f17fbcc37bb7353794d242eb080d8f393aa6939",
   "claims": [
     {
       "id": "claim_99ceb74943204a06b95e15b1829464e4",
@@ -77,8 +77,8 @@
       "statement": "Dependabot checks weekly on Mondays for bun (root, limit 10, one minor-and-patch group), bun in /infra (limit 5, separate aws-cdk group plus minor-and-patch group) and github-actions (limit 5).",
       "evidence": [
         {
-          "resource": "repo://.github/dependabot.yml#L1-L62",
-          "version": "repo-lines-v1:sha256:dc12e4540dc98614287df7f23ec2af046d4b52604284ba9244c5077ff2764b72:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmExMWRlMDExNTc5N2RhYjBmMWY2ZWFiMDExMWE4ZWMzYzIzNDhlZTc1NTM4ZmNlMGE5OGM3M2M1MWVlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzlmYTNjM2RkZGNjN2I1ODE0YTZhZThhZWJmNjBmZDk5ZDE5ZDE3YjJmNTI1MGJhN2JmN2NlODVmMmExYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/dependabot.yml#L1-L70",
+          "version": "repo-lines-v1:sha256:65835e58f6f2aa22bcc60abf1f1080890b60f5ffbc9bf035987c5dc9ce4cec28:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmExMWRlMDExNTc5N2RhYjBmMWY2ZWFiMDExMWE4ZWMzYzIzNDhlZTc1NTM4ZmNlMGE5OGM3M2M1MWVlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOTI0Mjg3N2RlMzk2OTJhZDkwMDUxMzg0YTc3ZDRhY2I5NzhjODMzZWNmZmZkOGJlYzA5ZTUzNzFlZTBlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -161,10 +161,20 @@
           "version": "repo-lines-v1:sha256:01fc594763ba96544cea98e0afb5fd0cd5572bf8bb66512a3de612dea7ce927f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_283f02463641487e9955044b8f2e5aa6",
+      "statement": "The github-actions Dependabot entry sets a 7-day default cooldown for all actions except those matching the exclude pattern PSD401/.github/*, so the org's own PSD401/.github reusable workflow bumps are not held by the cooldown; the exclusion is written with the owner case exactly as the uses: lines write it because Dependabot matches names case-sensitively, and third-party actions keep the 7-day cooldown.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L57-L70",
+          "version": "repo-lines-v1:sha256:94ed9b05c819166ea715b7ce57c36fc18ab3faf54eea7005266da4bbdb269180:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZWU2OGUwMzI1YzI4Y2E5ZjM3NWY2N2M1NmYxOGMwYjk3ODcyYTY1Y2EzNDJhY2I2ZTA3NTA2M2IzMmEyZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOTI0Mjg3N2RlMzk2OTJhZDkwMDUxMzg0YTc3ZDRhY2I5NzhjODMzZWNmZmZkOGJlYzA5ZTUzNzFlZTBlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2Q4MjIwYTFiZWNjOTBiYmJkNzU0NzZjMzM0ZjE3MGVjNjZiYjYwNDRlZWJjOWRjYTA1YWEwZWFlNjY3NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:11:50.794Z"
+    "at": "2026-12-21T08:09:59.692Z"
   }
 }

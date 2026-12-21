@@ -5,7 +5,7 @@ description: How the app files GitHub issues from the UI (createGithubIssueActio
 tags: [github, github-actions, claude, dependabot, openwiki, security-scan, server-actions]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:11:49.873Z
+    at: 2026-12-21T08:09:59.692Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -27,7 +27,7 @@ sources:
     resource: repo://infra/database/schema/005-initial-data.sql
   - id: openwiki-source-f95c8c0860d320891c9861d1
     resource: repo://lib/settings-manager.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:11:49.873Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:09:59.692Z" }
 ---
 
 # GitHub Integrations and AI Workflows
@@ -82,7 +82,7 @@ The action does not log failures and does not check the caller's role. Any user 
 
 ## GitHub Actions workflows
 
-All reusable workflow references are pinned to full commit SHAs with a version comment (for example `# v1.22.4`). Third-party actions are pinned the same way. Dependabot's `github-actions` ecosystem entry in `.github/dependabot.yml` keeps these pins current.
+All reusable workflow references are pinned to full commit SHAs with a version comment (for example `# v1.22.4`). Third-party actions are pinned the same way. Dependabot's `github-actions` ecosystem entry in `.github/dependabot.yml` keeps these pins current. That entry applies a 7-day default cooldown to new action versions, but excludes `PSD401/.github/*`, so the org's own reusable workflows are not held back by the cooldown.
 
 | Workflow | Triggers | What it does |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ The workflow sets top-level and job-level `permissions: contents: read` and dele
 - `.github/dependabot.yml` shapes the PRs this policy sees. It runs weekly on Monday at 10:00 America/Los_Angeles for three ecosystems:
   - `bun` at `/`, with all minor and patch updates grouped.
   - `bun` at `/infra`, with the AWS CDK packages (`aws-cdk*`, `@aws-cdk/*`, `constructs`) grouped separately from other minor and patch updates.
-  - `github-actions` at `/`.
+  - `github-actions` at `/`, weekly on Monday, with a 7-day default cooldown. The cooldown `exclude` pattern `PSD401/.github/*` covers the shared reusable workflows, which Dependabot names `PSD401/.github/.github/workflows/<file>.yml`. The pattern is case-sensitive, so it is written with the same owner casing as the `uses:` lines. Bumps to those reusables, which are the ones this policy can auto-merge, are therefore not delayed by the cooldown. Other actions wait out the 7 days.
 
 ### OpenWiki update (`openwiki.yml`)
 

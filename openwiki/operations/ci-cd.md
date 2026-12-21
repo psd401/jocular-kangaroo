@@ -5,7 +5,7 @@ description: How pull requests are validated and merged in this repository - Git
 tags: [ci-cd, github-actions, git-flow, security-scan, gitleaks, dependabot, pull-requests]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:11:50.794Z
+    at: 2026-12-21T08:09:59.692Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://CONTRIBUTING.md
   - id: openwiki-source-7f4275ed0671c1a0d5f920da
     resource: repo://infra/test/ci-cdk.context.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:11:50.794Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:09:59.692Z" }
 ---
 
 # CI/CD and Git Flow
@@ -103,7 +103,9 @@ Weekly updates on Mondays (10:00 America/Los_Angeles for the bun ecosystems):
 |---|---|---|---|
 | `bun` | `/` | 10 | one `minor-and-patch` group for all deps |
 | `bun` | `/infra` | 5 | `aws-cdk` group (`aws-cdk*`, `@aws-cdk/*`, `constructs`) plus a `minor-and-patch` group for the rest |
-| `github-actions` | `/` | 5 | ungrouped |
+| `github-actions` | `/` | 5 | ungrouped; 7-day default cooldown; excludes `PSD401/.github/*` from the cooldown |
+
+The `github-actions` entry sets a 7-day default cooldown for third-party actions. Its `exclude` list skips the cooldown for the org's own `PSD401/.github` reusable workflows, so a bump to those workflows opens a PR as soon as the release is out. The file's comment notes that Dependabot names each one `PSD401/.github/.github/workflows/<file>.yml` and matches the pattern case-sensitively, which is why the exclusion is written with the owner exactly as the `uses:` lines write it. Any change to the case of `PSD401` or the `.github` path would stop the exclusion from matching.
 
 Major updates are not grouped, so they arrive as individual PRs and require human review. Security updates are created immediately regardless of the schedule.
 
