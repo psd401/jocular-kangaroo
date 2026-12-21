@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b28c25687a3e8e91e329dab3cc27364e6b95c5989c0e38ced9996bd68ad040df",
+  "pageVersion": "sha256:abfd9e0a3558262899e336bf77f2287d43c854596c033d9a112b5079bce8ec80",
   "claims": [
     {
       "id": "claim_0ce63e23812d4b9793b611abe3e10025",
@@ -75,8 +75,8 @@
       "statement": "dependabot-auto-merge.yml enables squash auto-merge only for Dependabot PRs that the shared reusable deems eligible (patch updates to dev dependencies, or patch/minor bumps of PSD401/.github reusable workflows); all other PRs wait for a person and GitHub merges after required checks pass.",
       "evidence": [
         {
-          "resource": "repo://.github/dependabot.yml#L1-L62",
-          "version": "repo-lines-v1:sha256:dc12e4540dc98614287df7f23ec2af046d4b52604284ba9244c5077ff2764b72:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmExMWRlMDExNTc5N2RhYjBmMWY2ZWFiMDExMWE4ZWMzYzIzNDhlZTc1NTM4ZmNlMGE5OGM3M2M1MWVlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzlmYTNjM2RkZGNjN2I1ODE0YTZhZThhZWJmNjBmZDk5ZDE5ZDE3YjJmNTI1MGJhN2JmN2NlODVmMmExYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/dependabot.yml#L1-L70",
+          "version": "repo-lines-v1:sha256:65835e58f6f2aa22bcc60abf1f1080890b60f5ffbc9bf035987c5dc9ce4cec28:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmExMWRlMDExNTc5N2RhYjBmMWY2ZWFiMDExMWE4ZWMzYzIzNDhlZTc1NTM4ZmNlMGE5OGM3M2M1MWVlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOTI0Mjg3N2RlMzk2OTJhZDkwMDUxMzg0YTc3ZDRhY2I5NzhjODMzZWNmZmZkOGJlYzA5ZTUzNzFlZTBlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
@@ -93,10 +93,20 @@
           "version": "repo-lines-v1:sha256:01fc594763ba96544cea98e0afb5fd0cd5572bf8bb66512a3de612dea7ce927f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7f3a0a4986b64c82bad3f558b38f1ff7",
+      "statement": "The github-actions Dependabot entry sets a 7-day default cooldown and excludes PSD401/.github/* from it, so bumps to the org's shared reusable workflows are not delayed by the cooldown while other action updates wait 7 days.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:65835e58f6f2aa22bcc60abf1f1080890b60f5ffbc9bf035987c5dc9ce4cec28"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:11:49.873Z"
+    "at": "2026-12-21T08:09:59.692Z"
   }
 }
